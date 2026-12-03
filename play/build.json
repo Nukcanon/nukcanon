@@ -1,8 +1,8 @@
 {
-  "version": "2.4.8",
+  "version": "2.4.9",
   "threads": false,
-  "source_commit": "1f3315a0be501f32c47c07103efc86e698d58e7e",
-  "executable": "game-1f3315a0be50",
+  "source_commit": "8a47b8b2506bf2da16f2d5fbd06c9876a5070713",
+  "executable": "game-8a47b8b2506b",
   "transport": "WebRTC",
   "touch": "coarse-pointer/mobile detection; landscape",
   "files": [
@@ -22,84 +22,84 @@
       "sha256": "8e874c6b04b4a174c89ee23e850289f509261c1ef0898de7479eff9588a14a2b"
     },
     {
-      "path": "game-1f3315a0be50.apple-touch-icon.png",
+      "path": "game-8a47b8b2506b.apple-touch-icon.png",
       "bytes": 18314,
       "sha256": "44bbae0d3369f3cd32d55d90ac0ab79ad5d048c23d959b8a3483354de6653ae5"
     },
     {
-      "path": "game-1f3315a0be50.audio.position.worklet.js",
+      "path": "game-8a47b8b2506b.audio.position.worklet.js",
       "bytes": 2973,
       "sha256": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8"
     },
     {
-      "path": "game-1f3315a0be50.audio.worklet.js",
+      "path": "game-8a47b8b2506b.audio.worklet.js",
       "bytes": 7298,
       "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3"
     },
     {
-      "path": "game-1f3315a0be50.icon.png",
+      "path": "game-8a47b8b2506b.icon.png",
       "bytes": 27842,
       "sha256": "e1a297272c8e42f8b539f5aeb1698bee2def2bbe2e0dadd664b331e4c88f0315"
     },
     {
-      "path": "game-1f3315a0be50.js",
+      "path": "game-8a47b8b2506b.js",
       "bytes": 280526,
       "sha256": "45d84aade2359560087238eeabd44b7243051285ef66b52d17dd60851785a2f4"
     },
     {
-      "path": "game-1f3315a0be50.maps.pck",
-      "bytes": 75482360,
-      "sha256": "119fa838d30bca4f8d7af5d0a13e85c672f83587fa673779e6b9b888e8407bb2"
+      "path": "game-8a47b8b2506b.maps.pck",
+      "bytes": 75500056,
+      "sha256": "0c5112b1ee10254f03fb5c1fd75340795c1c3ab0887ad5894006073c3b1f18cc"
     },
     {
-      "path": "game-1f3315a0be50.pck",
-      "bytes": 98508460,
-      "sha256": "ba6d4c56e2cd0cfd90df55f2d404a0c1fab97fa7943683bed1db33e706a7177d"
+      "path": "game-8a47b8b2506b.pck",
+      "bytes": 98520828,
+      "sha256": "990db510e149853ec426c8bd4203ef28f30f7d1022d3c9db70050d6f0da2d689"
     },
     {
-      "path": "game-1f3315a0be50.png",
+      "path": "game-8a47b8b2506b.png",
       "bytes": 53756,
       "sha256": "1ff84fb386eaf98cd3d65d458ee74b4df6f5366f767164db166fedeef1bad9c9"
     },
     {
-      "path": "game-1f3315a0be50.shaders.json",
-      "bytes": 5019376,
-      "sha256": "313ab7eecf6560b91b4981f929878fc08e5cab221e06b3f0f71f6d9273e1bc06"
+      "path": "game-8a47b8b2506b.shaders.json",
+      "bytes": 4955685,
+      "sha256": "91e933a8861a04e237d38249b5b09ffb071fee97676216ff2d4cc66f0cb09193"
     },
     {
-      "path": "game-1f3315a0be50.wasm",
+      "path": "game-8a47b8b2506b.wasm",
       "bytes": 39514754,
       "sha256": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0"
     },
     {
       "path": "guide/controls.jpg",
-      "bytes": 119568,
-      "sha256": "1c7d06f191030531f2f28514fa3aa8728bfc1ad402ac5f9ce7fecf64568c5cad"
+      "bytes": 119750,
+      "sha256": "474f948d1cc07ba88b2f6344bd6086ba33e218d08984ca61072d791b4b90dd8d"
     },
     {
       "path": "guide/internet.jpg",
-      "bytes": 141145,
-      "sha256": "a5476f8b18970d60ea3bf72f0a8dc3ad3e8f0e9d8063eb2339a32c1a500b6c25"
+      "bytes": 141268,
+      "sha256": "a73dd6a0e50e084f800f311ca51f0327ed1dc5fe374494a5b9106228c16d86e1"
     },
     {
       "path": "guide/lan.jpg",
-      "bytes": 160336,
-      "sha256": "fc1a00547e850a038b4b1413779d12f0d6eb2cdb5ce4e0dca1bef18784851712"
+      "bytes": 160293,
+      "sha256": "346003b7b75350548b6e16c7e82bd11b35cb108632c72d7bea3dfaafbfeaad2c"
     },
     {
       "path": "guide/settings.jpg",
-      "bytes": 238360,
-      "sha256": "06fc4cc26b5ab7865c7bae1e1ed0e6a0ae3c92c8ea0b5ea85b65a509198c33a2"
+      "bytes": 238300,
+      "sha256": "623ab62431716955b0707bddd4cd558b18fa534d0aded340b0c94407de877281"
     },
     {
       "path": "guide/touch.jpg",
-      "bytes": 119595,
-      "sha256": "a4a03c012d2e761890e8c95ff3968bba360c20589488bae28e69f05748a455ce"
+      "bytes": 119577,
+      "sha256": "5214d45c08e86ef272c009571ad1db97a68dcc22620a54653001d9d892ae147c"
     },
     {
       "path": "index.html",
-      "bytes": 47196,
-      "sha256": "347e88de44d05b983003ccee20690c0cb1325c05681e87212d09cd2319ab421b"
+      "bytes": 61563,
+      "sha256": "f48804152726594428c134f6edd5da04413745c6c05a11f0b98015fbb482e9e1"
     },
     {
       "path": "licenses/ART_CREDITS.md",

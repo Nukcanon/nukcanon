@@ -116,8 +116,8 @@ body {
 #portrait {display:none;position:fixed;inset:0;z-index:30;background:#112631;color:white;place-content:center;text-align:center;font:20px system-ui;padding:30px;}
 @media (orientation:portrait) and (pointer:coarse) {body.started #portrait{display:grid}}
 </style>
-		<link id="-gd-engine-icon" rel="icon" type="image/png" href="game-1f3315a0be50.icon.png" />
-<link rel="apple-touch-icon" href="game-1f3315a0be50.apple-touch-icon.png"/>
+		<link id="-gd-engine-icon" rel="icon" type="image/png" href="game-8a47b8b2506b.icon.png" />
+<link rel="apple-touch-icon" href="game-8a47b8b2506b.apple-touch-icon.png"/>
 
 	</head>
 	<body>
@@ -134,7 +134,7 @@ body {
 		</noscript>
 
 		<div id="status">
-			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="game-1f3315a0be50.png" alt="">
+			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="game-8a47b8b2506b.png" alt="">
 			<progress id="status-progress"></progress>
 			<div id="status-notice"></div>
 		</div>
@@ -151,6 +151,106 @@ gameCanvas.getContext=function(type,attributes){
   }
   return context;
 };
+</script>
+<script>
+// 12-03 (사용자 보고: 인텔 내장 그래픽(UHD 620) 웹 참가자에게 경기 중 모든 지형이 완전히 검게 됐다가 몇 분 뒤 저절로 돌아옴, 튕김도 - 재현 안 됨)
+// 웹 진단 자동 기록. 다음에 생기면 사용자가 설정 화면의 「진단 기록 복사」로 붙여 줄 수 있게 남긴다.
+// - 최근 MOST줄 고리 기록 {벽시계, 페이지 시각 ms, 종류, 글}. 같은 줄이 이어지면 「×N」으로 합친다.
+// - localStorage(KEY)에 「이번 실행 + 직전 실행」 두 묶음: 바뀐 뒤 2초 묶어 쓰고, 탭이 가려지거나 닫힐 때·그래픽 연결이 끊길 때 바로 쓴다
+//   (튕긴 뒤 다시 열어도 직전 실행 기록이 남음). 저장이 안 되면(사생활 모드·용량) 조용히 메모리에만.
+// - 자동 기록: 게임 캔버스의 그래픽 연결 끊김·복구, 페이지 오류, 탭 가려짐·돌아옴. 셰이더 실패·자가 복구·미리 준비 요약은
+//   shader_prewarm.js가, 그래픽 단계·경기 시작·연결은 게임(WebDiag)이 incDiagNote로 적는다.
+// - 개인 정보는 넣지 않는다: 주소·주소 인자·방 이름·닉네임 없음(글 안의 주소는 [주소]로 바꿈).
+// package_web.py가 shader_prewarm.js 앞에 인라인으로 넣는다.
+(() => {
+  if (window.incDiagNote) return;
+  const KEY = 'inc_diag_v1', MOST = 300, TEXT_MOST = 400, SAVE_MS = 2000;
+  const run = { at: Date.now(), head: {}, lines: [] };
+  let prev = null, store = true, timer = 0, gl = null;
+  let saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) { store = false; } // (저장소를 못 씀: 메모리만)
+  try {
+    const old = JSON.parse(saved || 'null');
+    if (old && old.v === 1 && Array.isArray(old.runs) && old.runs[0] && Array.isArray(old.runs[0].lines)) prev = old.runs[0];
+  } catch (e) {} // (깨진 기록: 직전 실행 없음으로, 다음 저장이 덮음)
+  const save = () => {
+    if (timer) { clearTimeout(timer); timer = 0; }
+    if (!store) return;
+    head();
+    try { localStorage.setItem(KEY, JSON.stringify({ v: 1, runs: prev ? [run, prev] : [run] })); } catch (e) { store = false; } // (용량·사생활 모드: 이 뒤로는 메모리만)
+  };
+  const scrub = text => String(text == null ? '' : text).replace(/\b[a-z][a-z0-9+.-]*:\/\/[^\s'"<>)]+/gi, '[주소]').replace(/\b\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?\b/g, '[주소]').replace(/\b(?:[0-9a-f]{1,4}:){3,7}[0-9a-f]{1,4}\b/gi, '[주소]').replace(/\s*\n\s*/g, ' | ').slice(0, TEXT_MOST);
+  const note = (kind, text) => {
+    kind = String(kind || 'etc').slice(0, 16); text = scrub(text);
+    const last = run.lines[run.lines.length - 1];
+    if (last && last.k === kind && last.t === text) { last.n = (last.n || 1) + 1; last.e = Math.round(performance.now()); }
+    else {
+      run.lines.push({ w: Date.now(), ms: Math.round(performance.now()), k: kind, t: text });
+      if (run.lines.length > MOST) run.lines.splice(0, run.lines.length - MOST);
+      if (store && !timer) timer = setTimeout(save, SAVE_MS); // (같은 줄의 횟수만 는 것은 저장을 예약하지 않는다 - 되풀이되는 오류가 2초마다 전체를 다시 쓰지 않게; 횟수는 다음 줄·탭 가림·닫힘 때 함께 저장)
+    }
+  };
+  // 머리말: 판(내보낸 이름 - 판과 커밋이 들어 있음), 브라우저, 그래픽 칩, 코어 수, 메모리
+  const head = () => {
+    const h = run.head;
+    if (!h.build) { try { if (typeof GODOT_CONFIG !== 'undefined' && GODOT_CONFIG.executable) h.build = String(GODOT_CONFIG.executable); } catch (e) {} }
+    if (!h.ua) { h.ua = navigator.userAgent || ''; h.cores = navigator.hardwareConcurrency || 0; h.mem = navigator.deviceMemory || 0; }
+    return h;
+  };
+  // 게임 캔버스의 컨텍스트가 만들어질 때 잡는다(새 컨텍스트는 만들지 않음 - 미리 준비·엔진이 만드는 그것)
+  const watch = (canvas, context) => {
+    gl = context;
+    try {
+      let name = context.getParameter(context.RENDERER);
+      if (!name || /^WebKit/.test(name)) { const x = context.getExtension('WEBGL_debug_renderer_info'); if (x) name = context.getParameter(x.UNMASKED_RENDERER_WEBGL); }
+      run.head.gpu = String(name || '');
+    } catch (e) { run.head.gpu = ''; }
+    canvas.addEventListener('webglcontextlost', () => { note('gl', '그래픽 연결 끊김'); save(); });
+    canvas.addEventListener('webglcontextrestored', () => note('gl', '그래픽 연결 복구'));
+  };
+  // (web_shell.html이 게임 캔버스에 자기 getContext를 붙여 두므로 그 캔버스의 것을 감싼다 - 캔버스가 아직 없으면 프로토타입을)
+  const hook = (owner, check) => {
+    const own = owner.getContext;
+    owner.getContext = function (type) {
+      const c = own.apply(this, arguments);
+      if (c && !gl && check(this) && (type === 'webgl2' || type === 'webgl')) watch(this, c);
+      return c;
+    };
+  };
+  const gameCanvas = document.getElementById('canvas');
+  if (gameCanvas) hook(gameCanvas, () => true); else hook(HTMLCanvasElement.prototype, c => c.id === 'canvas');
+  window.addEventListener('error', e => note('error', '페이지 오류: ' + (e.message || '') + (e.filename ? ' (' + String(e.filename).split('/').pop().split('?')[0] + ':' + (e.lineno || 0) + ')' : '')));
+  window.addEventListener('unhandledrejection', e => note('error', '처리되지 않은 오류: ' + (e.reason && (e.reason.message || e.reason))));
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { note('tab', '탭 가려짐'); save(); } else note('tab', '탭 돌아옴'); });
+  window.addEventListener('pagehide', () => { note('tab', '페이지 닫힘'); save(); });
+  const LABEL = { start: '시작', gl: '그래픽 연결', shader: '셰이더', heal: '자가 복구', prewarm: '셰이더 준비', error: '오류', tab: '탭', gfx: '그래픽 단계', match: '경기', net: '연결', warm: '경기 준비', game: '게임' };
+  const two = v => (v < 10 ? '0' : '') + v;
+  const clock = w => { const d = new Date(w); return two(d.getHours()) + ':' + two(d.getMinutes()) + ':' + two(d.getSeconds()); };
+  const day = w => { const d = new Date(w); return d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate()) + ' ' + clock(w); };
+  const block = (title, r, live) => {
+    const h = r.head || {}, out = ['', '[' + title + '] 시작 ' + day(r.at || 0)];
+    out.push('게임 파일: ' + (h.build || '모름'));
+    out.push('브라우저: ' + (h.ua || '모름'));
+    out.push('그래픽 칩: ' + (h.gpu || '모름'));
+    out.push('CPU 코어: ' + (h.cores || '모름') + '개, 메모리: ' + (h.mem ? h.mem + ' GB 이상' : '모름'));
+    if (live) {
+      let failed = '';
+      try { failed = window.incShaderFailed ? String(window.incShaderFailed()) : ''; } catch (e) {}
+      const f = failed.split(',');
+      if (f.length === 2) out.push('아직 못 고친 셰이더(그림 계산 프로그램) 실패: 지형 ' + f[0] + '개, 전체 ' + f[1] + '개');
+      out.push('그래픽 연결: ' + (gl ? (gl.isContextLost() ? '끊김' : '정상') : '아직 없음') + (store ? '' : ' (기록 저장 안 됨: 이 탭에만 있음)'));
+    }
+    out.push('기록 ' + (r.lines || []).length + '줄 (시각, 페이지를 연 뒤 지난 시간, 종류, 내용)');
+    for (const l of r.lines || []) out.push(clock(l.w) + ' (+' + (l.ms / 1000).toFixed(1) + '초) [' + (LABEL[l.k] || l.k) + '] ' + l.t + (l.n > 1 ? ' ×' + l.n + ' (마지막 +' + (l.e / 1000).toFixed(1) + '초)' : ''));
+    return out.join('\n');
+  };
+  window.incDiagNote = (kind, text) => { try { note(kind, text); } catch (e) {} };
+  window.incDiagText = () => { head(); save(); return 'Internal N Crush 웹 진단 기록 (만든 때 ' + day(Date.now()) + ')' + block('이번 실행', run, true) + (prev ? block('직전 실행', prev, false) : '\n\n[직전 실행] 기록 없음') + '\n'; };
+  window.incDiagLost = () => !!(gl && gl.isContextLost());
+  window.incDiagSave = save; // (시험·게임이 바로 쓰게 할 때)
+  head();
+  note('start', '페이지 열림');
+})();
 </script>
 <script>
 // 2.1.9 (the user: the first match took very long to start on the Web): on a first visit the engine compiles
@@ -186,6 +286,57 @@ gameCanvas.getContext=function(type,attributes){
   wrap('attachShader', (_, [p, s]) => { if (p && s) (attached.get(p) || attached.set(p, []).get(p)).push(s); });
   const feedback = new WeakMap();
   wrap('transformFeedbackVaryings', (_, [p, names, mode]) => feedback.set(p, JSON.stringify([Array.from(names), mode])));
+  // 12-03 (사용자 보고: 인텔 내장 그래픽 웹 참가자에게 경기 중 모든 지형이 완전히 검게, 몇 분 뒤 저절로 돌아옴 - 재현 안 됨. X20에서 지형 셰이더
+  // 프로그램만 실패시키면 같은 그림) Godot 4.7.2 GLES3는 셰이더 변형의 컴파일·링크가 한 번 실패하면 그 변형을 실패로 굳혀 다시 만들지 않는다
+  // (그 재질은 그려지지 않음). 드라이버·GPU 프로세스의 일시 실패면 다시 하면 된다: 엔진이 결과를 물을 때(COMPILE_STATUS·LINK_STATUS가 false,
+  // 컨텍스트 정상) 저장해 둔 원문으로 셰이더를 다시 컴파일(셰이더당 1번)하고 프로그램을 다시 링크(프로그램당 HEAL_LINK번)해 그 결과를 돌려준다.
+  // 전체 HEAL_MOST번까지(진짜 문법 오류에 멈춤이 쌓이지 않게). 그래도 실패면 수를 세고(incShaderFailed - 게임 WebDiag가 지형 셰이더를 엔진에서
+  // 다시 만들게 함), 모두 진단 기록(web_diag.js incDiagNote)에. 미리 준비가 없는 페이지(휴대폰 등)에서도 같다(프로토타입을 감쌈).
+  // 비교: 주소 ?glretry=0 이면 다시 하지 않음(세기·기록만).
+  const HEAL_LINK = 2, HEAL_MOST = 40;
+  const healOff = (() => { try { return new URLSearchParams(location.search).get('glretry') === '0'; } catch (e) { return false; } })();
+  const gsp = P.getShaderParameter, gpp = P.getProgramParameter, compileOwn = P.compileShader, linkOwn = P.linkProgram;
+  let healLeft = HEAL_MOST;
+  const shaderTried = new WeakSet(), linkTried = new WeakMap();
+  const failed = { terrain: 0, all: 0 };
+  const note = (kind, text) => { try { if (window.incDiagNote) window.incDiagNote(kind, text); } catch (e) {} };
+  // 지형(WorldSurface의 district_surface) 표식: 그 원문에만 있는 재질 값 두 개 - 엔진이 m_를 붙여 MaterialUniforms에 넣는다(면광원 줄을 넣은 뒤 원문 기준)
+  const terrainText = t => typeof t === 'string' && t.includes('m_layer_pull;') && t.includes('m_texture_detail;');
+  const terrainProgram = p => (attached.get(p) || []).some(s => terrainText(sources.get(s)));
+  const what = terrain => terrain ? '지형' : '기타';
+  const recompile = (gl, s) => { if (!sources.has(s) || !gl.isShader(s)) return; setSource.call(gl, s, sources.get(s)); compileOwn.call(gl, s); };
+  P.getShaderParameter = function (s, n) {
+    let r = gsp.call(this, s, n);
+    if (n !== this.COMPILE_STATUS || r !== false || this.isContextLost()) return r;
+    const terrain = terrainText(sources.get(s));
+    note('shader', '컴파일 실패(' + what(terrain) + '): ' + (this.getShaderInfoLog(s) || '').slice(0, 300));
+    if (!healOff && healLeft > 0 && !shaderTried.has(s) && sources.has(s)) {
+      shaderTried.add(s); healLeft--;
+      recompile(this, s); r = gsp.call(this, s, n);
+      note('heal', '셰이더 다시 컴파일(' + what(terrain) + '): ' + (r ? '성공' : '실패'));
+    }
+    if (r === false && !this.isContextLost()) { failed.all++; if (terrain) failed.terrain++; }
+    return r;
+  };
+  P.getProgramParameter = function (p, n) {
+    let r = gpp.call(this, p, n);
+    if (n !== this.LINK_STATUS || r !== false || this.isContextLost()) return r;
+    const terrain = terrainProgram(p);
+    note('shader', '링크 실패(' + what(terrain) + '): ' + (this.getProgramInfoLog(p) || '').slice(0, 300));
+    let tries = linkTried.get(p) || 0;
+    while (!healOff && healLeft > 0 && tries < HEAL_LINK && r === false && !this.isContextLost()) {
+      tries++; healLeft--;
+      for (const s of attached.get(p) || []) if (this.isShader(s) && gsp.call(this, s, this.COMPILE_STATUS) === false) recompile(this, s);
+      linkOwn.call(this, p); r = gpp.call(this, p, n);
+      note('heal', '프로그램 다시 링크 ' + tries + '번째(' + what(terrain) + '): ' + (r ? '성공' : '실패'));
+    }
+    linkTried.set(p, tries);
+    if (r === false && !this.isContextLost()) { failed.all++; if (terrain) failed.terrain++; }
+    return r;
+  };
+  // 아직 못 고친 실패 수 "지형 수,전체 수"(게임 WebDiag가 2초에 한 번 이하로 물음), 게임이 지형 셰이더를 다시 만들기 직전에 0으로(새 실패만 셈)
+  window.incShaderFailed = () => failed.terrain + ',' + failed.all;
+  window.incShaderHealBegin = () => { failed.terrain = 0; failed.all = 0; };
   // cyrb53: a 53-bit hash of a shader's type and source, or of a program's shaders in attach order
   const hash = text => { let h1 = 0xdeadbeef, h2 = 0x41c6ce57; for (let i = 0; i < text.length; i++) { const c = text.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677); }
     h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909); h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
@@ -203,7 +354,8 @@ gameCanvas.getContext=function(type,attributes){
   const keyOf = new WeakMap(); // 엔진에 내준·엔진이 링크한 프로그램 → 열쇠
   const del = P.deleteProgram;
   P.deleteProgram = function (p) {
-    const k = p && this === context && keyOf.get(p);
+    let k = p && this === context && keyOf.get(p);
+    if (k && broken(p, true)) { keyOf.delete(p); k = null; } // (12-03 실패한 프로그램은 풀에 두지 않음 - 엔진이 실패를 보고 지우는 것)
     // (11-27 상한) 풀에 둔 것이 POOL_MOST개, 한 열쇠에 POOL_PER_KEY개를 넘으면 실제로 지운다(맵을 여러 번 바꿔도 GPU 쪽 프로그램이 끝없이 쌓이지 않게)
     if (k && pooledNow < POOL_MOST && (programs.get(k) || []).length < POOL_PER_KEY) { keyOf.delete(p); pooledSet.add(p); put(programs, k, p); pooled++; pooledNow++; return; } // (다시 쓸 수 있게 둠 - 같은 원문이 다시 오면 take가 내줌)
     if (k) keyOf.delete(p);
@@ -216,7 +368,13 @@ gameCanvas.getContext=function(type,attributes){
     if (gl !== context) return null;
     if (!started) started = performance.now();
     const key = program ? programKey(object) : shaderKey(object);
-    const r = take(program ? programs : shaders, key);
+    let r;
+    // (12-03) 이미 끝났는데 실패한 것은 내주지 않는다(엔진이 받으면 그 변형을 실패로 굳힘): 프로그램은 지우고, 셰이더는 다른 미리 준비
+    // 프로그램이 붙여 쓰므로 내주기만 않는다 - 다음 것 또는 null(엔진이 직접 만듦). 아직 안 끝난 것은 묻지 않는다(막지 않게).
+    while ((r = take(program ? programs : shaders, key)) && broken(r, program)) {
+      note('heal', '미리 준비한 ' + (program ? '프로그램이' : '셰이더가') + ' 실패해 쓰지 않음(' + what(program ? terrainProgram(r) : terrainText(sources.get(r))) + '): ' + ((program ? context.getProgramInfoLog(r) : context.getShaderInfoLog(r)) || '').slice(0, 300));
+      if (program) { if (pooledSet.has(r)) { pooledSet.delete(r); pooledNow--; } del.call(context, r); }
+    }
     if (program) {
       keyOf.set(r || object, key);
       if (r) { given.push(r); if (pooledSet.has(r)) { pooledSet.delete(r); reused++; pooledNow--; } }
@@ -229,6 +387,12 @@ gameCanvas.getContext=function(type,attributes){
   // its start cover for them (VisualWarmup.warm_shaders). 2.1.10 (measured: the cover always waited its full 3 s)
   // only those the match draws with: the set's others (other maps, other effects) are not waited for.
   let parallel = null;
+  // (12-03) 이미 끝났고(COMPLETION_STATUS_KHR - 묻기만, 막지 않음) 실패한 미리 준비 셰이더·프로그램인가
+  const broken = (object, program) => {
+    if (!parallel || !context || context.isContextLost()) return false;
+    if (program) return !!gpp.call(context, object, parallel.COMPLETION_STATUS_KHR) && gpp.call(context, object, context.LINK_STATUS) === false;
+    return !!gsp.call(context, object, parallel.COMPLETION_STATUS_KHR) && gsp.call(context, object, context.COMPILE_STATUS) === false;
+  };
   window.incShaderBusy = () => {
     if (!context || !parallel) return 0;
     for (let i = given.length - 1; i >= 0; i--) if (!context.isProgram(given[i]) || context.getProgramParameter(given[i], parallel.COMPLETION_STATUS_KHR)) given.splice(i, 1); // (deleted meanwhile: none to wait for)
@@ -256,7 +420,7 @@ gameCanvas.getContext=function(type,attributes){
   // 2.1~3.4초 막힘. 같은 원문 사본을 원본과 함께 보내면 따로 컴파일돼 23 % 더 들고, 원본이 끝난 뒤 보내면 하나 1.7 ms)
   // 보내기: 원본만 기록 순서대로(맨 처음 로딩·캔버스 것이 앞). 기다리기: CHECK_MS마다 앞에서부터 완료(COMPLETION_STATUS_KHR - 묻기만, 막지 않음)를
   // 세고, 끝난 원본의 사본(counts)을 그때 보낸다. 진행률은 「끝난 수/전체(원본+사본)」 - 줄지 않고, 다 끝나기 전에는 전체가 되지 않는다.
-  // 다 끝나면(또는 컨텍스트 유실·DONE_MOST_MS 상한) 끝. 컴파일·링크 실패도 「완료」로 온다(실패한 프로그램은 엔진이 받아 직접 다시 만들지 않게 그대로 둠).
+  // 다 끝나면(또는 컨텍스트 유실·DONE_MOST_MS 상한) 끝. 컴파일·링크 실패도 「완료」로 온다(12-03부터 실패한 것은 incShaderTake가 내주지 않고 엔진이 직접 만든다 - 받으면 그 변형을 실패로 굳혔다).
   const CHECK_MS = 100, DONE_MOST_MS = 240000, SLICE_MS = 8;
   let lost = false;
   const complete = p => lost || gl.isContextLost() || gl.getProgramParameter(p, parallel.COMPLETION_STATUS_KHR);
@@ -334,7 +498,8 @@ gameCanvas.getContext=function(type,attributes){
     const left = list.filter(i => !sent[i]).length;
     if (!left) return 0;
     progress.done = false; progress.total = Math.max(progress.total, left);
-    queue = queue.then(() => issue(list)).then(n => console.log('SHADER_WANT map=' + map + ' q=' + quality + ' issued=' + n + ' total_sent=' + sent.filter(Boolean).length + '/' + book.programs.length)).catch(e => { progress.done = true; console.warn('Shader want skipped:', e.message); });
+    queue = queue.then(() => issue(list)).then(n => { const line = 'SHADER_WANT map=' + map + ' q=' + quality + ' issued=' + n + ' total_sent=' + sent.filter(Boolean).length + '/' + book.programs.length; console.log(line); note('prewarm', line); })
+      .catch(e => { progress.done = true; console.warn('Shader want skipped:', e.message); note('prewarm', 'Shader want skipped: ' + e.message); });
     return left;
   };
   // (11-26 S10, 노트북 다시 방문: 파일이 캐시에 있어 엔진이 4.4초에 시작했는데 미리 준비(726개)는 32.8초에 끝나 둘이 겹쳤다 - 미리 준비가
@@ -367,16 +532,17 @@ gameCanvas.getContext=function(type,attributes){
       const first = data.v === 1 || mode === 'all' ? all() : (data.sets.menu.length ? data.sets.menu : data.sets.common);
       const job = issue(first); queue = job.catch(() => {});
       await job;
-      console.log('SHADER_PREWARM mode=' + (mode || 'menu') + ' done_at_ms=' + Math.round(performance.now()) + ' v=' + data.v + ' programs=' + first.length + '/' + data.programs.length + ' issued_ms=' + Math.round(stats.issued_at - t0) + ' complete_ms=' + Math.round(stats.done_at - t0) + ' copies=' + stats.copies + ' area_off=' + (areaKeep ? 'kept' : areaOff) + ' check_max_ms=' + Math.round(stats.check) + (stats.unfinished ? ' unfinished=' + stats.unfinished : '') + (lost ? ' context_lost' : '') +
-        ' gl_ms=' + Math.round(stats.gl) + ' wait_ms=' + Math.round(stats.wait) + ' slices=' + stats.slices + ' engine_at_ms=' + (started ? Math.round(started - t0) : -1));
-    } catch (error) { progress.done = true; console.warn('Shader prewarm skipped:', error.message); }
+      const line = 'SHADER_PREWARM mode=' + (mode || 'menu') + ' done_at_ms=' + Math.round(performance.now()) + ' v=' + data.v + ' programs=' + first.length + '/' + data.programs.length + ' issued_ms=' + Math.round(stats.issued_at - t0) + ' complete_ms=' + Math.round(stats.done_at - t0) + ' copies=' + stats.copies + ' area_off=' + (areaKeep ? 'kept' : areaOff) + ' check_max_ms=' + Math.round(stats.check) + (stats.unfinished ? ' unfinished=' + stats.unfinished : '') + (lost ? ' context_lost' : '') +
+        ' gl_ms=' + Math.round(stats.gl) + ' wait_ms=' + Math.round(stats.wait) + ' slices=' + stats.slices + ' engine_at_ms=' + (started ? Math.round(started - t0) : -1);
+      console.log(line); note('prewarm', line);
+    } catch (error) { progress.done = true; console.warn('Shader prewarm skipped:', error.message); note('prewarm', 'Shader prewarm skipped: ' + error.message); }
     finally { if (!book) progress.done = true; loading = false; readyDone(); } // (받은 목록이 있으면 묶음마다 issue()가 끝을 적는다 - 이어서 부탁한 묶음을 끝난 것으로 덮지 않게)
   };
 })();
 </script>
-<script src="game-1f3315a0be50.js"></script>
+<script src="game-8a47b8b2506b.js"></script>
 		<script>
-const GODOT_CONFIG = {"args": [], "canvasResizePolicy": 2, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": true, "executable": "game-1f3315a0be50", "experimentalVK": false, "fileSizes": {"game-1f3315a0be50.pck": 98508460, "game-1f3315a0be50.wasm": 39514754, "game-1f3315a0be50.maps.pck": 75482360}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4};
+const GODOT_CONFIG = {"args": [], "canvasResizePolicy": 2, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": true, "executable": "game-8a47b8b2506b", "experimentalVK": false, "fileSizes": {"game-8a47b8b2506b.pck": 98520828, "game-8a47b8b2506b.wasm": 39514754, "game-8a47b8b2506b.maps.pck": 75500056}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4};
 const GODOT_THREADS_ENABLED = false;
 window.incShaderPrewarmUrl=GODOT_CONFIG.executable+'.shaders.json';
 if(/[?&]prewarm=early(&|$)/.test(location.search))window.incShaderPrewarm(window.incShaderPrewarmUrl);
