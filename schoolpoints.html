@@ -54,7 +54,7 @@
       <p class="intro">학교 상점·벌점을 기록하고 학생별로 모아 보는 웹앱입니다.</p>
       <div class="cta-row">
         <div class="cta">
-          <a class="download" href="https://schoolpoints.web.app" target="_blank" rel="noopener">열기 <span aria-hidden="true">→</span></a>
+          <a class="download" href="https://points.nukcanon.com" target="_blank" rel="noopener">열기 <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
@@ -90,7 +90,7 @@
      결제 수단을 요구하면 멈추세요.
   다 했으면 Enter(그만두기: q):
 …
-[9/10] 승인된 도메인에 schoolpoints.web.app 추가
+[9/10] 승인된 도메인에 points.nukcanon.com 추가
   - 완료
 
 [10/10] 짧은 주소 만들기
@@ -100,12 +100,13 @@
 
 끝났습니다. 학교 주소:
   https://myschool-points.web.app
-  (긴 주소) https://schoolpoints.web.app/?p=myschool-points&amp;k=…</pre>
+  (긴 주소) https://points.nukcanon.com/?p=myschool-points&amp;k=…</pre>
         </li>
         <li>[7/10]에서 안내된 Firebase 콘솔 「로그인 방법」 탭을 열어 ① 「Google」을 켜고 ② 「고급」의 「업그레이드하여 사용 설정」을 누른 뒤, Cloud Shell로 돌아와 Enter를 누릅니다.
           <figure class="shot"><img src="image/schoolpoints/console-login-methods.png" width="955" height="745" loading="lazy" alt="Firebase 콘솔 로그인 방법 탭: ① Google, ② 업그레이드하여 사용 설정"></figure>
         </li>
-        <li>주소 줄이기: [10/10]에서 짧은 주소 이름을 넣으면 <code>https://이름.web.app</code>이 생깁니다. Enter는 기본 이름, 이름이 겹치면 다른 이름을 다시 넣고, 건너뛰려면 q를 누릅니다. 이미 만든 학교는 같은 명령을 다시 실행하면 됩니다.</li>
+        <li>주소 줄이기: [10/10]에서 짧은 주소 이름을 넣으면 <code>https://이름.web.app</code>이 생깁니다. Enter는 기본 이름, 이름이 겹치면 다른 이름을 다시 넣고, 건너뛰려면 q를 누릅니다.</li>
+        <li>이미 만든 학교(주소 이전 전)는 Cloud Shell에서 <code>curl -fsSL https://points.nukcanon.com/setup.sh | bash -s -- --short 프로젝트ID</code>를 한 번 실행합니다.</li>
         <li>끝에 나온 학교 주소를 열어 관리자 gmail로 로그인하고 인증 앱(OTP)을 등록합니다.</li>
         <li>「설정」에서 학교 이름·점수 운영 방식·기준 점수를 정합니다.</li>
         <li>「항목」에서 상점·벌점 항목을 만들고, 「학생」에서 명단을 등록합니다.</li>
