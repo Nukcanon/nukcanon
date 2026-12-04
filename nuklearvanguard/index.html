@@ -51,7 +51,7 @@ body{color:var(--ink);background:var(--bg);overflow:hidden;touch-action:none;-we
 .keys{margin:16px 0 0;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:var(--panel);text-align:left;font-size:14px;line-height:1.8;color:var(--muted)}
 .keys b{color:var(--ink)}
 #touch-note{display:none;color:#ffcf7a}
-@media (pointer:coarse){#touch-note{display:block}}
+@media (pointer:coarse){#touch-note{display:block}.keys{display:none}}
 #fullscreen{position:fixed;top:max(6px,env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:5;min-height:32px;padding:4px 12px;border:1px solid #8a97a877;border-radius:6px;background:#141a24b3;color:var(--ink);font-size:12px;cursor:pointer;opacity:.85;transition:opacity .4s}
 #fullscreen.idle{opacity:.18}
 #fullscreen:hover,#fullscreen:focus-visible{opacity:1}
@@ -71,11 +71,9 @@ body{color:var(--ink);background:var(--bg);overflow:hidden;touch-action:none;-we
 <img id="logo" src="index.png" alt="NUKLEAR VANGUARD">
 <div class="gauge" id="load-gauge" role="progressbar" aria-label="게임 파일 받기" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
 <p id="load-text" role="status" aria-live="polite">게임 파일을 받을 준비를 하는 중입니다(약 <span id="dl-size">수십</span> MB).</p>
-<p id="touch-note">휴대폰·태블릿은 화면의 단추로 할 수 있습니다. 가로로 돌려서 해 주세요.</p>
+<p id="touch-note">가로로 돌려서 해 주세요.</p>
 <button id="start" disabled>게임 시작</button>
-<p>키보드로 하는 게임입니다(휴대폰·태블릿은 화면 단추).</p>
-<div class="keys"><b>조작</b> W·A·S·D 이동 · J 쏘기 · K 점프 · L 수류탄 · I 기술 · Esc 일시정지 (환경 설정 → 키 설정에서 방향키 방식으로 바꿀 수 있음)<br>
-<b>전체 화면</b> 오른쪽 위 단추. 전체 화면에서 끝내려면 <b>Esc를 길게</b> 누르거나 단추를 누르세요.</div>
+<div class="keys"><b>조작</b> W·A·S·D 이동 · J 쏘기 · K 점프 · L 수류탄 · I 기술 · Esc 일시정지 (방향키는 환경 설정에서)</div>
 </div></div>
 <button id="fullscreen" type="button" aria-label="전체 화면" aria-pressed="false">전체 화면</button>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -89,7 +87,7 @@ body{color:var(--ink);background:var(--bg);overflow:hidden;touch-action:none;-we
 </div>
 <script src="index.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":85072508,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":85072348,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -258,7 +256,7 @@ const engine = new Engine(GODOT_CONFIG);
 			gauge.classList.remove('busy');
 			gaugeFill.style.width = '100%';
 			gauge.setAttribute('aria-valuenow', '100');
-			loadText.textContent = '준비가 끝났습니다. 「게임 시작」을 누르세요.';
+			loadText.textContent = '준비 완료';
 			startButton.disabled = false;
 			startButton.focus();
 		}, loadFailed);
