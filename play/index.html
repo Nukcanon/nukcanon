@@ -880,6 +880,7 @@ canvasElement.addEventListener('webglcontextlost',()=>{
 	document.getElementById('fullscreen').onclick=async(event)=>{event?.currentTarget?.blur();document.getElementById('canvas')?.focus();try{if(document.fullscreenElement){await document.exitFullscreen();}else{await document.documentElement.requestFullscreen();if(navigator.maxTouchPoints>0&&screen.orientation?.lock)await screen.orientation.lock('landscape').catch(()=>{});}}catch(error){console.warn('Fullscreen unavailable:',error.message);}};
 }());
 		</script>
-	</body>
+	<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0fe9913d397145908a57258e03fb09d3"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
 </html>
 
