@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0066cc">
+  <title>상벌점 관리 · Nukcanon</title>
+  <meta name="description" content="상벌점 관리: 학교 상점·벌점을 기록하고 학생별로 모아 보는 웹앱 안내와 사용 방법">
+  <link rel="stylesheet" href="css/style.css?v=20261009-1">
+  <style>
+    .app-page .hero{max-width:800px}
+    .app-page .app-title{display:flex;align-items:center;gap:16px}
+    .app-page .app-icon{display:grid;flex:none;place-items:center;width:64px;height:64px;border-radius:14px;color:#fff;background:var(--home-primary)}
+    .app-page .app-icon svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    .app-page .hero .intro{max-width:680px;margin:14px 0 18px;color:var(--home-muted);line-height:1.8}
+    .app-page .cta-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 12px;align-items:start}
+    .app-page .cta{display:flex;flex-direction:column;align-items:center;min-width:0}
+    .app-page .download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;gap:6px;padding:15px 10px;border-radius:12px;color:#fff;background:var(--home-primary);font-weight:800;font-size:.88rem;white-space:nowrap;box-shadow:var(--home-shadow)}
+    .app-page .download:hover{background:var(--home-primary-dark);text-decoration:none}
+    .app-page .download:focus-visible{outline:3px solid var(--home-accent);outline-offset:4px}
+    .app-page .detail{display:block;padding:24px;border:1px solid var(--home-line);border-radius:18px;background:var(--home-surface);box-shadow:var(--home-shadow);min-width:0}
+    .app-page .detail h2{font-size:1.15rem;margin:0 0 14px;color:var(--home-ink)}
+    .app-page .detail h3{font-size:1rem;margin:0 0 10px;color:var(--home-ink)}
+    .app-page .detail p,.app-page .detail li{color:var(--home-muted);line-height:1.75;font-size:.94rem}
+    .app-page .wide{margin-top:18px}
+    .app-page .steps{margin:0;padding-left:22px}
+    .app-page .steps li{margin:0 0 8px;padding-left:2px}
+    .app-page .steps li:last-child{margin-bottom:0}
+    .app-page .steps strong{color:var(--home-ink)}
+    .app-page .notes{margin:0;padding-left:20px}
+    .app-page .notes li{margin:0 0 6px}
+    .app-page code{padding:1px 5px;border-radius:5px;background:var(--home-surface-soft);color:var(--home-ink);font-size:.88em;word-break:break-all}
+    .app-page .detail .small-note{font-size:.85rem}
+    .app-page .cta-row{grid-template-columns:minmax(0,260px)}
+    .app-page .shot{margin:14px 0 4px}
+    .app-page .shot img{display:block;max-width:100%;height:auto;border:1px solid var(--home-line);border-radius:12px}
+    .app-page .shot figcaption{margin-top:8px;font-size:.85rem;color:var(--home-muted);line-height:1.6}
+    .app-page pre{margin:10px 0 4px;padding:12px 14px;overflow-x:auto;border-radius:10px;background:var(--home-surface-soft);color:var(--home-ink);font-size:.78rem;line-height:1.6}
+  </style>
+</head>
+<body class="home-page app-page">
+  <a class="skip-link" href="#main-content">본문으로 바로가기</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="./index.html" aria-label="Nukcanon 홈"><span class="brand-copy"><strong>Nukcanon</strong><small>Project Archive</small></span></a>
+    <nav aria-label="주요 메뉴"><a class="home-link" href="./index.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1v-9Z"/></svg>Home</a></nav>
+  </div></header>
+  <main id="main-content" class="home-main">
+    <section class="hero" aria-labelledby="app-title">
+      <p class="eyebrow">SCHOOL POINTS</p>
+      <div class="app-title">
+        <span class="app-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v4h4M9.5 14l2 2 3.5-4"/></svg></span>
+        <h1 id="app-title">상벌점 관리</h1>
+      </div>
+      <p class="intro">학교 상점·벌점을 기록하고 학생별로 모아 보는 웹앱입니다.</p>
+      <div class="cta-row">
+        <div class="cta">
+          <a class="download" href="https://sbmspoint.web.app" target="_blank" rel="noopener">열기 <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+    <section class="detail" aria-labelledby="feat-title">
+      <h2 id="feat-title">특징</h2>
+      <ul class="notes">
+        <li>설치 없이 PC·휴대폰 브라우저에서 씁니다.</li>
+        <li>무료입니다(Firebase 무료 요금제).</li>
+        <li>자료는 학교의 구글 계정(Firebase 프로젝트)에만 저장됩니다.</li>
+        <li>교사는 구글 로그인 후 관리자 승인을 받고, 관리자는 인증 앱(OTP)이 필수입니다.</li>
+      </ul>
+    </section>
+    <section class="detail wide" aria-labelledby="setup-title">
+      <h2 id="setup-title">처음 만들기 (학교 담당 교사 1명, 약 20분)</h2>
+      <ol class="steps">
+        <li>PC 크롬에서 위 <strong>열기</strong>를 눌러 「우리 학교용으로 만들기」를 엽니다.</li>
+        <li>「쉬운 방법」의 「Cloud Shell 열기」를 눌러 관리자 gmail로 로그인합니다.</li>
+        <li>「새 프로젝트 ID」(영어 소문자·숫자·-, 6~30자)와 「관리자 gmail」을 입력하고 「명령 복사」를 누릅니다.</li>
+        <li>Cloud Shell에 붙여넣고 Enter를 누릅니다. 결제 수단을 요구하면 멈춥니다.
+          <pre aria-label="Cloud Shell 출력 예시">[1/9] 프로젝트 만들기
+  - 완료
+[2/9] 필요한 기능(API) 켜기
+  - 완료
+…
+[7/9] 로그인 준비(Identity Platform·구글 로그인)
+
+  아래는 콘솔에서 직접 눌러야 합니다(같은 구글 계정).
+  ① https://console.firebase.google.com/project/myschool-points/authentication/providers
+     「시작하기」(보이면) → 「Google」 → 「사용 설정」 → 지원 이메일 선택 → 「저장」
+  ② https://console.firebase.google.com/project/myschool-points/authentication/providers
+     같은 화면 아래 「고급」의 「업그레이드하여 사용 설정」 → 안내대로 진행. SMS 다중 인증은 켜지 않습니다.
+     결제 수단을 요구하면 멈추세요.
+  다 했으면 Enter(그만두기: q):
+…
+[9/9] 승인된 도메인에 sbmspoint.web.app 추가
+  - 완료
+
+끝났습니다. 학교 주소:
+  https://sbmspoint.web.app/?p=myschool-points&amp;k=…</pre>
+        </li>
+        <li>안내된 Firebase 콘솔 「로그인 방법」 탭에서 ① 「Google」을 켜고, 아래 「고급」의 ② 「업그레이드하여 사용 설정」을 누른 뒤 Enter를 누릅니다.
+          <figure class="shot"><img src="image/schoolpoints/console-login-methods.png" width="955" height="745" loading="lazy" alt="Firebase 콘솔 로그인 방법 탭: ① Google, ② 업그레이드하여 사용 설정"></figure>
+        </li>
+        <li>끝에 나온 학교 주소로 들어가 구글 계정으로 로그인하고 인증 앱(OTP)을 등록합니다.</li>
+        <li>「설정」에서 학교 이름·점수 운영 방식·기준 점수를 정합니다.</li>
+        <li>「항목」에서 상점·벌점 항목을 만들고, 「학생」에서 명단을 등록합니다.</li>
+        <li>학교 주소를 교사에게 알립니다.</li>
+        <li>교사의 사용 신청은 「교사」에서 「승인」합니다.</li>
+      </ol>
+    </section>
+    <section class="detail wide" aria-labelledby="use-title">
+      <h2 id="use-title">교사 사용</h2>
+      <ol class="steps">
+        <li>학교 주소를 열고 「구글 계정으로 로그인」을 누릅니다.</li>
+        <li>처음이면 「사용 신청」을 누르고 관리자의 승인을 기다립니다.</li>
+        <li>「상벌점 주기」에서 학생을 누르고 상점·벌점·상쇄점 중 하나와 항목을 고릅니다.</li>
+        <li>점수·날짜·사유를 확인하고 아래 「…주기」 단추를 누릅니다. 10초 안에는 「되돌리기」로 취소할 수 있습니다.</li>
+        <li>「기록」과 「학생 현황」에서 기록과 합계를 봅니다.</li>
+      </ol>
+      <figure class="shot"><img src="image/schoolpoints/give-screen.png" width="1600" height="1000" loading="lazy" alt="상벌점 주기 화면: 학생 3명을 고르고 벌점과 항목을 고른 예시(시험용 가짜 자료)"><figcaption>「상벌점 주기」 화면 예시입니다. 이름은 꾸며 낸 것입니다.</figcaption></figure>
+      <p class="small-note">학생·학부모 조회: 관리자가 「설정」에서 「학생·학부모 조회 켜기」를 켜고 「출력」의 「조회 안내장」을 나눠 주면, QR로 로그인 없이 자기 기록만 볼 수 있습니다.</p>
+    </section>
+  </main>
+  <footer class="site-footer"><p><strong>Nukcanon</strong><span aria-hidden="true">·</span> Maker project archive</p><p class="footer-links"><a href="terms.html">이용약관</a><span aria-hidden="true">·</span><a href="privacy.html">개인정보 처리방침</a></p></footer>
+  <script src="css/patch.js"></script>
+</body>
+</html>
