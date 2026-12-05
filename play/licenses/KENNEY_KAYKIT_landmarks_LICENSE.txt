@@ -1,7 +1,7 @@
 Landmark and boat models in landmarks.res (baked by tools/bake_landmarks.gd from tools/landmarks_bake.json).
-All four packs are CC0 1.0. Their licence notices follow, unchanged.
+All packs and models are CC0 1.0 (2.5.1: the Poly Pizza models are listed at the end). Their licence notices follow, unchanged.
 
-==== Kenney Pirate Kit (tower-complete-large: bell towers, lighthouse; ship-large) ====
+==== Kenney Pirate Kit (ship-large) ====
 	
 
 	Pirate Kit (2.1)
@@ -109,3 +109,46 @@ CC0 1.0 Universal (CC0 1.0)
 Public Domain Dedication
 https://creativecommons.org/publicdomain/zero/1.0/
 
+==== Poly Pizza models (2.5.1; CC0 1.0 per each model page, https://creativecommons.org/publicdomain/zero/1.0/) ====
+
+Bell Tower by Quaternius (CC0 1.0, per the model page; 10120 tris)
+Page: https://poly.pizza/m/ux44tbeQvj
+
+Church by CreativeTrio (CC0 1.0, per the model page; 2265 tris)
+Page: https://poly.pizza/m/GHzPfvoyzX
+
+Light House by MaverickFX (CC0 1.0, per the model page; 824 tris)
+Page: https://poly.pizza/m/KRebJXIRb8
+
+Silo by Quaternius (CC0 1.0, per the model page; 1466 tris)
+Page: https://poly.pizza/m/5GhLrv5Ce3
+
+Skyscraper by Kenney (CC0 1.0, per the model page; 986 tris)
+Page: https://poly.pizza/m/BwEXdOoUSO
+
+Skyscraper by Kenney (CC0 1.0, per the model page; 456 tris)
+Page: https://poly.pizza/m/XST1j6kYsL
+
+Skyscraper by Kenney (CC0 1.0, per the model page; 572 tris)
+Page: https://poly.pizza/m/jIRx0AhYOR
+
+Skyscraper by Kenney (CC0 1.0, per the model page; 1570 tris)
+Page: https://poly.pizza/m/obYD8hWLTZ
+
+Stone Tower by Quaternius (CC0 1.0, per the model page; 3176 tris)
+Page: https://poly.pizza/m/Rz4U5dZJz8
+
+Stone Tower by Quaternius (CC0 1.0, per the model page; 3564 tris)
+Page: https://poly.pizza/m/dJLAD6p90F
+
+Tower by Quaternius (CC0 1.0, per the model page; 1898 tris)
+Page: https://poly.pizza/m/iuMDwgTRMU
+
+Tower Windmill by Quaternius (CC0 1.0, per the model page; 4464 tris)
+Page: https://poly.pizza/m/52yaPyaAAG
+
+Turbine by Kay Lousberg (CC0 1.0, per the model page; 632 tris)
+Page: https://poly.pizza/m/79RIeBw3Wk
+
+Windmill by Quaternius (CC0 1.0, per the model page; 1714 tris)
+Page: https://poly.pizza/m/WUbU1Nct2W

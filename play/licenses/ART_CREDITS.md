@@ -54,14 +54,15 @@ CC0 asks for no attribution; these credits are given as thanks and as a record.
 - **Unity Labs Paris**, "Free VFX image sequences and flipbooks", Flame03 (16x4 flipbook), CC0 1.0
   (https://unity.com/blog/engine-platform/free-vfx-image-sequences-flipbooks): `assets/fx/flame03.png`, see
   `assets/fx/SOURCES.md`.
-- **Kenney** (https://kenney.nl) "Pirate Kit" and "Watercraft Kit", and **Kay Lousberg** (https://kaylousberg.com)
-  "KayKit City Builder Bits", CC0 1.0 (2.2.6 landmarks): towers recoloured as bell towers, stone towers and a
-  lighthouse (tower-complete-large/-small), cargo ship, ocean liner, tug, sailing, fishing, house and row boats,
-  sailing ship, shipwreck and a water tower; with the Quaternius Zombie Apocalypse Kit's water tower (above). Baked
-  to vertex colours into `assets/arenas/landmarks/landmarks.res` by `tools/bake_landmarks.gd` (list and colour
-  changes: `tools/landmarks_bake.json`); placed outside the playable area by `scripts/district_landmarks.gd`
-  (LANDMARKS). Sources kept in `.tools/map-assets/`. Licence notices: `assets/arenas/landmarks/LICENSE.txt`
-  (copied to `licenses/` in the release packages).
+- **Kenney** (https://kenney.nl) "Watercraft Kit" and **Kay Lousberg** (https://kaylousberg.com) "Turbine", CC0 1.0
+  (2.2.6 landmarks, 2.5.1 redone): cargo ship, ocean liner, tug, sailing, fishing, house and row boats; with the
+  Quaternius Zombie Apocalypse Kit's water tower (above) and the Poly Pizza models below (all CC0 1.0 per their pages,
+  pages and authors in `.tools/map-assets/polypizza-*/SOURCE.txt`): Church (CreativeTrio), Bell Tower, Windmill, Tower
+  Windmill, Stone Tower x2, Tower, Silo (Quaternius), Skyscraper x4 (Kenney), Light House (MaverickFX). Baked to vertex
+  colours into `assets/arenas/landmarks/landmarks.res` by `tools/bake_landmarks.gd` (list and colour changes:
+  `tools/landmarks_bake.json`); placed outside the playable area by `scripts/district_landmarks.gd` (LANDMARKS).
+  Sources kept in `.tools/map-assets/`. Licence notices: `assets/arenas/landmarks/LICENSE.txt` (copied to `licenses/`
+  in the release packages).
 
 ## AI-generated texture
 
