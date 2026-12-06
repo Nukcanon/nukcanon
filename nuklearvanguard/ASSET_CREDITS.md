@@ -143,8 +143,10 @@
 | victory_fanfare_1.ogg | Victory Fanfare | Universfield | https://pixabay.com/sound-effects/152480/ | Pixabay Content License |
 | victory_fanfare_2.ogg | Success Fanfare Trumpets | freesound_community | https://pixabay.com/sound-effects/6185/ | Pixabay Content License |
 | victory_fanfare_3.ogg | Tada Fanfare A | freesound_community | https://pixabay.com/sound-effects/6313/ | Pixabay Content License |
-| water_splash_1.ogg | Water Splash | Universfield | https://pixabay.com/sound-effects/199583/ | Pixabay Content License |
-| water_splash_2.ogg | Water Splash Effect | DRAGON-STUDIO | https://pixabay.com/sound-effects/443133/ | Pixabay Content License |
+| water_splash_1.ogg | Water Splash 02 | Universfield | https://pixabay.com/sound-effects/352021/ | Pixabay Content License |
+| water_splash_2.ogg | Big Rock Splash 5 | DRAGON-STUDIO | https://pixabay.com/sound-effects/467472/ | Pixabay Content License |
+| water_hit.ogg | Water Splash Type 4 | ribhavagrawal | https://pixabay.com/sound-effects/265467/ | Pixabay Content License |
+| water_bomb.ogg | Big Rock Splash 3 + Large Underwater Explosion(겹쳐 이음) | DRAGON-STUDIO, DavidDumaisAudio | https://pixabay.com/sound-effects/467476/ , https://pixabay.com/sound-effects/190270/ | Pixabay Content License |
 | water_splash_3.ogg | Water Splash | Universfield | https://pixabay.com/sound-effects/229315/ | Pixabay Content License |
 | waterfall_1.ogg | Waterfall Sounds | tramp963 | https://pixabay.com/sound-effects/259625/ | Pixabay Content License |
 | waterfall_2.ogg | waterfall | eisenkern1982 | https://pixabay.com/sound-effects/176958/ | Pixabay Content License |
@@ -209,7 +211,7 @@ CC0는 공개 영역 헌정이라 표시 의무가 없습니다(제작자는 예
 | Magic Cliffs Environment (Gamekit) | Ansimuz | https://ansimuz.itch.io/magic-cliffs-environment — CC0 1.0 | 지형·배경 조각(색표 교체·자르기·이어 붙이기) |
 | RC Art - Muzzle Effects | **Reactorcore (RC Art)** | https://opengameart.org/content/gun-muzzle-flash-effects-fire-and-ion-and-melee — OpenGameArt 페이지는 CC0, 일부 목록은 CC BY 4.0(https://creativecommons.org/licenses/by/4.0/) | 총구 불꽃 `flash_*.png`(프레임 자르기·정렬, edited). 안전하게 제작자를 표시함 |
 
-구름·배경 그림은 색을 게임 색띠로 다시 칠하고 줄이거나 조각을 겹쳐 배치한 것입니다. 큰 볼거리·근경 잔해·땅·탄·상자·아이템 그림과 캐릭터·적·탈것 도트 그림은 직접 만든 것입니다. 권장 표시: "Cloud art: Jetrel (Frogatto), FabinhoSC — CC0", "Background art: Luis Zuno (ansimuz), CC0".
+구름·배경 그림은 색을 게임 색띠로 다시 칠하고 줄이거나 조각을 겹쳐 배치한 것입니다. 큰 볼거리·근경 잔해·땅·탄·상자·아이템 그림과 캐릭터·적·탈것 도트 그림은 직접 만든 것입니다. 포로를 숨긴 덮개·문 덧그림(`assets/items/hide_*`, 굽기 도구 `pixhide.py`)도 직접 그린 도트 그림입니다. 권장 표시: "Cloud art: Jetrel (Frogatto), FabinhoSC — CC0", "Background art: Luis Zuno (ansimuz), CC0".
 
 ## Google Gemini로 생성한 그림
 
