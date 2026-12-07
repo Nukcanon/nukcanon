@@ -115,9 +115,18 @@ body {
 #boot .boot-fill {height:100%;width:0;background:#6cdfc3;}
 #portrait {display:none;position:fixed;inset:0;z-index:30;background:#112631;color:white;place-content:center;text-align:center;font:20px system-ui;padding:30px;}
 @media (orientation:portrait) and (pointer:coarse) {body.started #portrait{display:grid}}
+/* (12-07 사용자: 모바일에서 입력 칸을 누르면 키보드가 떠 창이 사라짐) 터치 기기의 글자 입력 창 - 화면 맨 위, 게임 메뉴와 같은 색(UiSkin) */
+#textentry {position:fixed;inset:0;z-index:40;background:rgba(6,12,18,.72);display:flex;align-items:flex-start;justify-content:center;padding:max(8px,env(safe-area-inset-top,0)) 12px 0;box-sizing:border-box;touch-action:manipulation;}
+#textentry .te-box {width:min(100%,560px);background:#18222c;border:1px solid #3a4856;padding:10px 14px 12px;box-sizing:border-box;font-family:IncBoot,system-ui,sans-serif;color:#eef3f6;}
+#textentry .te-title {font-size:16px;color:#b8ccd2;margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#textentry input {width:100%;box-sizing:border-box;font:18px system-ui,sans-serif;padding:10px 12px;background:#0e151c;color:#fff;border:2px solid #ffd23f;border-radius:0;outline:none;}
+#textentry .te-row {display:flex;gap:10px;margin-top:10px;}
+#textentry .te-row button {flex:1;font:17px IncBoot,system-ui,sans-serif;padding:11px 8px;border:0;border-radius:0;cursor:pointer;}
+#textentry .te-cancel {background:#2e3a46;color:#eef3f6;}
+#textentry .te-ok {background:#ffd23f;color:#141a20;}
 </style>
-		<link id="-gd-engine-icon" rel="icon" type="image/png" href="game-0aaa62604bd8.icon.png" />
-<link rel="apple-touch-icon" href="game-0aaa62604bd8.apple-touch-icon.png"/>
+		<link id="-gd-engine-icon" rel="icon" type="image/png" href="game-f9ce6492dd1d.icon.png" />
+<link rel="apple-touch-icon" href="game-f9ce6492dd1d.apple-touch-icon.png"/>
 
 	</head>
 	<body>
@@ -134,7 +143,7 @@ body {
 		</noscript>
 
 		<div id="status">
-			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="game-0aaa62604bd8.png" alt="">
+			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="game-f9ce6492dd1d.png" alt="">
 			<progress id="status-progress"></progress>
 			<div id="status-notice"></div>
 		</div>
@@ -540,9 +549,9 @@ gameCanvas.getContext=function(type,attributes){
   };
 })();
 </script>
-<script src="game-0aaa62604bd8.js"></script>
+<script src="game-f9ce6492dd1d.js"></script>
 		<script>
-const GODOT_CONFIG = {"args": [], "canvasResizePolicy": 2, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": true, "executable": "game-0aaa62604bd8", "experimentalVK": false, "fileSizes": {"game-0aaa62604bd8.pck": 101753408, "game-0aaa62604bd8.wasm": 39514754, "game-0aaa62604bd8.maps.pck": 78667380}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4};
+const GODOT_CONFIG = {"args": [], "canvasResizePolicy": 2, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": true, "executable": "game-f9ce6492dd1d", "experimentalVK": false, "fileSizes": {"game-f9ce6492dd1d.pck": 101760328, "game-f9ce6492dd1d.wasm": 39514754, "game-f9ce6492dd1d.maps.pck": 78672180}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4};
 const GODOT_THREADS_ENABLED = false;
 window.incShaderPrewarmUrl=GODOT_CONFIG.executable+'.shaders.json';
 if(/[?&]prewarm=early(&|$)/.test(location.search))window.incShaderPrewarm(window.incShaderPrewarmUrl);
@@ -863,6 +872,21 @@ canvasElement.addEventListener('webglcontextlost',()=>{
 			const watch = setInterval(() => { if (launched || !startButton.disabled) { clearInterval(watch); return; } if (performance.now() - filesChanged > STALL_MS) openStart(); }, 500);
 		} else openStart();
 	}
+	// (12-07 사용자: 모바일에서 입력 칸을 누르면 키보드가 떠 게임 창이 사라짐) 터치 기기의 글자 칸은 이 창에서 적는다(game/scripts/touch_text_entry.gd).
+	// done(글자, Enter였는지)는 확인·Enter에서만 부름, 취소는 부르지 않음. 키 입력은 게임으로 넘기지 않는다.
+	window.incTextEntry=(title,value,secret,maxLen,done)=>{
+		document.getElementById('textentry')?.remove();
+		const wrap=document.createElement('div');wrap.id='textentry';
+		wrap.innerHTML='<div class="te-box"><div class="te-title"></div><input autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"><div class="te-row"><button type="button" class="te-cancel">취소</button><button type="button" class="te-ok">확인</button></div></div>';
+		const input=wrap.querySelector('input');wrap.querySelector('.te-title').textContent=String(title||'');
+		input.type=secret?'password':'text';input.value=String(value??'');if(Number(maxLen)>0)input.maxLength=Number(maxLen);
+		let closed=false;
+		const close=(ok,submit)=>{if(closed)return;closed=true;const text=input.value;input.blur();wrap.remove();document.getElementById('canvas')?.focus();if(ok)try{done(text,submit);}catch(error){console.warn('Text entry:',error.message);}};
+		wrap.querySelector('.te-cancel').onclick=()=>close(false,false);
+		wrap.querySelector('.te-ok').onclick=()=>close(true,false);
+		for(const type of ['keydown','keyup','keypress'])input.addEventListener(type,e=>{e.stopPropagation();if(type!=='keydown')return;if(e.key==='Enter'){e.preventDefault();close(true,true);}else if(e.key==='Escape'){e.preventDefault();close(false,false);}});
+		document.body.appendChild(wrap);input.focus();try{input.setSelectionRange(input.value.length,input.value.length);}catch(error){}
+	};
 	// 1.4.5: the game calls this when play begins (after the start click, within
 	// the browser's user-activation window); the button below stays as before.
 	window.incEnterFullscreen=async()=>{try{if(!document.fullscreenElement){await document.documentElement.requestFullscreen();}if(navigator.maxTouchPoints>0&&screen.orientation?.lock)await screen.orientation.lock('landscape').catch(()=>{});}catch(error){console.warn('Fullscreen unavailable:',error.message);}};
