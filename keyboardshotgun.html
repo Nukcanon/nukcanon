@@ -44,7 +44,6 @@
     .app-page .install-help .steps li{margin:0 0 8px;padding-left:2px}
     .app-page .install-help .steps strong{color:var(--home-ink)}
     .app-page .ih-figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0 4px}
-    .app-page .install-help{max-width:680px;box-sizing:border-box}
     .app-page .ih-fig{display:flex;flex-direction:column;margin:0;min-width:0}
     .app-page .ih-figs .ih-win{flex:1}
     .app-page .ih-fig figcaption{margin-top:8px;font-size:.85rem;color:var(--home-muted);line-height:1.6}
@@ -95,6 +94,44 @@
         <!-- KS:cta:end -->
       </div>
     </section>
+    <section class="detail" aria-labelledby="howto-title">
+      <h2 id="howto-title">어떻게 하나요</h2>
+      <div class="two">
+        <div>
+          <h3>시작</h3>
+          <ol class="steps">
+            <li>닉네임과 캐릭터 색을 정합니다.</li>
+            <li><strong>방 만들기</strong>: 방 이름·비밀번호(선택)·라운드 수(3~30라운드)·AI 수를 정합니다. 방장은 참가하지 않고 큰 화면에 순위만 띄울 수도 있습니다.</li>
+            <li><strong>방 목록</strong>: 인터넷(WAN) 방·내부망(LAN) 방(설치판)에서 원하는 방을 골라 들어갑니다. 방 번호로도 들어갈 수 있습니다.</li>
+            <li><strong>대기실</strong>: 참가자는 「준비」를 누르거나 「관전」으로 구경만 할 수 있습니다. 방장은 「방장 넘기기」·「내보내기」를, 참가자는 「내보내기 투표」를 쓸 수 있습니다. 방장이 나가도 다른 사람이 이어받아 계속합니다.</li>
+            <li><strong>경기 결과</strong>: 「다시 하기」로 같은 사람끼리 바로 한 경기 더. 1위가 동점이면 동점인 사람끼리 「동점 대결」을 한 번 더 합니다.</li>
+            <li><strong>혼자 하기</strong>: AI와 바로 겨룹니다. 경기 중 게임 메뉴(Esc)에서 라운드 수를 바꿀 수 있습니다.</li>
+          </ol>
+        </div>
+        <div>
+          <h3>조작</h3>
+          <ol class="steps">
+            <li><strong>PC</strong>: ← ↓ → 또는 A S D. 버튼 하나만 쓰는 게임은 아무 키나·스페이스.</li>
+            <li><strong>휴대폰</strong>: 화면 아래 큰 버튼(빨강○·파랑△·초록□).</li>
+            <li>라운드마다 규칙 한 줄이 먼저 나오고, 3·2·1 뒤에 시작합니다. 라운드 순위대로 1등 100점 ~ 꼴찌 10점.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    <section class="detail wide" aria-labelledby="notes-title">
+      <h2 id="notes-title">알아 두기</h2>
+      <ul class="notes">
+        <li>웹판은 <strong>인터넷(WAN) 접속</strong>만, 설치판은 <strong>내부망(LAN) 접속</strong>까지 됩니다. 내부망(LAN) 방은 공유기에 따라 기기끼리 연결되지 않을 수 있습니다.</li>
+        <li>방장과 참가자 사이의 내용은 암호화되어 중계 서버도 볼 수 없습니다. 대기실 위의 확인 글자가 방장 화면과 같은지 서로 맞춰 보세요.</li>
+        <li>회원 가입이나 개인 정보 입력이 없습니다. 닉네임·설정은 이 기기 브라우저에만 저장됩니다.</li>
+        <li>설치판에 코드 서명이 없어 Windows가 경고할 수 있습니다. <a href="#install-help">설치 차단 안내</a>를 보세요. 무료로 쓸 수 있고, 재배포와 판매는 할 수 없습니다. <a href="keyboardshotgun/LICENSE.txt">이용 조건 전문</a></li>
+        <li>그림은 Kenney(CC0) 묶음, 효과음·음악은 CC0와 Pixabay 라이선스 음원입니다. 출처는 <a href="keyboardshotgun/SOUND_CREDITS.txt">SOUND_CREDITS.txt</a>, 오픈소스 고지는 <a href="keyboardshotgun/THIRD_PARTY_LICENSES.txt">THIRD_PARTY_LICENSES.txt</a>에 있습니다.</li>
+        <!-- KS:notes:begin -->
+        <li>버전 0.3.2 · <a href="https://github.com/Nukcanon/nukcanon/releases/download/keyboardshotgun-v0.3.2/SHA256SUMS.txt">파일 확인값(SHA-256)</a> · 설치판 <code>75895e6217c56121e9631e9e92c2186483feb0d786510c459f0a7aebb4759f62</code></li>
+        <!-- KS:notes:end -->
+        <li>문의: <a href="mailto:contact@nukcanon.com">contact@nukcanon.com</a></li>
+      </ul>
+    </section>
     <section class="detail wide install-help" id="install-help" aria-labelledby="install-help-title">
         <h2 id="install-help-title">설치가 차단될 때</h2>
         <p>설치 파일에 코드 서명이 없어 Windows가 경고합니다. 악성 코드가 발견된 것은 아니며, 서명 없는 새 파일에 나타나는 기본 보호 기능입니다.</p>
@@ -137,44 +174,6 @@
           <li>설치 파일을 다시 실행합니다.</li>
         </ol>
         <p class="small-note">참고: 최신 Windows 11에서는 나중에 같은 곳에서 다시 켤 수 있지만, 다시 켜면 키보드 샷건도 실행이 막힙니다. 끄고 싶지 않으면 위 <strong>웹에서 바로 하기</strong>로 설치 없이 하세요(인터넷(WAN) 접속·혼자 하기 가능).</p>
-      </section>
-    <section class="detail" aria-labelledby="howto-title">
-      <h2 id="howto-title">어떻게 하나요</h2>
-      <div class="two">
-        <div>
-          <h3>시작</h3>
-          <ol class="steps">
-            <li>닉네임과 캐릭터 색을 정합니다.</li>
-            <li><strong>방 만들기</strong>: 방 이름·비밀번호(선택)·라운드 수(3~30라운드)·AI 수를 정합니다. 방장은 참가하지 않고 큰 화면에 순위만 띄울 수도 있습니다.</li>
-            <li><strong>방 목록</strong>: 인터넷(WAN) 방·내부망(LAN) 방(설치판)에서 원하는 방을 골라 들어갑니다. 방 번호로도 들어갈 수 있습니다.</li>
-            <li><strong>대기실</strong>: 참가자는 「준비」를 누르거나 「관전」으로 구경만 할 수 있습니다. 방장은 「방장 넘기기」·「내보내기」를, 참가자는 「내보내기 투표」를 쓸 수 있습니다. 방장이 나가도 다른 사람이 이어받아 계속합니다.</li>
-            <li><strong>경기 결과</strong>: 「다시 하기」로 같은 사람끼리 바로 한 경기 더. 1위가 동점이면 동점인 사람끼리 「동점 대결」을 한 번 더 합니다.</li>
-            <li><strong>혼자 하기</strong>: AI와 바로 겨룹니다. 경기 중 게임 메뉴(Esc)에서 라운드 수를 바꿀 수 있습니다.</li>
-          </ol>
-        </div>
-        <div>
-          <h3>조작</h3>
-          <ol class="steps">
-            <li><strong>PC</strong>: ← ↓ → 또는 A S D. 버튼 하나만 쓰는 게임은 아무 키나·스페이스.</li>
-            <li><strong>휴대폰</strong>: 화면 아래 큰 버튼(빨강○·파랑△·초록□).</li>
-            <li>라운드마다 규칙 한 줄이 먼저 나오고, 3·2·1 뒤에 시작합니다. 라운드 순위대로 1등 100점 ~ 꼴찌 10점.</li>
-          </ol>
-        </div>
-      </div>
-    </section>
-    <section class="detail wide" aria-labelledby="notes-title">
-      <h2 id="notes-title">알아 두기</h2>
-      <ul class="notes">
-        <li>웹판은 <strong>인터넷(WAN) 접속</strong>만, 설치판은 <strong>내부망(LAN) 접속</strong>까지 됩니다. 내부망(LAN) 방은 공유기에 따라 기기끼리 연결되지 않을 수 있습니다.</li>
-        <li>방장과 참가자 사이의 내용은 암호화되어 중계 서버도 볼 수 없습니다. 대기실 위의 확인 글자가 방장 화면과 같은지 서로 맞춰 보세요.</li>
-        <li>회원 가입이나 개인 정보 입력이 없습니다. 닉네임·설정은 이 기기 브라우저에만 저장됩니다.</li>
-        <li>설치판에 코드 서명이 없어 Windows가 경고할 수 있습니다. <a href="#install-help">설치 차단 안내</a>를 보세요. 무료로 쓸 수 있고, 재배포와 판매는 할 수 없습니다. <a href="keyboardshotgun/LICENSE.txt">이용 조건 전문</a></li>
-        <li>그림은 Kenney(CC0) 묶음, 효과음·음악은 CC0와 Pixabay 라이선스 음원입니다. 출처는 <a href="keyboardshotgun/SOUND_CREDITS.txt">SOUND_CREDITS.txt</a>, 오픈소스 고지는 <a href="keyboardshotgun/THIRD_PARTY_LICENSES.txt">THIRD_PARTY_LICENSES.txt</a>에 있습니다.</li>
-        <!-- KS:notes:begin -->
-        <li>버전 0.3.2 · <a href="https://github.com/Nukcanon/nukcanon/releases/download/keyboardshotgun-v0.3.2/SHA256SUMS.txt">파일 확인값(SHA-256)</a> · 설치판 <code>75895e6217c56121e9631e9e92c2186483feb0d786510c459f0a7aebb4759f62</code></li>
-        <!-- KS:notes:end -->
-        <li>문의: <a href="mailto:contact@nukcanon.com">contact@nukcanon.com</a></li>
-      </ul>
     </section>
   </main>
   <footer class="site-footer"><p><strong>Nukcanon</strong><span aria-hidden="true">·</span> Maker project archive</p><p class="footer-links"><a href="terms.html">이용약관</a><span aria-hidden="true">·</span><a href="privacy.html">개인정보 처리방침</a></p></footer>
