@@ -103,6 +103,8 @@ Only a description of these files was kept when they were added; each is the clo
 - ["Metal pipe Swing-1"](https://pixabay.com/sound-effects/musical-metal-pipe-swing-1-47741/) by freesound_community (Pixabay id 47741) - used in `rocket_insert`.
 - ["Pipe Bang"](https://pixabay.com/sound-effects/film-special-effects-pipe-bang-306438/) by unknown (Pixabay id 306438) - used in `rocket_insert`.
 - ["clothes drop 2 (or another clothes-drop clip)"](https://pixabay.com/sound-effects/household-clothes-drop-2-40202/) by freesound_community (Pixabay id 40202) - used in `plate_on`.
+- ["Ding Sound"](https://pixabay.com/sound-effects/ding-sound-246413/) by lesiakower (taken from the file name lesiakower-ding-sound-246413.mp3; not checked on the site) (Pixabay id 246413) - used in `callout_here`.
+- ["Ding"](https://pixabay.com/sound-effects/ding-36029/) by freesound_community (taken from the file name freesound_community-ding-36029.mp3; not checked on the site) (Pixabay id 36029) - used in `callout_enemy`.
 
 ## Free-licence packs and generated sounds
 
@@ -319,6 +321,8 @@ was not identified, so no author or id is listed.
 | `dash_swoosh` | Pixabay Content License | Pixabay 77575 | ds_u 0.00-5.00 s, 1.2 s fade, level matched to skill -2 dB; `tools/combat_audio_v228.py (table: tools/combat_audio_v228_table.py)` |
 | `device_break` | Pixabay Content License | Pixabay 155027; Pixabay 47821 | sp_u 0.02-0.90 s spark first, the explosion clip (1.25 s, x0.75) from 0.25 s, level matched to explosion; `tools/combat_audio_v228.py (table: tools/combat_audio_v228_table.py)` |
 | `cover_break` | Pixabay Content License | Pixabay 356127; Pixabay 155027 | sp_u 0.02-0.90 s spark first, cb_u 0.58-2.60 s (the fall, x0.75) from 0.25 s, 1 s fade, level matched to explosion -4 dB; `tools/combat_audio_v228.py (table: tools/combat_audio_v228_table.py)` |
+| `callout_here` | Pixabay Content License | Pixabay 246413 (likely) | whole ding, leading silence trimmed, 4 ms fade-in and 0.15 s cosine fade-out, level matched (here / help / careful call); `tools/build_audio_v256_only.py` |
+| `callout_enemy` | Pixabay Content License | Pixabay 36029 (likely) | whole ding, leading silence trimmed, 4 ms fade-in and 0.15 s cosine fade-out, level matched (enemy spotted call); `tools/build_audio_v256_only.py` |
 
 No audio from Metal Slug, Call of Duty, Counter-Strike, VALORANT or other games is knowingly included. The authors of the
 sources above do not endorse this game.

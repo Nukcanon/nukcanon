@@ -995,6 +995,46 @@
    "status": "confirmed",
    "local": "tools/foley/pixabay_v228_cover_break.wav",
    "note": "Supplied by the user (downloaded file dragon-studio-falling-tree-356127.mp3); author as in the file name."
+  },
+  "px_ding_246413": {
+   "site": "Pixabay",
+   "title": "Ding Sound",
+   "author": "lesiakower (taken from the file name lesiakower-ding-sound-246413.mp3; not checked on the site)",
+   "pixabay_id": 246413,
+   "url": "https://pixabay.com/sound-effects/ding-sound-246413/",
+   "license": "Pixabay Content License",
+   "license_url": "https://pixabay.com/service/license-summary/",
+   "status": "likely",
+   "local": ".work/1209chat/sounds/src_user/lesiakower-ding-sound-246413.mp3 (chosen by the user; not shipped; cut by tools/build_audio_v256_only.py)"
+  },
+  "px_ding_36029": {
+   "site": "Pixabay",
+   "title": "Ding",
+   "author": "freesound_community (taken from the file name freesound_community-ding-36029.mp3; not checked on the site)",
+   "pixabay_id": 36029,
+   "url": "https://pixabay.com/sound-effects/ding-36029/",
+   "license": "Pixabay Content License",
+   "license_url": "https://pixabay.com/service/license-summary/",
+   "status": "likely",
+   "local": ".work/1209chat/sounds/src_user/freesound_community-ding-36029.mp3 (chosen by the user; not shipped; cut by tools/build_audio_v256_only.py)"
+  },
+  "oga_sonar_ping": {
+   "site": "OpenGameArt",
+   "title": "Sonar Ping",
+   "author": "Spiceman",
+   "url": "https://opengameart.org/content/sonar-ping",
+   "license": "CC0-1.0",
+   "status": "confirmed",
+   "local": ".work/1209chat/sounds/src_oga/sonar_ping_0.mp3 (not shipped; cut by tools/build_audio_v256_only.py)"
+  },
+  "oga_alert_notification": {
+   "site": "OpenGameArt",
+   "title": "Alert/Notification Sound",
+   "author": "frosty ham",
+   "url": "https://opengameart.org/content/alertnotification-sound",
+   "license": "CC0-1.0",
+   "status": "confirmed",
+   "local": ".work/1209chat/sounds/src_oga/alert.wav (not shipped; cut by tools/build_audio_v256_only.py)"
   }
  },
  "sounds": {
@@ -2539,6 +2579,22 @@
    "recipe": "tools/combat_audio_v228.py (table: tools/combat_audio_v228_table.py)",
    "clip": "sp_u 0.02-0.90 s spark first, cb_u 0.58-2.60 s (the fall, x0.75) from 0.25 s, 1 s fade, level matched to explosion -4 dB",
    "note": "2.3.0 a cover destroyed"
+  },
+  "callout_here": {
+   "license": "Pixabay Content License",
+   "sources": [
+    "px_ding_246413"
+   ],
+   "recipe": "tools/build_audio_v256_only.py",
+   "clip": "whole ding, leading silence trimmed, 4 ms fade-in and 0.15 s cosine fade-out, level matched (here / help / careful call)"
+  },
+  "callout_enemy": {
+   "license": "Pixabay Content License",
+   "sources": [
+    "px_ding_36029"
+   ],
+   "recipe": "tools/build_audio_v256_only.py",
+   "clip": "whole ding, leading silence trimmed, 4 ms fade-in and 0.15 s cosine fade-out, level matched (enemy spotted call)"
   }
  }
 }
