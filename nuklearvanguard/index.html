@@ -14,7 +14,8 @@
      - 화면 오른쪽 위 구석 「전체 화면」 단추(공통 이름). 전체 화면 동안 navigator.keyboard.lock(['Escape'])로
        Esc를 게임이 받는다(Chrome·Edge·Opera, https). 끝낼 때는 Esc 길게 누르기(브라우저 기본) 또는 단추.
      - 잠글 수 없는 브라우저(Firefox·Safari)에서 Esc로 전체 화면이 풀리면 게임에 window.nvOnFullscreenLost()를
-       알린다(게임이 JavaScriptBridge로 등록해 두면 일시정지 메뉴를 연다 — 게시_준비.md 「코드 담당」). -->
+       알린다(게임이 JavaScriptBridge로 등록해 두면 일시정지 메뉴를 연다 — 게시_준비.md 「코드 담당」).
+     - 통신 판 방장: 탭이 가려지거나 돌아오면 window.nvOnHidden(1|0)(NetSession.tab_hidden — 참가자는 최대 60초 기다림). -->
 <style>
 :root{--bg:#0b0e14;--panel:#141a24;--line:#2c3646;--ink:#eef2f7;--muted:#a9b4c4;--accent:#f0b23a;--accent-ink:#1b1305;--warn:#5b3943}
 html,body,#canvas{margin:0;padding:0;border:0}
@@ -103,7 +104,7 @@ body{color:var(--ink);background:var(--bg);overflow:hidden;touch-action:none;-we
 </div>
 <script src="index.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":90955340,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":91703060,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -207,6 +208,8 @@ const engine = new Engine(GODOT_CONFIG);
 	// 게임(GDScript)에서 부를 수 있게: JavaScriptBridge.eval("nvToggleFullscreen()") — 사용자 입력 처리 중에만 브라우저가 허용
 	window.nvToggleFullscreen = () => { if (document.fullscreenElement) { byButton = true; document.exitFullscreen().catch(() => { byButton = false; }); } else enterFullscreen(); };
 	window.nvIsFullscreen = () => !!document.fullscreenElement;
+	// 통신 판 방장 탭이 가려짐·돌아옴(조율 ⑤): 게임이 window.nvOnHidden을 등록해 두면 가려지기 직전·돌아온 직후 한 번씩 알림(참가자에게 「방장 화면 가려짐」)
+	document.addEventListener('visibilitychange', () => { if (typeof window.nvOnHidden === 'function') { try { window.nvOnHidden(document.hidden ? 1 : 0); } catch (e) { console.warn(e); } } });
 
 	const missing = Engine.getMissingFeatures({ threads: GODOT_THREADS_ENABLED });
 	if (missing.length !== 0) {

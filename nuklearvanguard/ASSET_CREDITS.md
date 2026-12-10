@@ -157,6 +157,21 @@
 | drone_loop.ogg | Drone Fly | klemenflerin | https://pixabay.com/sound-effects/397287/ | Pixabay Content License |
 | blade_hit.ogg | knife slice | freesound_community | https://pixabay.com/sound-effects/41231/ | Pixabay Content License |
 | drone_shot.ogg | laser | freesound_community | https://pixabay.com/sound-effects/45816/ | Pixabay Content License |
+| step_leaper.ogg | servo + big robot footstep 015 (겹쳐 이음) | Pixabay(주소 참조) | https://pixabay.com/sound-effects/96129/ , https://pixabay.com/sound-effects/445103/ | Pixabay Content License |
+| step_guard.ogg | servo motor + three legged robot walker (겹쳐 이음) | Pixabay(주소 참조) | https://pixabay.com/sound-effects/103644/ , https://pixabay.com/sound-effects/86726/ | Pixabay Content License |
+| step_walker.ogg | robot mechanism 02 + big robot footstep 006 (겹쳐 이음) | Pixabay(주소 참조) | https://pixabay.com/sound-effects/428024/ , https://pixabay.com/sound-effects/423600/ | Pixabay Content License |
+| step_leaper_b.ogg | servo + big robot footstep 014 (겹쳐 이음) | Pixabay(주소 참조) | https://pixabay.com/sound-effects/96129/ , https://pixabay.com/sound-effects/445104/ | Pixabay Content License |
+| step_guard_b.ogg | servo motor + three legged robot walker (겹쳐 이음) | Pixabay(주소 참조) | https://pixabay.com/sound-effects/103644/ , https://pixabay.com/sound-effects/86726/ | Pixabay Content License |
+| step_walker_b.ogg | robot mechanism 02 + large mech robot steps (겹쳐 이음) | Pixabay(주소 참조) | https://pixabay.com/sound-effects/428024/ , https://pixabay.com/sound-effects/432560/ | Pixabay Content License |
+| argus_push.ogg | robot mechanism 02 + big robot footstep 021 + deep loud thud (겹쳐 이음) | Pixabay(주소 참조) | https://pixabay.com/sound-effects/428024/ , https://pixabay.com/sound-effects/571500/ , https://pixabay.com/sound-effects/482868/ | Pixabay Content License |
+| argus_push_b.ogg | robot mechanism 03 + heavy boulder thud + deep loud thud (겹쳐 이음) | Pixabay(주소 참조) | https://pixabay.com/sound-effects/500870/ , https://pixabay.com/sound-effects/515257/ , https://pixabay.com/sound-effects/482868/ | Pixabay Content License |
+| pod_hover_loop.ogg | spaceship | freesound_community | https://pixabay.com/sound-effects/70995/ | Pixabay Content License |
+| argus_saw.ogg | long saw | freesound_community | https://pixabay.com/sound-effects/43911/ | Pixabay Content License |
+| loco_whistle.ogg | steam train at crossing | freesound_community | https://pixabay.com/sound-effects/62158/ | Pixabay Content License |
+| loco_steam.ogg | steam sfx | freesound_community | https://pixabay.com/sound-effects/26907/ | Pixabay Content License |
+| pod_orb.ogg | scifi weapon charging 01 | Pixabay(주소 참조) | https://pixabay.com/sound-effects/96645/ | Pixabay Content License |
+| charge_engine.ogg | car engine | DRAGON-STUDIO | https://pixabay.com/sound-effects/372477/ | Pixabay Content License |
+| lifter_drop.ogg | hard heavy impact + hard landing (겹쳐 이음) | Pixabay(주소 참조) | https://pixabay.com/sound-effects/515256/ , https://pixabay.com/sound-effects/144428/ | Pixabay Content License |
 
 ## 소리 (CC0 · CC BY 4.0)
 
