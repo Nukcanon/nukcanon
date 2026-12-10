@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0066cc">
+  <title>점수 확인 사인 · Nukcanon</title>
+  <meta name="description" content="점수 확인 사인: 나이스 일람표에 학생 확인 사인을 받아 넣는 웹앱 안내와 사용 방법">
+  <link rel="stylesheet" href="css/style.css?v=20261009-1">
+  <style>
+    .app-page .hero{max-width:800px}
+    .app-page .app-title{display:flex;align-items:center;gap:16px}
+    .app-page .app-icon{display:grid;flex:none;place-items:center;width:64px;height:64px;border-radius:14px;color:#fff;background:var(--home-primary)}
+    .app-page .app-icon svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    .app-page .hero .intro{max-width:680px;margin:14px 0 18px;color:var(--home-muted);line-height:1.8}
+    .app-page .cta-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 12px;align-items:start}
+    .app-page .cta{display:flex;flex-direction:column;align-items:center;min-width:0}
+    .app-page .download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;gap:6px;padding:15px 10px;border-radius:12px;color:#fff;background:var(--home-primary);font-weight:800;font-size:.88rem;white-space:nowrap;box-shadow:var(--home-shadow)}
+    .app-page .download:hover{background:var(--home-primary-dark);text-decoration:none}
+    .app-page .download:focus-visible{outline:3px solid var(--home-accent);outline-offset:4px}
+    .app-page .detail{display:block;padding:24px;border:1px solid var(--home-line);border-radius:18px;background:var(--home-surface);box-shadow:var(--home-shadow);min-width:0}
+    .app-page .detail h2{font-size:1.15rem;margin:0 0 14px;color:var(--home-ink)}
+    .app-page .detail h3{font-size:1rem;margin:0 0 10px;color:var(--home-ink)}
+    .app-page .detail p,.app-page .detail li{color:var(--home-muted);line-height:1.75;font-size:.94rem}
+    .app-page .wide{margin-top:18px}
+    .app-page .steps{margin:0;padding-left:22px}
+    .app-page .steps li{margin:0 0 8px;padding-left:2px}
+    .app-page .steps li:last-child{margin-bottom:0}
+    .app-page .steps strong{color:var(--home-ink)}
+    .app-page .notes{margin:0;padding-left:20px}
+    .app-page .notes li{margin:0 0 6px}
+    .app-page code{padding:1px 5px;border-radius:5px;background:var(--home-surface-soft);color:var(--home-ink);font-size:.88em;word-break:break-all}
+    .app-page .detail .small-note{font-size:.85rem}
+    .app-page .cta-row{grid-template-columns:minmax(0,260px)}
+    .app-page .shot{margin:14px 0 4px}
+    .app-page .shot.phone img{max-width:300px}
+    .app-page .shot img{display:block;max-width:100%;height:auto;border:1px solid var(--home-line);border-radius:12px}
+    .app-page .shot figcaption{margin-top:8px;font-size:.85rem;color:var(--home-muted);line-height:1.6}
+    .app-page pre{margin:10px 0 4px;padding:12px 14px;overflow-x:auto;border-radius:10px;background:var(--home-surface-soft);color:var(--home-ink);font-size:.78rem;line-height:1.6}
+  </style>
+</head>
+<body class="home-page app-page">
+  <a class="skip-link" href="#main-content">본문으로 바로가기</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="./index.html" aria-label="Nukcanon 홈"><span class="brand-copy"><strong>Nukcanon</strong><small>Project Archive</small></span></a>
+    <nav aria-label="주요 메뉴"><a class="home-link" href="./index.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1v-9Z"/></svg>Home</a></nav>
+  </div></header>
+  <main id="main-content" class="home-main">
+    <section class="hero" aria-labelledby="app-title">
+      <p class="eyebrow">SCORE SIGN</p>
+      <div class="app-title">
+        <span class="app-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v4h4M9 16c1-2 2-2 2.5 0s1.5 2 2.5 0 1.5-2 2 0"/></svg></span>
+        <h1 id="app-title">점수 확인 사인</h1>
+      </div>
+      <p class="intro">나이스 일람표를 올리면 학생이 자기 점수를 보고 사인합니다. 사인은 원본 엑셀의 비고칸에 그림으로 들어갑니다.</p>
+      <div class="cta-row">
+        <div class="cta">
+          <a class="download" href="https://sign.nukcanon.com" target="_blank" rel="noopener">열기 <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+    <section class="detail" aria-labelledby="feat-title">
+      <h2 id="feat-title">특징</h2>
+      <ul class="notes">
+        <li>설치 없이 PC·태블릿·휴대폰 브라우저에서 씁니다.</li>
+        <li>정기시험·수행평가 일람표(xlsx)를 여러 개 함께 올리면, 학생은 한 번 사인하고 모든 파일에 들어갑니다.</li>
+        <li>엑셀 양식은 바꾸지 않고 사인 그림만 얹습니다.</li>
+        <li>학생 화면에서는 다른 학생의 점수와 명단을 볼 수 없습니다. 나가거나 건너뛰려면 교사 PIN이 필요합니다.</li>
+        <li>자료는 교사 본인의 구글 계정(Firebase 무료 요금제)에만 저장됩니다.</li>
+      </ul>
+    </section>
+    <section class="detail wide" aria-labelledby="setup-title">
+      <h2 id="setup-title">처음 한 번 만들기</h2>
+      <ol class="steps">
+        <li>PC 크롬에서 <a href="https://shell.cloud.google.com/?show=terminal" target="_blank" rel="noopener">Cloud Shell</a>을 열고 구글 계정으로 로그인합니다.</li>
+        <li>아래 명령을 붙여 넣고 Enter를 누릅니다. 프로젝트 ID(영어 소문자·숫자·-, 6~30자)와 gmail을 물으면 넣습니다.
+          <pre>curl -fsSL https://sign.nukcanon.com/setup.sh | bash</pre>
+        </li>
+        <li>끝에 나온 Firebase 콘솔 주소를 열어 「Google」 로그인을 켭니다.</li>
+        <li>끝에 나온 앱 주소를 즐겨찾기에 추가합니다. 다음부터는 이 주소로 엽니다.</li>
+      </ol>
+    </section>
+    <section class="detail wide" aria-labelledby="use-title">
+      <h2 id="use-title">사용</h2>
+      <ol class="steps">
+        <li>앱 주소에서 구글 로그인 뒤 묶음(예: 2026년 1학기)을 만듭니다.</li>
+        <li>「파일 올리기」에서 나이스 일람표를 올립니다.</li>
+        <li>「학생 사인 받기」에서 반과 교사 PIN을 정하고 기기를 학생에게 건넵니다.</li>
+        <li>학생은 「점수 보기」를 누르고 사인한 뒤 「확인」을 누릅니다.</li>
+        <li>「사인 넣은 엑셀 받기」로 내려받습니다. 빠진 학생은 언제든 찾아서 다시 받습니다.</li>
+        <li>다른 교사와 함께 받으려면 묶음의 「함께 쓰기·이름」에 그 교사의 gmail을 넣습니다.</li>
+      </ol>
+      <figure class="shot phone"><img src="image/scoresign/student-phone.png" width="390" height="700" loading="lazy" alt="학생 사인 화면: 시험·수행평가 점수와 사인판"><figcaption>학생 사인 화면입니다. 이름과 점수는 꾸며 낸 것입니다.</figcaption></figure>
+    </section>
+  </main>
+  <footer class="site-footer"><p><strong>Nukcanon</strong><span aria-hidden="true">·</span> Maker project archive</p><p class="footer-links"><a href="terms.html">이용약관</a><span aria-hidden="true">·</span><a href="privacy.html">개인정보 처리방침</a></p></footer>
+  <script src="css/patch.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0fe9913d397145908a57258e03fb09d3"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
