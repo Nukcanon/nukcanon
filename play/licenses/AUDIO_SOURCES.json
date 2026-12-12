@@ -1035,6 +1035,37 @@
    "license": "CC0-1.0",
    "status": "confirmed",
    "local": ".work/1209chat/sounds/src_oga/alert.wav (not shipped; cut by tools/build_audio_v256_only.py)"
+  },
+  "fs_255716": {
+   "site": "Freesound",
+   "title": "Silenced Pistol Layered (Powerful)",
+   "author": "Paul368",
+   "url": "https://freesound.org/s/255716/",
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "status": "confirmed",
+   "local": "tools/foley/silenced_r1.wav, silenced_m4.wav"
+  },
+  "px_89439": {
+   "site": "Pixabay",
+   "title": "m1911 silenced gun firing",
+   "author": "freesound_community",
+   "pixabay_id": 89439,
+   "url": "https://pixabay.com/sound-effects/m1911-silenced-gun-firing-89439/",
+   "license": "Pixabay Content License",
+   "license_url": "https://pixabay.com/service/license-summary/",
+   "status": "confirmed",
+   "local": "tools/foley/silenced_r3.wav, silenced_c1.wav"
+  },
+  "elevenlabs": {
+   "site": "ElevenLabs",
+   "title": "punchy silencer gun shot",
+   "author": "ElevenLabs Sound Effects (generated)",
+   "url": "https://elevenlabs.io/sound-effects",
+   "license": "ElevenLabs terms (free plan: attribution, non-commercial)",
+   "license_url": "https://elevenlabs.io/terms-of-use",
+   "status": "confirmed",
+   "local": "tools/foley/silenced_a2.wav, silenced_c2.wav"
   }
  },
  "sounds": {
@@ -1049,14 +1080,12 @@
    "clip": "Q009 shots trimmed, pitched and layered with a CC0 thump and case click"
   },
   "gun_a2": {
-   "license": "CC-BY-SA-3.0",
+   "license": "ElevenLabs terms (free plan: attribution, non-commercial)",
    "sources": [
-    "q009",
-    "rubberduck",
-    "kenney"
+    "elevenlabs"
    ],
-   "recipe": "tools/combat_audio_v150.py",
-   "clip": "Q009 shots trimmed, pitched and layered with a CC0 thump and case click"
+   "recipe": "tools/combat_audio_v263.py",
+   "clip": "pitch x0.95, 0.40 s"
   },
   "gun_a3": {
    "license": "CC-BY-SA-3.0",
@@ -1079,12 +1108,12 @@
    "clip": "Q009 shots trimmed, pitched and layered with a CC0 thump and case click"
   },
   "gun_r1": {
-   "license": "Pixabay Content License",
+   "license": "CC0-1.0",
    "sources": [
-    "px_99749"
+    "fs_255716"
    ],
-   "recipe": "tools/combat_audio_v156.py",
-   "clip": "from 0.085 s, 0.8-0.95 s, slight per-weapon pitch"
+   "recipe": "tools/combat_audio_v263.py",
+   "clip": "pitch x0.92, 0.46 s"
   },
   "gun_r2": {
    "license": "Pixabay Content License",
@@ -1097,10 +1126,10 @@
   "gun_r3": {
    "license": "Pixabay Content License",
    "sources": [
-    "px_79846"
+    "px_89439"
    ],
-   "recipe": "tools/combat_audio_v156.py",
-   "clip": "from 0.035 s, 0.5-0.55 s"
+   "recipe": "tools/combat_audio_v263.py",
+   "clip": "pitch x0.92, 0.50 s"
   },
   "gun_r4": {
    "license": "Pixabay Content License",
@@ -1165,24 +1194,20 @@
    "clip": "Q009 shots trimmed, pitched and layered with a CC0 thump and case click"
   },
   "gun_c1": {
-   "license": "CC-BY-SA-3.0",
+   "license": "Pixabay Content License",
    "sources": [
-    "q009",
-    "rubberduck",
-    "kenney"
+    "px_89439"
    ],
-   "recipe": "tools/combat_audio_v150.py",
-   "clip": "Q009 shots trimmed, pitched and layered with a CC0 thump and case click"
+   "recipe": "tools/combat_audio_v263.py",
+   "clip": "pitch x1.08, 0.36 s"
   },
   "gun_c2": {
-   "license": "CC-BY-SA-3.0",
+   "license": "ElevenLabs terms (free plan: attribution, non-commercial)",
    "sources": [
-    "q009",
-    "rubberduck",
-    "kenney"
+    "elevenlabs"
    ],
-   "recipe": "tools/combat_audio_v150.py",
-   "clip": "Q009 shots trimmed, pitched and layered with a CC0 thump and case click"
+   "recipe": "tools/combat_audio_v263.py",
+   "clip": "pitch x1.12, 0.34 s"
   },
   "gun_c3": {
    "license": "CC-BY-SA-3.0",
@@ -1315,12 +1340,12 @@
    "clip": "filtered noise / sweeps (link_start with a Kenney cloth layer)"
   },
   "gun_m4": {
-   "license": "Pixabay Content License",
+   "license": "CC0-1.0",
    "sources": [
-    "px_99749"
+    "fs_255716"
    ],
-   "recipe": "tools/combat_audio_v156.py",
-   "clip": "from 0.085 s, 0.8-0.95 s, slight per-weapon pitch"
+   "recipe": "tools/combat_audio_v263.py",
+   "clip": "pitch x1.04, 0.42 s"
   },
   "step_stone_0": {
    "license": "CC0-1.0",

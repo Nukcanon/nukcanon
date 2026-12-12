@@ -14,14 +14,16 @@ Recipes (cuts, pitch, filters, mixing) are in the build scripts named for each s
 - **CC0 1.0** (https://creativecommons.org/publicdomain/zero/1.0/): sounds made only from Kenney / OpenGameArt CC0
   recordings and the game's own synthesis. These mixes are also offered under CC0.
 - **Kokoro-82M** (Apache-2.0 model, `AUDIO_KOKORO_LICENSE.txt`): the eleven English announcements are generated speech.
+- **ElevenLabs**: the shots of two silenced guns (`gun_a2`, `gun_c2`) were made with ElevenLabs Sound Effects (https://elevenlabs.io/).
+  These are provider-licensed samples, not CC0; free-plan output carries ElevenLabs' attribution and non-commercial terms.
 
 The game's own terms of use (`LICENSE.txt`, from 2.0.9: free to use, no redistribution or sale) do not replace any of
 these licences: each sound keeps the licence listed here.
 
 ## Pixabay sound effects (source confirmed)
 
-- ["Rifle Gunshot"](https://pixabay.com/sound-effects/rifle-gunshot-99749/) by freesound_community, originally by Mozfoo (Freesound) (Pixabay id 99749) - used in `gun_r1`, `gun_m4`.
-- ["Submachine Gun"](https://pixabay.com/sound-effects/submachine-gun-79846/) by freesound_community, originally by morganpurkis (Freesound) (Pixabay id 79846) - used in `gun_r3`, `gun_r4`, `gun_r5`, `gun_h1`, `gun_h2`.
+- ["Rifle Gunshot"](https://pixabay.com/sound-effects/rifle-gunshot-99749/) by freesound_community, originally by Mozfoo (Freesound) (Pixabay id 99749) - used in .
+- ["Submachine Gun"](https://pixabay.com/sound-effects/submachine-gun-79846/) by freesound_community, originally by morganpurkis (Freesound) (Pixabay id 79846) - used in `gun_r4`, `gun_r5`, `gun_h1`, `gun_h2`.
 - ["revovler sound"](https://pixabay.com/sound-effects/revovler-sound-328431/) by diega1241251 (Pixabay id 328431) - used in `gun_r2`, `gun_heavy_pistol`, `gun_eng_pistol`, `gun_dual_pistols`.
 - ["Punches"](https://pixabay.com/sound-effects/punches-65734/) by freesound_community, originally by Themiwa100 (Freesound) (Pixabay id 65734) - used in `hit`, `hit_v1`, `hit_v2`, `hit_v3`.
 - ["sword-sound"](https://pixabay.com/sound-effects/sword-sound-260274/) by MUSICHOLDER (Pixabay id 260274) - used in `knife_swing`.
@@ -87,6 +89,7 @@ these licences: each sound keeps the licence listed here.
 - ["Electric"](https://pixabay.com/sound-effects/electric-155027/) by olenchic (Pixabay id 155027) - used in `sensor_pop`, `device_break`, `cover_break`.
 - ["Time Swoosh"](https://pixabay.com/sound-effects/time-swoosh-77575/) by freesound_community (Pixabay id 77575) - used in `dash_swoosh`.
 - ["Falling Tree"](https://pixabay.com/sound-effects/falling-tree-356127/) by dragon-studio (Pixabay id 356127) - used in `cover_break`.
+- ["m1911 silenced gun firing"](https://pixabay.com/sound-effects/m1911-silenced-gun-firing-89439/) by freesound_community (Pixabay id 89439) - used in `gun_r3`, `gun_c1`.
 
 ## Pixabay sound effects (most likely source)
 
@@ -109,19 +112,23 @@ Only a description of these files was kept when they were added; each is the clo
 ## Free-licence packs and generated sounds
 
 - ["Q009's weapon sounds"](https://opengameart.org/content/q009s-weapon-sounds) by Q009 (uploaded by Calinou) - CC-BY-SA-3.0. Attribution and ShareAlike: the adapted gun sounds stay CC BY-SA 3.0.
-  Used in `gun_a1`, `gun_a2`, `gun_a3`, `gun_a4`, `gun_e1`, `gun_e2`, `gun_e3`, `gun_c1`, `gun_c2`, `gun_c3`, `gun_c4`, `gun_m2`, `gun_pistol`, `gun_auto_pistol`, `gun_burst_pistol`, `gun_med_pistol`, `gun_m3`.
+  Used in `gun_a1`, `gun_a3`, `gun_a4`, `gun_e1`, `gun_e2`, `gun_e3`, `gun_c3`, `gun_c4`, `gun_m2`, `gun_pistol`, `gun_auto_pistol`, `gun_burst_pistol`, `gun_med_pistol`, `gun_m3`.
 - ["Impact Sounds, Interface Sounds, RPG Audio"](https://kenney.nl/assets) by Kenney - CC0-1.0.
-  Used in `gun_a1`, `gun_a2`, `gun_a3`, `gun_a4`, `gun_e1`, `gun_e2`, `gun_e3`, `gun_c1`, `gun_c2`, `gun_c3`, `gun_c4`, `gun_m2`, `gun_pistol`, `gun_auto_pistol`, `gun_burst_pistol`, `gun_med_pistol`, `gun_m3`, `gun_h6`, `step_stone_0`, `step_metal_0`, `step_stone_1`, `step_metal_1`, `step_stone_2`, `step_metal_2`, `step_stone_3`, `step_metal_3`, `armor_hurt`, `armor_hurt_female`, `confirm`, `ui`, `switch`, `reload`, `heal`, `bomb_defuse`, `turret_detect`, `melee_swing`, `throw`, `bounce`, `melee_flesh`, `knife_wall`, `wrench_wall`, `laser_fire`, `laser_vent`, `link_fire`, `link_start`, `link_stop`, `pin`, `armor_hurt_v1`, `armor_hurt_v2`, `armor_hurt_v3`, `armor_hurt_female_v1`, `armor_hurt_female_v2`, `armor_hurt_female_v3`, `door_swing_open`, `door_swing_open_v1`, `door_swing_close`, `door_swing_close_v1`, `door_swing_close_v2`, `door_swing_close_v3`, `rocket_reload`.
+  Used in `gun_a1`, `gun_a3`, `gun_a4`, `gun_e1`, `gun_e2`, `gun_e3`, `gun_c3`, `gun_c4`, `gun_m2`, `gun_pistol`, `gun_auto_pistol`, `gun_burst_pistol`, `gun_med_pistol`, `gun_m3`, `gun_h6`, `step_stone_0`, `step_metal_0`, `step_stone_1`, `step_metal_1`, `step_stone_2`, `step_metal_2`, `step_stone_3`, `step_metal_3`, `armor_hurt`, `armor_hurt_female`, `confirm`, `ui`, `switch`, `reload`, `heal`, `bomb_defuse`, `turret_detect`, `melee_swing`, `throw`, `bounce`, `melee_flesh`, `knife_wall`, `wrench_wall`, `laser_fire`, `laser_vent`, `link_fire`, `link_start`, `link_stop`, `pin`, `armor_hurt_v1`, `armor_hurt_v2`, `armor_hurt_v3`, `armor_hurt_female_v1`, `armor_hurt_female_v2`, `armor_hurt_female_v3`, `door_swing_open`, `door_swing_open_v1`, `door_swing_close`, `door_swing_close_v1`, `door_swing_close_v2`, `door_swing_close_v3`, `rocket_reload`.
 - ["25 CC0 bang / firework SFX; 100 CC0 Metal and Wood SFX"](https://opengameart.org/content/25-cc0-bang-firework-sfx) by rubberduck - CC0-1.0.
-  Used in `gun_a1`, `gun_a2`, `gun_a3`, `gun_a4`, `gun_e1`, `gun_e2`, `gun_e3`, `gun_c1`, `gun_c2`, `gun_c3`, `gun_c4`, `gun_m2`, `gun_pistol`, `gun_auto_pistol`, `gun_burst_pistol`, `gun_med_pistol`, `gun_m3`, `magazine`, `flash`, `smoke`, `rocket_launch`.
+  Used in `gun_a1`, `gun_a3`, `gun_a4`, `gun_e1`, `gun_e2`, `gun_e3`, `gun_c3`, `gun_c4`, `gun_m2`, `gun_pistol`, `gun_auto_pistol`, `gun_burst_pistol`, `gun_med_pistol`, `gun_m3`, `magazine`, `flash`, `smoke`, `rocket_launch`.
 - ["Handgun Reload Sound Effect; Shotgun Reload Sound effects"](https://opengameart.org/content/handgun-reload-sound-effect) by zer0_sol - CC0-1.0.
   Used in `switch`, `reload`, `magazine`, `action_close`, `rocket_reload`.
+- ["Silenced Pistol Layered (Powerful)"](https://freesound.org/s/255716/) by Paul368 - CC0-1.0.
+  Used in `gun_r1`, `gun_m4`.
 - ["Gun Reload Sound Effects (clipload1)"](https://opengameart.org/content/gun-reload-sound-effects) by BMacZero (Brian MacIntosh) - CC0-1.0.
   Used in `magazine`.
 - ["Hurt Sound Effects (EZduzziteh); Female Hurt Grunts & Groans (AuraVoice / Nocturnal_Vanguard)"](https://opengameart.org/content/hurt-sound-effects) by EZduzziteh; AuraVoice - CC0-1.0. Only as the quiet layer under the armoured hurt cues.
   Used in `armor_hurt`, `armor_hurt_female`, `armor_hurt_v1`, `armor_hurt_v2`, `armor_hurt_v3`, `armor_hurt_female_v1`, `armor_hurt_female_v2`, `armor_hurt_female_v3`.
 - ["Kokoro-82M v1.0, voice af_heart"](https://huggingface.co/hexgrad/Kokoro-82M) by hexgrad - Apache-2.0 (model); generated speech.
   Used in `bomb_planted`, `bomb_dropped`, `bomb_defused`, `win_blue`, `win_orange`, `capture_blue_a`, `capture_blue_b`, `capture_blue_c`, `capture_orange_a`, `capture_orange_b`, `capture_orange_c`.
+- ["punchy silencer gun shot"](https://elevenlabs.io/sound-effects) by ElevenLabs Sound Effects (generated) - ElevenLabs terms (free plan: attribution, non-commercial).
+  Used in `gun_a2`, `gun_c2`.
 - "Deterministic synthesis in the build scripts" by Internal N Crush - CC0-1.0.
   Used in `gun_h6`, `confirm`, `ui`, `heal`, `deploy`, `bomb_beep`, `bomb_defuse`, `turret_detect`, `equip`, `melee_swing`, `throw`, `bounce`, `melee_flesh`, `flash_ring`, `knife_wall`, `wrench_wall`, `laser_fire`, `laser_vent`, `link_fire`, `repair_loop`, `link_start`, `link_stop`, `pin`, `shield_loop`, `heartbeat`.
 
@@ -141,12 +148,12 @@ was not identified, so no author or id is listed.
 | Sound | Licence | Sources | Clip / recipe |
 |---|---|---|---|
 | `gun_a1` | CC-BY-SA-3.0 | Q009's weapon sounds; 25 CC0 bang / firework SFX; 100 CC0 Metal and Wood SFX; Impact Sounds, Interface Sounds, RPG Audio | Q009 shots trimmed, pitched and layered with a CC0 thump and case click; `tools/combat_audio_v150.py` |
-| `gun_a2` | CC-BY-SA-3.0 | Q009's weapon sounds; 25 CC0 bang / firework SFX; 100 CC0 Metal and Wood SFX; Impact Sounds, Interface Sounds, RPG Audio | Q009 shots trimmed, pitched and layered with a CC0 thump and case click; `tools/combat_audio_v150.py` |
+| `gun_a2` | ElevenLabs terms | punchy silencer gun shot | pitch x0.95, 0.40 s; `tools/combat_audio_v263.py` |
 | `gun_a3` | CC-BY-SA-3.0 | Q009's weapon sounds; 25 CC0 bang / firework SFX; 100 CC0 Metal and Wood SFX; Impact Sounds, Interface Sounds, RPG Audio | Q009 shots trimmed, pitched and layered with a CC0 thump and case click; `tools/combat_audio_v150.py` |
 | `gun_a4` | CC-BY-SA-3.0 | Q009's weapon sounds; 25 CC0 bang / firework SFX; 100 CC0 Metal and Wood SFX; Impact Sounds, Interface Sounds, RPG Audio | Q009 shots trimmed, pitched and layered with a CC0 thump and case click; `tools/combat_audio_v150.py` |
-| `gun_r1` | Pixabay Content License | Pixabay 99749 | from 0.085 s, 0.8-0.95 s, slight per-weapon pitch; `tools/combat_audio_v156.py` |
+| `gun_r1` | CC0-1.0 | Silenced Pistol Layered (Powerful) | pitch x0.92, 0.46 s; `tools/combat_audio_v263.py` |
 | `gun_r2` | Pixabay Content License | Pixabay 328431 | the whole clip, uncut; `tools/combat_audio_v219.py` |
-| `gun_r3` | Pixabay Content License | Pixabay 79846 | from 0.035 s, 0.5-0.55 s; `tools/combat_audio_v156.py` |
+| `gun_r3` | Pixabay Content License | Pixabay 89439 | pitch x0.92, 0.50 s; `tools/combat_audio_v263.py` |
 | `gun_r4` | Pixabay Content License | Pixabay 79846 | from 0.035 s, 0.5-0.55 s; `tools/combat_audio_v156.py` |
 | `gun_r5` | Pixabay Content License | Pixabay 79846 | from 0.035 s, 0.5-0.55 s; `tools/combat_audio_v156.py` |
 | `gun_h1` | Pixabay Content License | Pixabay 79846 | the whole shot, uncut, quieter; slight per-weapon pitch; `tools/combat_audio_v219.py` |
@@ -154,8 +161,8 @@ was not identified, so no author or id is listed.
 | `gun_e1` | CC-BY-SA-3.0 | Q009's weapon sounds; 25 CC0 bang / firework SFX; 100 CC0 Metal and Wood SFX; Impact Sounds, Interface Sounds, RPG Audio | Q009 shots trimmed, pitched and layered with a CC0 thump and case click; `tools/combat_audio_v150.py` |
 | `gun_e2` | CC-BY-SA-3.0 | Q009's weapon sounds; 25 CC0 bang / firework SFX; 100 CC0 Metal and Wood SFX; Impact Sounds, Interface Sounds, RPG Audio | Q009 shots trimmed, pitched and layered with a CC0 thump and case click; `tools/combat_audio_v150.py` |
 | `gun_e3` | CC-BY-SA-3.0 | Q009's weapon sounds; 25 CC0 bang / firework SFX; 100 CC0 Metal and Wood SFX; Impact Sounds, Interface Sounds, RPG Audio | Q009 shots trimmed, pitched and layered with a CC0 thump and case click; `tools/combat_audio_v150.py` |
-| `gun_c1` | CC-BY-SA-3.0 | Q009's weapon sounds; 25 CC0 bang / firework SFX; 100 CC0 Metal and Wood SFX; Impact Sounds, Interface Sounds, RPG Audio | Q009 shots trimmed, pitched and layered with a CC0 thump and case click; `tools/combat_audio_v150.py` |
-| `gun_c2` | CC-BY-SA-3.0 | Q009's weapon sounds; 25 CC0 bang / firework SFX; 100 CC0 Metal and Wood SFX; Impact Sounds, Interface Sounds, RPG Audio | Q009 shots trimmed, pitched and layered with a CC0 thump and case click; `tools/combat_audio_v150.py` |
+| `gun_c1` | Pixabay Content License | Pixabay 89439 | pitch x1.08, 0.36 s; `tools/combat_audio_v263.py` |
+| `gun_c2` | ElevenLabs terms | punchy silencer gun shot | pitch x1.12, 0.34 s; `tools/combat_audio_v263.py` |
 | `gun_c3` | CC-BY-SA-3.0 | Q009's weapon sounds; 25 CC0 bang / firework SFX; 100 CC0 Metal and Wood SFX; Impact Sounds, Interface Sounds, RPG Audio | Q009 shots trimmed, pitched and layered with a CC0 thump and case click; `tools/combat_audio_v150.py` |
 | `gun_c4` | CC-BY-SA-3.0 | Q009's weapon sounds; 25 CC0 bang / firework SFX; 100 CC0 Metal and Wood SFX; Impact Sounds, Interface Sounds, RPG Audio | Q009 shots trimmed, pitched and layered with a CC0 thump and case click; `tools/combat_audio_v150.py` |
 | `gun_m2` | CC-BY-SA-3.0 | Q009's weapon sounds; 25 CC0 bang / firework SFX; 100 CC0 Metal and Wood SFX; Impact Sounds, Interface Sounds, RPG Audio | Q009 shots trimmed, pitched and layered with a CC0 thump and case click; `tools/combat_audio_v150.py` |
@@ -170,7 +177,7 @@ was not identified, so no author or id is listed.
 | `gun_dual_pistols` | Pixabay Content License | Pixabay 328431 | from 0.315 s, 0.5-0.6 s; `tools/combat_audio_v156.py` |
 | `gun_h5` | Pixabay Content License | Pixabay 267739 | launch 0.02-1.1 s, pitched down (user_rocket.wav = Pixabay 267739); `tools/combat_audio_v151.py` |
 | `gun_h6` | CC0-1.0 | Deterministic synthesis in the build scripts; Impact Sounds, Interface Sounds, RPG Audio | filtered noise / sweeps (link_start with a Kenney cloth layer); `tools/combat_audio_refresh.py` |
-| `gun_m4` | Pixabay Content License | Pixabay 99749 | from 0.085 s, 0.8-0.95 s, slight per-weapon pitch; `tools/combat_audio_v156.py` |
+| `gun_m4` | CC0-1.0 | Silenced Pistol Layered (Powerful) | pitch x1.04, 0.42 s; `tools/combat_audio_v263.py` |
 | `step_stone_0` | CC0-1.0 | Impact Sounds, Interface Sounds, RPG Audio | Kenney footsteps and plates; `tools/build_audio.py` |
 | `step_metal_0` | CC0-1.0 | Impact Sounds, Interface Sounds, RPG Audio | Kenney footsteps and plates; `tools/build_audio.py` |
 | `step_water_0` | Pixabay Content License | Pixabay 199418 | one slosh per step at 0.51/1.33/2.58/3.84 s, 1.3x faster; `tools/combat_audio_v154.py` |
