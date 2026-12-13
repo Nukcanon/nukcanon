@@ -1,0 +1,51 @@
+CARGO CRASH — 소리 출처
+
+모든 소리는 Pixabay(pixabay.com)에서 받아 자르기·앞 무음 제거·끝 줄이기·음량 맞춤·mp3 변환만 했습니다.
+- Pixabay Content License (https://pixabay.com/service/license-summary/): 게임 안에서 사용 허용. 소리만 따로 재배포·판매하는 것은 금지됩니다.
+
+sfx/ui_click.mp3 — Pixabay #126517 "Soft Interface Click" by Universfield
+sfx/ui_toggle.mp3 — Pixabay #272436 "Light Switch Flip" by Homemade_SFX
+sfx/move.mp3 — Pixabay #88069 "keyboard5" by freesound_community
+sfx/rotate.mp3 — Pixabay #609448 "Short Simple Whoosh" by FixTheAudio
+sfx/hard.mp3 — Pixabay #453026 "Dropping cardboard box" by OxidVideos
+sfx/lock.mp3 — Pixabay #105066 "wood block" by freesound_community
+sfx/hold.mp3 — Pixabay #182562 "Cardboard Box Close" by OxidVideos
+sfx/perfect.mp3 — Pixabay #326133 "Level Up 05" by Universfield
+sfx/send.mp3 — Pixabay #561933 "Short Swoosh Whoosh Sound" by biww
+sfx/incoming.mp3 — Pixabay #151927 "Digital Alarm Clock" by Universfield
+sfx/item_get.mp3 — Pixabay #38258 "Item Pick Up" by freesound_community
+sfx/item_full.mp3 — Pixabay #190037 "Collect Points" by Liecio
+sfx/item_use.mp3 — Pixabay #516359 "UI Switch On" by SoundShelfStudio
+sfx/warn.mp3 — Pixabay #230557 "alarm alert sound effect" by RibhavAgrawal
+sfx/fog.mp3 — Pixabay #386157 "Steam Hissing" by DRAGON-STUDIO
+sfx/reverse.mp3 — Pixabay #5980 "Fast Forward" by freesound_community
+sfx/fast.mp3 — Pixabay #5980 "Fast Forward" by freesound_community
+sfx/padlock.mp3 — Pixabay #101210 "Double Door Lock" by freesound_community
+sfx/drill.mp3 — Pixabay #27168 "Power Drill at Varying Speeds" by freesound_community
+sfx/odd.mp3 — Pixabay #310482 "Boing - Flexatone Wobble" by Universfield
+sfx/clean.mp3 — Pixabay #83224 "Window Squeek" by freesound_community
+sfx/bomb_set.mp3 — Pixabay #6800 "Old Camera Flash" by freesound_community
+sfx/bomb.mp3 — Pixabay #14656 "8-bit Explosion" by freesound_community
+sfx/slow.mp3 — Pixabay #294435 "Cinematic Impact Boom 03" by Universfield
+sfx/share.mp3 — Pixabay #46425 "Strong Man Lift" by freesound_community
+sfx/rescue.mp3 — Pixabay #645292 "Healing Spell" by chisper
+sfx/blocked.mp3 — Pixabay #6963 "shield guard" by freesound_community
+sfx/reflect.mp3 — Pixabay #187449 "Bonde Do Flash Back" by erbj
+sfx/ko.mp3 — Pixabay #6713 "Short Crowd Cheer" by freesound_community
+sfx/dead.mp3 — Pixabay #80925 "Lose Funny Retro Video Game" by freesound_community
+sfx/other_out.mp3 — Pixabay #6081 "Good" by freesound_community
+sfx/alive.mp3 — Pixabay #39285 "Heal Up" by freesound_community
+sfx/count.mp3 — Pixabay #125125 "Race Start Beeps" by TranscendedLifting
+sfx/go.mp3 — Pixabay #125125 "Race Start Beeps" by TranscendedLifting
+sfx/final.mp3 — Pixabay #377457 "Drum Final" by Stu9
+sfx/win.mp3 — Pixabay #152480 "Victory Fanfare" by Universfield
+sfx/mid.mp3 — Pixabay #143022 "Level Complete" by Universfield
+sfx/low.mp3 — Pixabay #250960 "Marimba Game Over" by Universfield
+sfx/join.mp3 — Pixabay #467466 "Clean Minimal Pop" by DRAGON-STUDIO
+sfx/chat.mp3 — Pixabay #293342 "Bubble Pop" by Universfield
+sfx/notice.mp3 — Pixabay #372475 "Notification Sound Effect" by DRAGON-STUDIO
+sfx/clear1~4.mp3 — Pixabay #294436 "Game Bonus 02" by Universfield
+sfx/rise1~5.mp3 — Pixabay #36055 "Bonk Sound Effect" by freesound_community
+music/title.mp3 — Pixabay #313003 "Playful Catch - Fun Jazz Loop" by Sonican
+music/play.mp3 — Pixabay #185592 "Korobeiniki (rearranged, for strings)" by Gregor Quendel
+music/final.mp3 — Pixabay #151123 "Don't Stop!" by SPmusic
