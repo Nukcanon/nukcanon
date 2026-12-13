@@ -1044,7 +1044,7 @@
    "license": "CC0-1.0",
    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
    "status": "confirmed",
-   "local": "tools/foley/silenced_r1.wav, silenced_m4.wav"
+   "local": "tools/foley/silenced_m4.wav"
   },
   "px_89439": {
    "site": "Pixabay",
@@ -1108,12 +1108,12 @@
    "clip": "Q009 shots trimmed, pitched and layered with a CC0 thump and case click"
   },
   "gun_r1": {
-   "license": "CC0-1.0",
+   "license": "Pixabay Content License",
    "sources": [
-    "fs_255716"
+    "px_99749"
    ],
-   "recipe": "tools/combat_audio_v263.py",
-   "clip": "pitch x0.92, 0.46 s"
+   "recipe": "tools/combat_audio_v156.py",
+   "clip": "from 0.085 s to the end, 1.78 s, 0.95 s fade"
   },
   "gun_r2": {
    "license": "Pixabay Content License",
@@ -1137,7 +1137,7 @@
     "px_79846"
    ],
    "recipe": "tools/combat_audio_v156.py",
-   "clip": "from 0.035 s, 0.5-0.55 s"
+   "clip": "from 0.035 s, 1.1-1.15 s, 0.6 s fade"
   },
   "gun_r5": {
    "license": "Pixabay Content License",
@@ -1145,7 +1145,7 @@
     "px_79846"
    ],
    "recipe": "tools/combat_audio_v156.py",
-   "clip": "from 0.035 s, 0.5-0.55 s"
+   "clip": "from 0.035 s, 1.1-1.15 s, 0.6 s fade"
   },
   "gun_h1": {
    "license": "Pixabay Content License",
@@ -1202,12 +1202,12 @@
    "clip": "pitch x1.08, 0.36 s"
   },
   "gun_c2": {
-   "license": "ElevenLabs terms (free plan: attribution, non-commercial)",
+   "license": "CC0-1.0",
    "sources": [
-    "elevenlabs"
+    "fs_255716"
    ],
    "recipe": "tools/combat_audio_v263.py",
-   "clip": "pitch x1.12, 0.34 s"
+   "clip": "pitch x1.04, 0.42 s, 8 dB quieter than LEECH"
   },
   "gun_c3": {
    "license": "CC-BY-SA-3.0",
