@@ -1,16 +1,16 @@
-Audio licenses for public/sfx and public/music. Files are unmodified copies, renamed.
+Audio licenses for public/sfx and public/music. Files are copies, renamed. Sources in .ogg were converted to .mp3 (format only, 2026-12-18) so iPhone Safari can play them.
 
 === CC0 1.0 (public domain): https://creativecommons.org/publicdomain/zero/1.0/
 Source = OpenGameArt.org (license shown as CC0 on each page, checked 2026-11-07).
 
 [Sound effects, Kenney (www.kenney.nl)]
-talk.ogg   = bong_001.ogg   \
-chat.ogg   = pluck_001.ogg   > Kenney "Interface Sounds" 1.0, https://opengameart.org/content/interface-sounds
+talk.mp3   = bong_001.ogg   \
+chat.mp3   = pluck_001.ogg   > Kenney "Interface Sounds" 1.0, https://opengameart.org/content/interface-sounds
 pick, vote, error, step0-3  /
-door.ogg, search_* : Kenney "RPG Audio", https://opengameart.org/content/50-rpg-sound-effects
-doll.ogg   = jingles_PIZZA07.ogg \ Kenney "Music Jingles" (85 short music jingles)
-win.ogg    = jingles_PIZZA10.ogg  > https://opengameart.org/content/85-short-music-jingles
-lose.ogg   = jingles_STEEL01.ogg /
+door.mp3, search_* : Kenney "RPG Audio", https://opengameart.org/content/50-rpg-sound-effects
+doll.mp3   = jingles_PIZZA07.ogg \ Kenney "Music Jingles" (85 short music jingles)
+win.mp3    = jingles_PIZZA10.ogg  > https://opengameart.org/content/85-short-music-jingles
+lose.mp3   = jingles_STEEL01.ogg /
 
 [Music, public/music]
 title_lullaby.mp3 = song17.mp3 ("Happy Lullaby"), by cynicmusic, https://opengameart.org/content/happy-lullaby-song17
@@ -20,7 +20,7 @@ explore_cello.mp3 = Lust (Cello & Vibraphone).mp3, by Pro Sensory, https://openg
 explore_jazz.mp3 = Jazz Chromatic.mp3, by Pro Sensory, https://opengameart.org/content/jazz-chromatic
 explore_apparitions_piano.mp3 = apparitions_ball_-_piano.mp3, by Bobjt, https://opengameart.org/content/apparitions-ball
 meeting_apparitions.mp3 = apparitions_ball.mp3, by Bobjt, https://opengameart.org/content/apparitions-ball
-meeting_investigation.ogg = investigation.ogg, by wipics, https://opengameart.org/content/investigation
+meeting_investigation.mp3 = investigation.ogg, by wipics, https://opengameart.org/content/investigation
 
 === Pixabay Content License: https://pixabay.com/service/license-summary/
 Free to use in this game without attribution. Not offered for download as standalone files.
