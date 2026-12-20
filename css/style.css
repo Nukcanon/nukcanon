@@ -613,7 +613,7 @@ body.home-page {
 
 .section-icon svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
-.link-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.link-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); grid-auto-rows: 1fr; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .link-list li { min-width: 0; margin: 0; }
 
 .menu-link {
@@ -621,6 +621,7 @@ body.home-page {
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 14px;
+  height: 100%;
   min-height: 64px;
   padding: 12px 14px;
   border: 1px solid #e7edf4;
