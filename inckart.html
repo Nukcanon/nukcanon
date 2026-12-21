@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0066cc">
+  <title>INC 카트(베타) · Nukcanon</title>
+  <meta name="description" content="INC 카트(베타): 대두 캐릭터가 자동차 16대 중 하나를 골라 입체 트랙을 달리는 카트 레이싱 게임. 아이템전·노템전, AI 하수·중수·고수와 최대 12대. 웹에서 바로 하거나 Windows 실행 파일로 할 수 있습니다.">
+  <link rel="stylesheet" href="css/style.css?v=20261009-1">
+  <style>
+    .app-page .hero{max-width:800px}
+    .app-page .app-title{display:flex;align-items:center;gap:16px}
+    .app-page .app-icon{display:grid;flex:none;place-items:center;width:64px;height:64px;border-radius:14px;color:#fff;background:var(--home-primary)}
+    .app-page .app-icon svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    .app-page .hero .intro{max-width:680px;margin:14px 0 18px;color:var(--home-muted);line-height:1.8}
+    .app-page .cta-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 12px;align-items:start}
+    .app-page .cta{display:flex;flex-direction:column;align-items:center;min-width:0}
+    .app-page .download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;gap:6px;padding:15px 10px;border-radius:12px;color:#fff;background:var(--home-primary);font-weight:800;font-size:.88rem;white-space:nowrap;box-shadow:var(--home-shadow)}
+    .app-page .download:hover{background:var(--home-primary-dark);text-decoration:none}
+    .app-page .download:focus-visible{outline:3px solid var(--home-accent);outline-offset:4px}
+    .app-page .download-note{margin:8px 0 0;color:var(--home-muted);font-size:.8rem;line-height:1.6;text-align:center;word-break:keep-all;text-wrap:balance}
+    .app-page .detail{display:block;padding:24px;border:1px solid var(--home-line);border-radius:18px;background:var(--home-surface);box-shadow:var(--home-shadow);min-width:0}
+    .app-page .detail h2{font-size:1.15rem;margin:0 0 14px;color:var(--home-ink)}
+    .app-page .detail h3{font-size:1rem;margin:0 0 10px;color:var(--home-ink)}
+    .app-page .detail p,.app-page .detail li{color:var(--home-muted);line-height:1.75;font-size:.94rem}
+    .app-page .wide{margin-top:18px}
+    .app-page .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .app-page .two > div{padding:16px 18px;border-radius:12px;background:var(--home-surface-soft)}
+    .app-page .steps{margin:0;padding-left:22px}
+    .app-page .steps li{margin:0 0 8px;padding-left:2px}
+    .app-page .steps li:last-child{margin-bottom:0}
+    .app-page .steps strong{color:var(--home-ink)}
+    .app-page .notes{margin:0;padding-left:20px}
+    .app-page .notes li{margin:0 0 6px}
+    .app-page .hashes{margin:6px 0 0;padding-left:18px}.app-page .hashes li{margin:0 0 4px;font-size:.88rem}
+    .app-page code{padding:1px 5px;border-radius:5px;background:var(--home-surface-soft);color:var(--home-ink);font-size:.88em;word-break:break-all}
+    .app-page .detail .small-note{font-size:.85rem}
+    @media(max-width:900px){.app-page .cta-row{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.app-page .cta-row{grid-template-columns:1fr}}@media(max-width:760px){.app-page .two{grid-template-columns:1fr}.app-page .detail{padding:20px}}
+    .app-page .play-now{background:#237c71}.app-page .play-now:hover{background:#196358}
+    .app-page #install-help{scroll-margin-top:80px}
+    .app-page .install-help p,.app-page .install-help li{font-size:.94rem;line-height:1.75}
+    .app-page .install-help .small-note{font-size:.85rem}
+    .app-page .install-help .steps{margin:0 0 14px;padding-left:22px}
+    .app-page .install-help .steps li{margin:0 0 8px;padding-left:2px}
+    .app-page .install-help .steps strong{color:var(--home-ink)}
+    .app-page .ih-figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0 4px}
+    .app-page .ih-fig{display:flex;flex-direction:column;margin:0;min-width:0}
+    .app-page .ih-figs .ih-win{flex:1}
+    .app-page .ih-fig figcaption{margin-top:8px;font-size:.85rem;color:var(--home-muted);line-height:1.6}
+    .app-page .ih-win{position:relative;box-sizing:border-box;padding:16px 16px 52px;color:#fff;background:#0b63c4;border:1px solid rgba(0,0,0,.18);box-shadow:var(--home-shadow);font:400 .78rem/1.55 "Segoe UI","Malgun Gothic",system-ui,sans-serif;min-height:190px}
+    .app-page .ih-win b{display:block;margin:0 0 8px;font-size:1.15rem;font-weight:600;line-height:1.3}
+    .app-page .ih-win p{margin:0 0 6px;color:#fff;line-height:1.55;font-size:.78rem}
+    .app-page .ih-win .ih-link{position:relative;text-decoration:underline;text-underline-offset:2px}
+    .app-page .ih-win .ih-meta{margin:0;font-size:.76rem}
+    .app-page .ih-btns{position:absolute;right:14px;bottom:12px;display:flex;gap:8px}
+    .app-page .ih-btn{padding:4px 14px;border:1px solid #fff;color:#fff;font-size:.76rem}
+    .app-page .ih-btn.on{background:#fff;color:#0b63c4;font-weight:600}
+    .app-page .ih-mark{position:absolute;display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#e5383b;color:#fff;font:700 .78rem/1 system-ui,sans-serif;box-shadow:0 0 0 2px #fff}
+    .app-page .ih-sac{box-sizing:border-box;padding:16px;border:1px solid var(--home-line);border-radius:12px;background:#fff;color:#1b1f24;font:400 .78rem/1.55 "Segoe UI","Malgun Gothic",system-ui,sans-serif}
+    .app-page .ih-sac b{display:block;margin-bottom:8px;font-size:1.05rem;font-weight:600}
+    .app-page .ih-opt{display:flex;gap:9px;align-items:flex-start;padding:6px 8px;border-radius:8px;color:#8b929a}
+    .app-page .ih-opt i{flex:none;width:14px;height:14px;margin-top:3px;border:1.5px solid currentColor;border-radius:50%}
+    .app-page .ih-opt span{display:block;line-height:1.45}
+    .app-page .ih-opt.sel{position:relative;color:#1b1f24;border:2px solid #e5383b;background:#fff7f7}
+    .app-page .ih-opt.sel i{border-color:#0b63c4;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 8px #0b63c4}
+    .app-page .ih-opt.sel strong{display:block;font-weight:600}
+    @media(max-width:760px){.app-page .ih-figs{grid-template-columns:1fr;gap:16px}}
+  </style>
+</head>
+<body class="home-page app-page">
+  <a class="skip-link" href="#main-content">본문으로 바로가기</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="./index.html" aria-label="Nukcanon 홈"><span class="brand-copy"><strong>Nukcanon</strong><small>Project Archive</small></span></a>
+    <nav aria-label="주요 메뉴"><a class="home-link" href="./index.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1v-9Z"/></svg>Home</a></nav>
+  </div></header>
+  <main id="main-content" class="home-main">
+    <section class="hero" aria-labelledby="app-title">
+      <p class="eyebrow">INC KART · BETA</p>
+      <div class="app-title">
+        <span class="app-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 15h16l-2-5H8l-2 2H4z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M11 10V7h3"/></svg></span>
+        <h1 id="app-title">INC 카트 (베타)</h1>
+      </div>
+      <p class="intro">대두 캐릭터가 자동차 16대 가운데 하나를 골라 오르내리는 입체 트랙을 달리는 카트 레이싱 게임입니다.<br>드리프트로 부스트를 모으고, 물음표 캡슐에서 나온 아이템으로 앞차를 노리세요. AI 하수·중수·고수와 최대 12대가 함께 달립니다.</p>
+      <div class="cta-row">
+        <div class="cta">
+          <a class="download play-now" href="inckart/">웹에서 바로 하기 <span aria-hidden="true">▶</span></a>
+          <p class="download-note">PC·휴대폰 브라우저<br>설치 없이 바로 시작</p>
+        </div>
+        <div class="cta">
+          <a class="download" href="https://github.com/Nukcanon/nukcanon/releases/download/inckart-v0.1.0-beta/INCKart_Beta_v0.1.0.exe">Windows 실행 파일 <span aria-hidden="true">↓</span></a>
+          <p class="download-note">Windows 10/11 64비트 · 설치 없이 실행<br>Windows가 막으면 <a href="#install-help">실행 차단 안내</a></p>
+        </div>
+      </div>
+    </section>
+    <section class="detail" aria-labelledby="howto-title">
+      <h2 id="howto-title">어떻게 하나요</h2>
+      <div class="two">
+        <div>
+          <h3>시작하기</h3>
+          <ol class="steps">
+            <li><strong>게임 방식</strong>에서 아이템전·노템전, AI 수와 실력을 고릅니다.</li>
+            <li><strong>맵</strong>과 <strong>자동차</strong>를 고르고 출발합니다. 자동차마다 빠르기·가속·무게·활공이 다릅니다.</li>
+            <li>출발 신호에 맞춰 가속하면 출발 부스트를 받습니다.</li>
+          </ol>
+        </div>
+        <div>
+          <h3>조작 (PC)</h3>
+          <ol class="steps">
+            <li><strong>방향키</strong> 또는 <strong>WASD</strong>: 운전(위 가속, 아래 감속). <strong>설정</strong>에서 가속을 「자동」으로 바꾸면 저절로 달립니다.</li>
+            <li><strong>Shift</strong>·<strong>Space</strong>: 드리프트. 굽이에서 길게 미끄러지면 부스트가 쌓입니다.</li>
+            <li><strong>E</strong>·<strong>Ctrl</strong>: 아이템 쓰기, <strong>F</strong>: 아이템 바꾸기, <strong>Q</strong>: 뒤 보기, <strong>R</strong>: 길로 돌아가기, <strong>Esc</strong>: 게임 메뉴.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    <section class="detail wide" aria-labelledby="beta-title">
+      <h2 id="beta-title">베타에서 알아 둘 점</h2>
+      <ul class="notes">
+        <li>지금은 맵 2개(해오름 방파제, 바람개비 고원)를 고를 수 있습니다. 맵 8개는 마무리 시험 중이라 다음 판에 열립니다.</li>
+        <li>지금은 혼자서 AI와 달리는 경기만 됩니다. 온라인 방(인터넷·내부망)은 다음 판에 넣습니다.</li>
+        <li>휴대폰은 화면 단추나 기울이기로 운전합니다. 처음 들어갈 때 그래픽을 준비하느라 몇 초 걸릴 수 있습니다.</li>
+        <li>베타라 균형·맵·효과가 계속 바뀝니다.</li>
+      </ul>
+    </section>
+    <section class="detail wide install-help" id="install-help" aria-labelledby="install-help-title">
+      <h2 id="install-help-title">실행이 차단될 때</h2>
+      <p>실행 파일에 코드 서명이 없어 Windows가 「Windows의 PC 보호」 창을 띄울 수 있습니다. 악성 코드가 발견된 것이 아니라, 서명 없는 새 파일에 나타나는 기본 보호 기능입니다.</p>
+      <ol class="steps">
+        <li>창의 <strong>추가 정보</strong>를 누릅니다.</li>
+        <li><strong>실행</strong> 단추를 누릅니다.</li>
+      </ol>
+      <p class="small-note">받은 파일이 올린 파일과 같은지 확인하려면 SHA-256 확인값을 비교하세요.</p>
+      <ul class="hashes"><li><code>INCKart_Beta_v0.1.0.exe</code> SHA-256: <code>072864a87e985dc447099bb668f8bdd994d4ca570aa17f3ca92e2d72f6e4bd87</code></li></ul>
+      <p class="small-note">자원 출처: <a href="inckart/CREDITS.txt">CREDITS.txt</a></p>
+    </section>
+  </main>
+  <footer class="site-footer"><p><strong>Nukcanon</strong><span aria-hidden="true">·</span> Maker project archive</p><p class="footer-links"><a href="terms.html">이용약관</a><span aria-hidden="true">·</span><a href="privacy.html">개인정보 처리방침</a></p></footer>
+</body>
+</html>
