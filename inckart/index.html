@@ -73,6 +73,8 @@ body{color:var(--ink);background:var(--bg);overflow:hidden;touch-action:none;-we
 @media (pointer:coarse) and (orientation:portrait){body.playing #rotate{display:grid}}
 /* 경기 중에는 설정의 「전체 화면」을 쓴다: 이 단추는 기록·지도와 겹친다 */
 body.playing #fullscreen{display:none}
+/* 휴대폰: 경기 중 전체 화면이 풀려 있으면 위 가운데에 작게 다시 켜는 단추 */
+@media (pointer:coarse){body.playing:not(.fs) #fullscreen{display:block;left:50%;right:auto;transform:translateX(-50%);opacity:.75}}
 @media (orientation:landscape){#touch-note{display:none!important}}
 </style>
 <link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
@@ -102,11 +104,11 @@ body.playing #fullscreen{display:none}
 </div>
 <script src="index.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":27052756,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":27472812,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 // 첫 묶음 밖의 파일(맵·곡·셰이더 목록). tools/build_web.py가 내보낸 뒤에 채운다. 이름에 내용의 지문이 들어 있어 한 번 받은 것은 다시 받지 않는다
-const KART_FILES = {"packs": {"harbor": {"url": "maps/harbor.457b72ae.pck", "size": 7439392}, "highland": {"url": "maps/highland.709dd749.pck", "size": 7522148}}, "songs": {"music_final": "music/music_final.a88489b6.mp3", "music_final2": "music/music_final2.1e924b9a.mp3", "music_menu": "music/music_menu.1ed345df.mp3", "music_race1": "music/music_race1.e5364a08.mp3", "music_race2": "music/music_race2.70dacac2.mp3", "music_race3": "music/music_race3.c58f7838.mp3", "music_race4": "music/music_race4.eda686d8.mp3", "music_race5": "music/music_race5.7295ca6d.mp3", "music_race6": "music/music_race6.fbdc2a5a.mp3", "music_result": "music/music_result.f4c52f58.mp3"}, "shaders": "shaders.30e5e1cc.json", "first": 37167047};
+const KART_FILES = {"packs": {"canyon": {"url": "maps/canyon.1dc80ccc.pck", "size": 4438832}, "city": {"url": "maps/city.4a7b41ad.pck", "size": 4005384}, "factory": {"url": "maps/factory.89104cd6.pck", "size": 3952436}, "harbor": {"url": "maps/harbor.3a1aedec.pck", "size": 7226688}, "highland": {"url": "maps/highland.bc6488fb.pck", "size": 7499140}, "market": {"url": "maps/market.41a19436.pck", "size": 4610384}, "proving": {"url": "maps/proving.d28e7ef2.pck", "size": 3318692}, "ruins": {"url": "maps/ruins.2d447bba.pck", "size": 3390208}, "station": {"url": "maps/station.ce6c7347.pck", "size": 3769972}, "storm": {"url": "maps/storm.20fd9879.pck", "size": 4813616}}, "songs": {"music_final": "music/music_final.a88489b6.mp3", "music_final2": "music/music_final2.1e924b9a.mp3", "music_menu": "music/music_menu.1ed345df.mp3", "music_race1": "music/music_race1.e5364a08.mp3", "music_race2": "music/music_race2.70dacac2.mp3", "music_race3": "music/music_race3.c58f7838.mp3", "music_race4": "music/music_race4.eda686d8.mp3", "music_race5": "music/music_race5.7295ca6d.mp3", "music_race6": "music/music_race6.fbdc2a5a.mp3", "music_result": "music/music_result.f4c52f58.mp3"}, "shaders": "shaders.f0a79160.json", "first": 37587103};
 
 (function () {
 	const statusOverlay = document.getElementById('status');
@@ -179,6 +181,7 @@ const KART_FILES = {"packs": {"harbor": {"url": "maps/harbor.457b72ae.pck", "siz
 	});
 	function syncFullscreen() {
 		const on = !!document.fullscreenElement;
+		document.body.classList.toggle('fs', on);
 		fsBtn.textContent = on ? '전체 화면 끄기' : '전체 화면';
 		fsBtn.setAttribute('aria-label', fsBtn.textContent);
 		fsBtn.setAttribute('aria-pressed', String(on));

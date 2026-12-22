@@ -1,104 +1,22 @@
-INC 카트(베타) 자원 출처
+INC 카트 - 정보·출처
 
-글꼴
-- Noto Sans KR (Google) - SIL Open Font License 1.1
+[엔진]
+Godot Engine 4.7.2 - MIT 라이선스. 저작권 (c) 2014-현재 Godot Engine 기여자, (c) 2007-2014 Juan Linietsky, Ariel Manzur.
+Godot가 품은 서드파티 고지는 엔진 안 라이선스 정보에 있습니다.
+WebRTC 확장(설치판 인터넷 방) - godotengine/webrtc-native 1.2.1, MIT 라이선스. 안에 libdatachannel(MPL-2.0), libjuice(MPL-2.0), mbedtls(Apache-2.0), libsrtp(BSD-3), usrsctp(BSD-3), plog(MIT)가 들어 있습니다.
 
-엔진
-- Godot Engine (godotengine.org) - MIT License. Copyright (c) 2014-present Godot Engine contributors, (c) 2007-2014 Juan Linietsky, Ariel Manzur.
+[글꼴]
+Noto Sans KR - SIL Open Font License 1.1. 저작권 (c) 2014-2021 Adobe.
 
-캐릭터 바탕 모형
-- Quaternius (quaternius.com) - CC0 1.0, 크게 고쳐 씀
+[운전자 바탕 모형]
+Quaternius (quaternius.com) - CC0 1.0. 크게 고쳐 썼습니다.
 
-효과음·음악 (Pixabay Content License 또는 CC0, 게임 안에 잘라 섞어 씀)
-- missile firing fl / freesound_community / https://pixabay.com/ (Pixabay Content License, #106655)
-- free crowd cheering sounds 02 strong cheering rhythmic cheering / gregorquendel / https://pixabay.com/ (Pixabay Content License, #116190)
-- race start beeps / transcendedlifting / https://pixabay.com/ (Pixabay Content License, #125125)
-- warning alert / universfield / https://pixabay.com/ (Pixabay Content License, #132471)
-- brass fanfare / universfield / https://pixabay.com/ (Pixabay Content License, #144755)
-- for videos background game / music / https://pixabay.com/ (Pixabay Content License, #145867)
-- drum and bass speed / nveravetyanmusic / https://pixabay.com/ (Pixabay Content License, #151761)
-- level up fanfare / universfield / https://pixabay.com/ (Pixabay Content License, #151765)
-- sound effect seagulls / scottishperson / https://pixabay.com/ (Pixabay Content License, #157829)
-- cannon firing / alex_jauk / https://pixabay.com/ (Pixabay Content License, #193247)
-- sci fi sound effect designed circuits hum 24 / gregorquendel / https://pixabay.com/ (Pixabay Content License, #200825)
-- chugging diesel bus and rev / freesound_community / https://pixabay.com/ (Pixabay Content License, #23478)
-- marimba game over / universfield / https://pixabay.com/ (Pixabay Content License, #250960)
-- space factory / freesound_community / https://pixabay.com/ (Pixabay Content License, #25190)
-- flying saucer / freesound_community / https://pixabay.com/ (Pixabay Content License, #26373)
-- car turbo loop / audley_fergine / https://pixabay.com/ (Pixabay Content License, #288859)
-- aufladen / van_wiese / https://pixabay.com/ (Pixabay Content License, #305316)
-- generator large 01 / freesound_community / https://pixabay.com/ (Pixabay Content License, #31429)
-- engine / freesound_community / https://pixabay.com/ (Pixabay Content License, #32028)
-- whistle slide down / universfield / https://pixabay.com/ (Pixabay Content License, #323778)
-- tires on gravel road 2 / freesound_community / https://pixabay.com/ (Pixabay Content License, #32740)
-- ui button click 5 / audley_fergine / https://pixabay.com/ (Pixabay Content License, #327756)
-- action racing speed music / lnplusmusic / https://pixabay.com/ (Pixabay Content License, #331470)
-- turbo flutter / spinopel / https://pixabay.com/ (Pixabay Content License, #336362)
-- motorcycle engine rev / tanweraman / https://pixabay.com/ (Pixabay Content License, #337867)
-- camera shutter / alexis_gaming_cam / https://pixabay.com/ (Pixabay Content License, #346101)
-- desert wind 1 / tanweraman / https://pixabay.com/ (Pixabay Content License, #350398)
-- cannon shot / universfield / https://pixabay.com/ (Pixabay Content License, #352459)
-- racing speed gaming music / viacheslavstarostin / https://pixabay.com/ (Pixabay Content License, #361427)
-- car motor / freesound_community / https://pixabay.com/ (Pixabay Content License, #36308)
-- studio car engine / dragon / https://pixabay.com/ (Pixabay Content License, #372477)
-- studio car engine roaring / dragon / https://pixabay.com/ (Pixabay Content License, #376881)
-- studio car crash sound / dragon / https://pixabay.com/ (Pixabay Content License, #376882)
-- indonesian traditional market in kuta bali ambience / iqbalfirdaushasan / https://pixabay.com/ (Pixabay Content License, #377075)
-- crowd cheering / u_xg7ssi08yr / https://pixabay.com/ (Pixabay Content License, #379666)
-- item pick up / freesound_community / https://pixabay.com/ (Pixabay Content License, #38258)
-- studio lightning strike / dragon / https://pixabay.com/ (Pixabay Content License, #386161)
-- studio lightning spell / dragon / https://pixabay.com/ (Pixabay Content License, #386163)
-- off road motorcycle / spinopel / https://pixabay.com/ (Pixabay Content License, #409407)
-- bobber motorcycle / spinopel / https://pixabay.com/ (Pixabay Content License, #409408)
-- missile_hitting_targ / magiaz / https://pixabay.com/ (Pixabay Content License, #422501)
-- studio wind blowing sfx 01 / dragon / https://pixabay.com/ (Pixabay Content License, #423673)
-- studio explosion sound effect / dragon / https://pixabay.com/ (Pixabay Content License, #425455)
-- boing bounce sound effect / soumages / https://pixabay.com/ (Pixabay Content License, #427577)
-- ui click / freesound_community / https://pixabay.com/ (Pixabay Content License, #43196)
-- seagulls / dammafra / https://pixabay.com/ (Pixabay Content License, #435999)
-- smooth menu background / roman_sol / https://pixabay.com/ (Pixabay Content License, #449731)
-- cyber breaks liquid jungle breakbeat drum and bass / musinova / https://pixabay.com/ (Pixabay Content License, #470307)
-- studio epic whoosh gust / dragon / https://pixabay.com/ (Pixabay Content License, #478374)
-- nitro activation / freesound_community / https://pixabay.com/ (Pixabay Content License, #48077)
-- power up 01a / edr / https://pixabay.com/ (Pixabay Content License, #484722)
-- sea gently lapping waves far away seagulls / jonathanslattermusic / https://pixabay.com/ (Pixabay Content License, #486892)
-- studio boulder impact / dragon / https://pixabay.com/ (Pixabay Content License, #487673)
-- city ambience distant stereo / freesound_community / https://pixabay.com/ (Pixabay Content License, #49251)
-- thunderstorm 2 / loswin23 / https://pixabay.com/ (Pixabay Content License, #516370)
-- rain thunderstorm thunder / spinopel / https://pixabay.com/ (Pixabay Content License, #543069)
-- oil 2026 / prmodrai / https://pixabay.com/ (Pixabay Content License, #557288)
-- sci fi energy shield activation / vadim_makes_sound / https://pixabay.com/ (Pixabay Content License, #566095)
-- camera click / stevemotion / https://pixabay.com/ (Pixabay Content License, #569825)
-- hot rod idle / u_z6v4xovwrs / https://pixabay.com/ (Pixabay Content License, #573183)
-- sci fi ui click sound / soundshelfstudio / https://pixabay.com/ (Pixabay Content License, #596258)
-- car car speed / mfcc / https://pixabay.com/ (Pixabay Content License, #597381)
-- 028301_spaceship ambience / freesound_community / https://pixabay.com/ (Pixabay Content License, #61038)
-- explosion pas / freesound_community / https://pixabay.com/ (Pixabay Content License, #61639)
-- synthwave / jonasblakewood / https://pixabay.com/ (Pixabay Content License, #618628)
-- ice skating on frozen lake loop / vadim_makes_sound / https://pixabay.com/ (Pixabay Content License, #632005)
-- nissan maxima burnout 04 25 2009 / freesound_community / https://pixabay.com/ (Pixabay Content License, #6344)
-- isuzu diesel engine sound / freesound_community / https://pixabay.com/ (Pixabay Content License, #63566)
-- ae0092 volvo 740 gle handbrake turn 03 / freesound_community / https://pixabay.com/ (Pixabay Content License, #6362)
-- extreme racing / studiokolomna / https://pixabay.com/ (Pixabay Content License, #636589)
-- racing racing music / lnplusmusic / https://pixabay.com/ (Pixabay Content License, #638969)
-- hover engine / freesound_community / https://pixabay.com/ (Pixabay Content License, #6391)
-- racing racing music / iepmusic / https://pixabay.com/ (Pixabay Content License, #641797)
-- winter winter logo / gr0za / https://pixabay.com/ (Pixabay Content License, #641980)
-- missile lock warning / chisper / https://pixabay.com/ (Pixabay Content License, #652800)
-- import car revs on chassis dyno with turbo / freesound_community / https://pixabay.com/ (Pixabay Content License, #66272)
-- car-engine-contact-recording-mini-cooper-s-2019_gunning_it / thelittlecrow / https://freesound.org/s/669622/ (CC0)
-- industrial ambience / freesound_community / https://pixabay.com/ (Pixabay Content License, #67112)
-- smoke bomb / freesound_community / https://pixabay.com/ (Pixabay Content License, #6761)
-- power charge / freesound_community / https://pixabay.com/ (Pixabay Content License, #6798)
-- shield guard / freesound_community / https://pixabay.com/ (Pixabay Content License, #6963)
-- chrysler lhs tire squeal 03 04 25 2009 / freesound_community / https://pixabay.com/ (Pixabay Content License, #7154)
-- market environment / freesound_community / https://pixabay.com/ (Pixabay Content License, #77214)
-- worn_engine_revving / freesound_community / https://pixabay.com/ (Pixabay Content License, #87491)
-- refrigerator door open / freesound_community / https://pixabay.com/ (Pixabay Content License, #88685)
-- big block v8 rev / freesound_community / https://pixabay.com/ (Pixabay Content License, #90919)
-- revolver spin / freesound_community / https://pixabay.com/ (Pixabay Content License, #96947)
+[소리와 음악]
+Pixabay Content License(pixabay.com/service/license-summary)와 Freesound CC0 1.0 자료를 자르고 이어 붙이고 크기를 맞춰 썼습니다.
+올린 사람: 54789481, alex_jauk, alexis_gaming_cam, audley_fergine, chisper, dammafra, dragon, Ears68, edr, freesound_community, freesoundfx, gr0za, gregorquendel, iepmusic, iqbalfirdaushasan, jonasblakewood, jonathanslattermusic, kimsa, lnplusmusic, loswin23, magiaz, mfcc, music, musinova, nveravetyanmusic, prmodrai, roman_sol, scottishperson, soumages, soundshelfstudio, spinopel, stevemotion, studiokolomna, tanweraman, thelittlecrow, transcendedlifting, u_xg7ssi08yr, u_z6v4xovwrs, universfield, vadim_makes_sound, van_wiese, viacheslavstarostin.
+감사합니다.
 
-그 밖의 자동차·맵·아이템·화면 그림은 이 게임을 위해 직접 만들었습니다.
+[직접 만든 것]
+자동차, 운전자 얼굴·장비, 아이템, 맵과 배경, 메뉴 그림, 온라인 통신 코드는 이 게임을 위해 직접 만들었습니다.
 
-엔진 라이선스 전문: GODOT_LICENSE.txt, GODOT_THIRDPARTY.txt
-글꼴 라이선스 전문: NotoSansKR_OFL.txt
+이 게임은 Pixabay, Freesound, Godot, Quaternius와 관련이 없으며 보증을 받은 것도 아닙니다.
