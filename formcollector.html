@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0066cc">
+  <title>양식 수합기 · Nukcanon</title>
+  <meta name="description" content="여러 엑셀·한글 문서를 양식의 정확한 자리에 모아 주는 Windows 프로그램 다운로드와 사용 안내">
+  <link rel="icon" href="image/formcollector-icon.png">
+  <link rel="stylesheet" href="css/style.css?v=20261009-1">
+  <style>
+    .app-page .hero{max-width:800px}
+    .app-page .app-title{display:flex;align-items:center;gap:16px}
+    .app-page .app-title img{flex:none;width:64px;height:64px;border-radius:14px}
+    .app-page .hero .intro{max-width:680px;margin:14px 0 18px;color:var(--home-muted);line-height:1.8}
+    .app-page .cta-row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-start}
+    .app-page .cta{display:flex;flex-direction:column;align-items:center;width:230px}
+    .app-page .download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;gap:12px;padding:15px 22px;border-radius:12px;color:#fff;background:var(--home-primary);font-weight:800;box-shadow:var(--home-shadow)}
+    .app-page .download:hover{background:var(--home-primary-dark);text-decoration:none}
+    .app-page .use-now{background:#237c71}.app-page .use-now:hover{background:#196358}
+    .app-page .download:focus-visible{outline:3px solid var(--home-accent);outline-offset:4px}
+    .app-page .download-note{margin:8px 0 0;color:var(--home-muted);font-size:.85rem;line-height:1.6;text-align:center}
+    .app-page .detail{display:block;padding:24px;border:1px solid var(--home-line);border-radius:18px;background:var(--home-surface);box-shadow:var(--home-shadow);min-width:0}
+    .app-page .detail h2{font-size:1.15rem;margin:0 0 14px;color:var(--home-ink)}
+    .app-page .detail p,.app-page .detail li{color:var(--home-muted);line-height:1.75;font-size:.94rem}
+    .app-page .wide{margin-top:18px}
+    .app-page .guide-row{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:24px;align-items:start}
+    .app-page .guide-image{display:block;border:1px solid var(--home-line);border-radius:12px;overflow:hidden;line-height:0;cursor:zoom-in}
+    .app-page .guide-image img{display:block;width:100%;height:auto}
+    .app-page .steps{margin:0;padding-left:22px}
+    .app-page .steps li{margin:0 0 8px;padding-left:2px}
+    .app-page .steps li:last-child{margin-bottom:0}
+    .app-page .steps strong{color:var(--home-ink)}
+    .app-page .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .app-page .two p{margin:0;padding:14px 16px;border-radius:12px;background:var(--home-surface-soft)}
+    .app-page kbd{display:inline-block;padding:0 6px;border:1px solid var(--home-line);border-bottom-width:3px;border-radius:5px;background:var(--home-surface);font:600 .85em/1.6 system-ui,sans-serif;color:var(--home-ink);white-space:nowrap}
+    .app-page code{padding:1px 5px;border-radius:5px;background:var(--home-surface-soft);color:var(--home-ink);font-size:.88em;white-space:nowrap}
+    .app-page .download-note a{text-decoration:underline;text-underline-offset:2px}
+    .app-page .detail .small-note{font-size:.85rem}
+    .app-page #install-help{scroll-margin-top:80px}
+    .app-page .ih-figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0 4px}
+    .app-page .detail h3{font-size:1rem;margin:24px 0 12px;color:var(--home-ink)}
+    .app-page .ih-fig{display:flex;flex-direction:column;margin:0;min-width:0}
+    .app-page .ih-figs .ih-win{flex:1}
+    .app-page .ih-fig figcaption{margin-top:8px;font-size:.85rem;color:var(--home-muted);line-height:1.6}
+    .app-page .ih-win{position:relative;box-sizing:border-box;padding:16px 16px 14px;color:#fff;background:#0b63c4;border:1px solid rgba(0,0,0,.18);box-shadow:var(--home-shadow);font:400 .78rem/1.55 "Segoe UI","Malgun Gothic",system-ui,sans-serif;min-height:190px;padding-bottom:52px}
+    .app-page .ih-win b{display:block;margin:0 0 8px;font-size:1.15rem;font-weight:600;line-height:1.3}
+    .app-page .ih-win p{margin:0 0 6px;color:#fff;line-height:1.55;font-size:.78rem}
+    .app-page .ih-win .ih-link{position:relative;text-decoration:underline;text-underline-offset:2px}
+    .app-page .ih-win .ih-meta{margin:0;font-size:.76rem}
+    .app-page .ih-btns{position:absolute;right:14px;bottom:12px;display:flex;gap:8px}
+    .app-page .ih-btn{padding:4px 14px;border:1px solid #fff;color:#fff;font-size:.76rem}
+    .app-page .ih-btn.on{background:#fff;color:#0b63c4;font-weight:600}
+    .app-page .ih-mark{position:absolute;display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#e5383b;color:#fff;font:700 .78rem/1 system-ui,sans-serif;box-shadow:0 0 0 2px #fff}
+    .app-page .ih-sac{box-sizing:border-box;padding:16px;border:1px solid var(--home-line);border-radius:12px;background:#fff;color:#1b1f24;font:400 .78rem/1.55 "Segoe UI","Malgun Gothic",system-ui,sans-serif}
+    .app-page .ih-sac b{display:block;margin-bottom:8px;font-size:1.05rem;font-weight:600}
+    .app-page .ih-opt{display:flex;gap:9px;align-items:flex-start;padding:6px 8px;border-radius:8px;color:#8b929a}
+    .app-page .ih-opt i{flex:none;width:14px;height:14px;margin-top:3px;border:1.5px solid currentColor;border-radius:50%}
+    .app-page .ih-opt span{display:block;line-height:1.45}
+    .app-page .ih-opt.sel{position:relative;color:#1b1f24;border:2px solid #e5383b;background:#fff7f7}
+    .app-page .ih-opt.sel i{border-color:#0b63c4;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 8px #0b63c4}
+    .app-page .ih-opt.sel strong{display:block;font-weight:600}
+    .app-page .ih-opt.sel .ih-mark{top:-11px;right:-8px}
+    .app-page .guide-list{display:flex;flex-wrap:wrap;gap:8px 10px;margin:0;padding:0;list-style:none}
+    .app-page .guide-list li{margin:0}
+    .app-page .guide-list a{display:flex;align-items:center;gap:8px;box-sizing:border-box;width:172px;height:40px;padding:8px 14px 8px 36px;border:1px solid var(--home-line);border-radius:999px;background:var(--home-surface-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23237c71' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12m-5-5 5 5 5-5M5 21h14'/%3E%3C/svg%3E") no-repeat 13px center/16px;color:var(--home-ink);font-size:.92rem;text-decoration:none;white-space:nowrap}
+    .app-page .guide-list a:hover{border-color:#237c71}
+    .app-page .guide-list a:focus-visible{outline:3px solid var(--home-accent);outline-offset:3px}
+    @media(max-width:760px){.app-page .guide-row,.app-page .two,.app-page .ih-figs{grid-template-columns:1fr;gap:16px}.app-page .detail{padding:20px}.app-page .cta{width:100%}}
+    .image-viewer{position:fixed;inset:0;box-sizing:border-box;width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;margin:0;padding:16px;border:0;background:rgba(0,0,0,.94);color:#fff}
+    .image-viewer[open]{display:flex;align-items:center;justify-content:center}
+    .image-viewer::backdrop{background:rgba(0,0,0,.85)}
+    .image-viewer img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;cursor:zoom-out}
+    .image-viewer-close{position:absolute;top:16px;right:16px;min-width:88px;min-height:44px;padding:10px 16px;border:1px solid rgba(255,255,255,.25);border-radius:8px;background:rgba(0,0,0,.6);color:#fff;font:700 16px system-ui,sans-serif;cursor:pointer}
+  </style>
+</head>
+<body class="home-page app-page">
+  <a class="skip-link" href="#main-content">본문으로 바로가기</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="./index.html" aria-label="Nukcanon 홈"><span class="brand-copy"><strong>Nukcanon</strong><small>Project Archive</small></span></a>
+    <nav aria-label="주요 메뉴"><a class="home-link" href="./index.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1v-9Z"/></svg>Home</a></nav>
+  </div></header>
+  <main id="main-content" class="home-main">
+    <section class="hero" aria-labelledby="app-title">
+      <p class="eyebrow">FORM COLLECTOR</p>
+      <div class="app-title">
+        <img src="image/formcollector-icon.png" width="64" height="64" alt="">
+        <h1 id="app-title">양식 수합기</h1>
+      </div>
+      <p class="intro">여러 엑셀·한글 문서를 양식의 정확한 자리에 모아 줍니다.<br>파일마다 양식이 달라도 항목을 찾아 맞추고, 넣은 뒤 원본과 다시 비교합니다.</p>
+      <div class="cta-row">
+        <div class="cta">
+          <a class="download" href="https://github.com/Nukcanon/nukcanon/releases/download/formcollector-v1.0.0/FormCollector_Setup_v1.0.0.exe">다운로드 <span aria-hidden="true">↓</span></a>
+          <p class="download-note">Windows 10/11 64비트 · 버전 1.0.0<br>관리자 권한 없이 설치<br>Windows가 막으면 <a href="#install-help">설치 차단 안내</a></p>
+        </div>
+      </div>
+    </section>
+    <section class="detail wide" aria-labelledby="need-title">
+      <h2 id="need-title">할 수 있는 일과 필요한 것</h2>
+      <div class="two">
+        <p><strong>할 수 있는 일</strong> — 엑셀·한글 자료를 엑셀·한글 양식에 채우기, 한 표에 모으기, 사람마다 양식 한 장씩 만들기, 한글 파일을 순서대로 이어 붙이기. 결과는 새 파일로 저장하고 원본은 바꾸지 않습니다.</p>
+        <p><strong>필요한 것</strong> — 엑셀 파일에는 Microsoft Excel, 한글 파일에는 한컴오피스 한글이 있어야 합니다. AI 모델은 선택이며 메모리 8GB 이상과 3~30GB의 디스크 공간이 필요합니다.</p>
+      </div>
+    </section>
+    <section class="detail wide" aria-labelledby="howto-title">
+      <h2 id="howto-title">간단한 사용법</h2>
+      <div class="guide-row">
+        <a class="guide-image" href="image/formcollector-screen.jpg"><img src="image/formcollector-screen.jpg" width="1280" height="820" alt="양식 수합기 화면: 왼쪽에 양식과 원본 파일, 오른쪽에 양식의 칸과 원본 항목의 연결 목록, 아래에 대화 칸" loading="lazy"></a>
+        <ol class="steps">
+          <li>왼쪽에서 채워 넣을 <strong>대상 양식</strong>을 고릅니다.</li>
+          <li>모을 <strong>원본 파일</strong>을 넣습니다. 폴더째 넣어도 됩니다.</li>
+          <li><strong>양식 분석</strong>을 누르고 노란 줄이 맞는지 확인합니다. 맞으면 <strong>맞음</strong>, 아니면 선택 창에서 바꿉니다.</li>
+          <li><strong>결과 파일 만들기</strong>를 누릅니다. 어느 칸이 어느 파일에서 왔는지 적힌 보고서도 함께 나옵니다.</li>
+          <li>고칠 것은 아래 대화 칸에 적습니다. 예: “전화번호는 비워 둬”, “3학년만 넣어 줘”</li>
+        </ol>
+      </div>
+    </section>
+    <section class="detail wide" aria-labelledby="ai-title">
+      <h2 id="ai-title">AI 모델 받기와 바꾸기</h2>
+      <ol class="steps">
+        <li>처음 실행하면 <strong>AI 모델</strong> 창이 뜹니다. <strong>한 번에 준비하기</strong>를 누르면 PC에 맞는 모델을 받습니다. 끊겨도 이어서 받습니다.</li>
+        <li>나중에 바꾸려면 오른쪽 위 <strong>AI 모델</strong>에서 다른 모델을 받거나, 가지고 있는 GGUF 파일을 고릅니다.</li>
+        <li>같은 창에서 한컴 보안 승인 모듈을 준비하면 hwp 양식의 결과를 hwpx로 저장합니다.</li>
+      </ol>
+      <p>모델은 내 PC 안에서만 돌고 문서 내용은 밖으로 보내지 않습니다. AI 없이도 직접 연결해 쓸 수 있습니다.</p>
+    </section>
+    <section class="detail wide" id="install-help" aria-labelledby="install-help-title">
+      <h2 id="install-help-title">설치나 실행이 막힐 때</h2>
+      <p>설치 파일에 코드 서명이 없어 Windows가 경고합니다. 이 페이지에서 받은 파일인지 확인한 뒤 진행하세요. 파일이 맞는지는 <a href="https://github.com/Nukcanon/nukcanon/releases/tag/formcollector-v1.0.0">배포 페이지</a>의 SHA256 값으로 확인할 수 있습니다.</p>
+      <h3>파란 창 "Windows의 PC 보호"</h3>
+      <p><strong>추가 정보</strong>를 누른 뒤 <strong>실행</strong>을 누르세요.</p>
+      <div class="ih-figs" aria-label="SmartScreen 창 예시 (실제 화면을 본뜬 그림)">
+        <figure class="ih-fig">
+          <div class="ih-win" role="img" aria-label="Windows의 PC 보호 창. 추가 정보 링크가 표시됨">
+            <b>Windows의 PC 보호</b>
+            <p>Microsoft Defender SmartScreen에서 인식할 수 없는 앱의 시작을 차단했습니다. 이 앱을 실행하면 PC가 위험에 노출될 수 있습니다.</p>
+            <p><span class="ih-link">추가 정보<span class="ih-mark" style="left:calc(100% + 8px);top:-2px">1</span></span></p>
+            <div class="ih-btns"><span class="ih-btn">실행 안 함</span></div>
+          </div>
+          <figcaption><strong>1.</strong> 창 안의 <strong>추가 정보</strong>를 누릅니다.</figcaption>
+        </figure>
+        <figure class="ih-fig">
+          <div class="ih-win" role="img" aria-label="앱 정보 확장 후 실행 버튼이 표시된 창">
+            <b>Windows의 PC 보호</b>
+            <p>Microsoft Defender SmartScreen에서 인식할 수 없는 앱의 시작을 차단했습니다. 이 앱을 실행하면 PC가 위험에 노출될 수 있습니다.</p>
+            <p class="ih-meta">앱: FormCollector_Setup_v1.0.0.exe<br>게시자: 알 수 없는 게시자</p>
+            <div class="ih-btns"><span class="ih-btn on" style="position:relative">실행<span class="ih-mark" style="right:-11px;top:-15px">2</span></span><span class="ih-btn">실행 안 함</span></div>
+          </div>
+          <figcaption><strong>2.</strong> 나타난 <strong>실행</strong> 버튼을 누릅니다.</figcaption>
+        </figure>
+      </div>
+      <h3>"스마트 앱 컨트롤이 이 앱을 차단했습니다"</h3>
+      <p>이 기능은 파일마다 허용할 수 없습니다. 이 프로그램을 쓰려면 기능을 꺼야 하며, 끄면 서명 없는 다른 프로그램도 막지 않게 됩니다. 학교에서 관리하는 PC라면 담당자에게 먼저 물어보세요.</p>
+      <figure class="ih-fig" style="max-width:420px">
+        <div class="ih-sac" role="img" aria-label="스마트 앱 컨트롤 설정 화면. 끔이 선택됨">
+          <b>스마트 앱 컨트롤</b>
+          <div class="ih-opt"><i></i><span>켬</span></div>
+          <div class="ih-opt"><i></i><span>평가</span></div>
+          <div class="ih-opt sel"><i></i><span><strong>끔</strong></span></div>
+        </div>
+        <figcaption>아래 순서로 열어 <strong>끔</strong>을 고릅니다. 실제 화면을 본뜬 그림입니다.</figcaption>
+      </figure>
+      <ol class="steps">
+        <li><strong>설정 → 개인 정보 및 보안 → Windows 보안</strong>을 엽니다.</li>
+        <li><strong>앱 및 브라우저 컨트롤 → 스마트 앱 컨트롤 설정</strong>에서 <strong>끔</strong>을 고릅니다.</li>
+        <li>설치 파일을 다시 실행합니다.</li>
+      </ol>
+      <h3>그 밖의 권한 문제</h3>
+      <ul class="steps">
+        <li><strong>“이 폴더에 쓸 권한이 없습니다”</strong> — 설치 창에서 다른 폴더를 고르거나, 백신 프로그램의 폴더 보호(랜섬웨어 보호)에서 설치 프로그램을 허용합니다.</li>
+        <li><strong>학교 망에서 모델을 받지 못할 때</strong> — 다른 곳에서 모델 파일(GGUF)을 받아 옮긴 뒤 AI 모델 창의 <strong>고르기</strong>로 씁니다.</li>
+        <li><strong>AI를 시작하지 못할 때</strong> — <a href="https://learn.microsoft.com/ko-kr/cpp/windows/latest-supported-vc-redist">Microsoft Visual C++ 재배포 가능 패키지(x64)</a>를 설치합니다. 이때는 관리자 권한이 필요합니다.</li>
+        <li><strong>엑셀이나 한글이 응답하지 않을 때</strong> — 열려 있는 엑셀·한글의 안내창을 닫고 다시 해 봅니다.</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="site-footer"><p><strong>Nukcanon</strong><span aria-hidden="true">·</span> Maker project archive</p><p class="footer-links"><a href="terms.html">이용약관</a><span aria-hidden="true">·</span><a href="privacy.html">개인정보 처리방침</a></p><p>포함된 오픈소스의 사용 허가는 설치 폴더의 licenses에 있습니다.</p></footer>
+  <dialog class="image-viewer" aria-label="확대 이미지">
+    <button class="image-viewer-close" type="button" autofocus aria-label="확대 이미지 닫기">닫기 ×</button>
+    <img alt="">
+  </dialog>
+  <script>
+    (() => {
+      const viewer = document.querySelector('.image-viewer');
+      if (typeof viewer.showModal !== 'function') return;
+      const image = viewer.querySelector('img');
+      let opener = null;
+      document.querySelectorAll('.guide-image').forEach(link => {
+        link.setAttribute('aria-haspopup', 'dialog');
+        link.addEventListener('click', event => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          opener = link;
+          image.src = link.href;
+          image.alt = link.querySelector('img').alt;
+          document.documentElement.style.overflow = 'hidden';
+          viewer.showModal();
+        });
+      });
+      viewer.addEventListener('click', event => {
+        if (event.target === viewer || event.target === image || event.target.closest('.image-viewer-close')) viewer.close();
+      });
+      viewer.addEventListener('close', () => {
+        document.documentElement.style.overflow = '';
+        image.removeAttribute('src');
+        if (opener) opener.focus({ preventScroll: true });
+      });
+    })();
+  </script>
+  <script src="css/patch.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0fe9913d397145908a57258e03fb09d3"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
