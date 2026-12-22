@@ -72,9 +72,13 @@ body{color:var(--ink);background:var(--bg);overflow:hidden;touch-action:none;-we
 #fullscreen:hover,#fullscreen:focus-visible{opacity:1}
 #toast{position:fixed;top:48px;left:50%;transform:translateX(-50%);z-index:6;padding:8px 14px;border-radius:6px;background:#141a24e6;color:var(--ink);font-size:14px;pointer-events:none;opacity:0;transition:opacity .3s}
 #toast.on{opacity:1}
-/* 터치 기기에서 세로로 들었을 때(게임을 시작한 뒤): 가로로 돌리라는 안내 */
+body.can-turn #touch-note{display:none}
+/* 터치 기기에서 자동으로 가로가 되지 않아 아직 세로일 때(게임을 시작한 뒤)만: 돌리라는 안내 */
 #rotate{display:none;position:fixed;inset:0;z-index:30;place-items:center;background:var(--bg);color:var(--ink);text-align:center;font-size:20px;line-height:1.6;padding:24px;box-sizing:border-box}
-@media (pointer:coarse) and (orientation:portrait){body.playing #rotate{display:grid}}
+body.playing.turn #rotate{display:grid}
+#rotate-skip{display:block;margin:20px auto 0;min-height:48px;padding:8px 20px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit;font-size:16px;cursor:pointer}
+#rotate-back,body.back #rotate-ask,body.back #rotate-skip{display:none}
+body.back #rotate-back{display:inline}
 </style>
 <link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
@@ -92,7 +96,7 @@ body{color:var(--ink);background:var(--bg);overflow:hidden;touch-action:none;-we
 </div></div>
 <button id="fullscreen" type="button" aria-label="전체 화면" aria-pressed="false">전체 화면</button>
 <div id="toast" role="status" aria-live="polite"></div>
-<div id="rotate" role="alert">화면을 가로로 돌려 주세요</div>
+<div id="rotate" role="alert"><div><span id="rotate-ask">휴대폰을 가로로 돌려 주세요</span><span id="rotate-back">화면을 누르면 가로로 돌아갑니다</span><button id="rotate-skip" type="button">세로로 계속하기</button></div></div>
 <canvas id="canvas">이 브라우저는 canvas를 지원하지 않습니다.</canvas>
 <noscript>이 게임은 JavaScript가 필요합니다.</noscript>
 <div id="status">
@@ -102,9 +106,32 @@ body{color:var(--ink);background:var(--bg);overflow:hidden;touch-action:none;-we
 <p>게임을 시작하는 중입니다…</p></div>
 <div id="status-notice"></div>
 </div>
+<script>
+// 소리 켜기(docs/게임_공통_방식.md 「웹판 소리 켜기」): 엔진이 만든 AudioContext를 잡아 두고, 화면 어디를 누르든·화면으로 돌아오면 멈춘 소리를 다시 켬.
+// 엔진은 캔버스를 누를 때만 다시 켜서 덮개·단추를 누르거나 전화·앱 전환 뒤에 무음이 남았음. 무음 스위치·기기 음량은 그대로 따름(audioSession 안 건드림)
+(function () {
+	const AC = window.AudioContext;
+	if (!AC) return;
+	let ctx = null;
+	window.AudioContext = new Proxy(AC, { construct(t, a, n) { ctx = Reflect.construct(t, a, n === window.AudioContext ? t : n); return ctx; } });
+	function wakeAudio() {
+		if (!ctx || ctx.state === 'running' || ctx.state === 'closed') return;
+		try {
+			const p = ctx.resume();
+			if (p && p.catch) p.catch(() => {});       // 사용자 동작이 아니면 거절될 수 있음 — 다음 누름에서 다시
+			const s = ctx.createBufferSource();         // 들리지 않는 1샘플(아이폰은 소리를 하나 틀어야 켜짐)
+			s.buffer = ctx.createBuffer(1, 1, 22050);
+			s.connect(ctx.destination);
+			s.start(0);
+		} catch (e) { /* 다음 누름에서 다시 */ }
+	}
+	['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'].forEach((n) => document.addEventListener(n, wakeAudio, { capture: true, passive: true }));
+	document.addEventListener('visibilitychange', () => { if (!document.hidden) wakeAudio(); });
+}());
+</script>
 <script src="index.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":91771280,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":91776448,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -173,8 +200,7 @@ const engine = new Engine(GODOT_CONFIG);
 		return root.requestFullscreen().catch(() => notify('전체 화면을 켤 수 없습니다. 브라우저 설정을 확인하세요.'));
 	}
 	fsBtn.addEventListener('click', () => {
-		if (document.fullscreenElement) { byButton = true; document.exitFullscreen().catch(() => { byButton = false; }); }
-		else enterFullscreen();
+		nvToggleFullscreen();
 		focusGame();                       // 단추가 키 입력을 가져가지 않게
 	});
 	function syncFullscreen() {
@@ -185,18 +211,22 @@ const engine = new Engine(GODOT_CONFIG);
 		if (on) {
 			locked = false;
 			if (canLock) kb.lock(['Escape']).then(() => { locked = !!document.fullscreenElement; }, () => { locked = false; });
-			try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {}); } catch (e) { /* 지원 안 하면 무시 */ }
+			backFs = asking = backNo = false;
+			lockLandscape();
 			if (!announced) { announced = true; notify(canLock ? '전체 화면을 끝내려면 Esc를 길게 누르세요' : '전체 화면을 끝내면 일시정지됩니다'); }
 		} else {
 			if (canLock) { try { kb.unlock(); } catch (e) { /* 무시 */ } }
 			try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) { /* 무시 */ }
-			// Esc 잠금 없이 단추가 아닌 방법(대개 Esc)으로 풀림 → 게임에 알림(일시정지 메뉴)
-			if (wasOn && !locked && !byButton && typeof window.nvOnFullscreenLost === 'function') {
-				try { window.nvOnFullscreenLost(); } catch (e) { console.warn(e); }
+			// Esc 잠금 없이 단추가 아닌 방법(대개 Esc)으로 풀림 → 게임에 알림(일시정지 메뉴).
+			// 휴대폰은 'away': 다른 앱·알림·뒤로 가기로 쉽게 풀리므로 온라인 경기는 상대까지 멈추지 않음(main.gd)
+			if (wasOn && !locked && !byButton && !asking && typeof window.nvOnFullscreenLost === 'function') {
+				try { if (touchOnly) window.nvOnFullscreenLost('away'); else window.nvOnFullscreenLost(); } catch (e) { console.warn(e); }
 			}
+			if (wasOn && !byButton) { offAt = performance.now(); if (document.hidden || offAt - backAt < AWAY_MS) markAway(); }
 			locked = false; byButton = false;
 		}
 		wasOn = on;
+		checkTurn();
 		focusGame();
 	}
 	document.addEventListener('fullscreenchange', syncFullscreen);
@@ -206,8 +236,108 @@ const engine = new Engine(GODOT_CONFIG);
 	document.addEventListener('pointermove', wake, { passive: true });
 	wake();
 	// 게임(GDScript)에서 부를 수 있게: JavaScriptBridge.eval("nvToggleFullscreen()") — 사용자 입력 처리 중에만 브라우저가 허용
-	window.nvToggleFullscreen = () => { if (document.fullscreenElement) { byButton = true; document.exitFullscreen().catch(() => { byButton = false; }); } else enterFullscreen(); };
+	function leaveFullscreen() { byButton = true; document.exitFullscreen().catch(() => { byButton = false; }); }
+	window.nvToggleFullscreen = () => { if (document.fullscreenElement) leaveFullscreen(); else { autoFs = false; enterFullscreen(); } };
 	window.nvIsFullscreen = () => !!document.fullscreenElement;
+	// ---- 휴대폰 화면 돌리기(docs/게임_공통_방식.md 8절): 「게임 시작」 누름에서 전체 화면 → 가로 고정, 안 될 때만 돌리라는 안내 ----
+	const touchOnly = !!(window.matchMedia && window.matchMedia('(pointer:coarse)').matches);
+	const so = screen.orientation;
+	const canTurn = !!(touchOnly && so && so.lock && document.fullscreenEnabled && typeof root.requestFullscreen === 'function');
+	const TURN_WAIT = 600, TURN_MOST = 2000;   // 돌아가는 동안 안내가 깜빡이지 않게 기다림 · 결과(약속)가 안 와도 여기까지만
+	let turnTimer = 0, turnSkip = false;
+	let autoFs = false;                        // 지금(마지막) 전체 화면은 저절로 켠 것(사람이 단추로 켠 것이 아님)
+	let turnNo = false;                        // 이 기기는 가로 고정을 거절함 → 이 접속 동안 전체 화면·고정을 저절로 다시 부르지 않음
+	let backLock = false;                      // 화면이 가려져 거절된 고정 → 다음 누름에서 고정만 다시
+	if (canTurn) document.body.classList.add('can-turn');
+	function lockLandscape() {
+		const done = () => { if (turnTimer) judgeIn(TURN_WAIT); };
+		const no = (e) => {
+			done();
+			if (!document.fullscreenElement) return;       // 전체 화면이 안 켜졌거나 그새 풀림: 기기가 고정을 거절한 것이 아님
+			if (document.hidden || performance.now() - backAt < AWAY_MS || (e && e.name === 'AbortError')) { backLock = true; return; }
+			turnNo = true;
+			if (autoFs) leaveFullscreen();                 // 가로로 못 돌리면 저절로 켠 전체 화면은 뜻이 없음. 사람이 켠 것은 그대로
+		};
+		if (!canTurn || turnNo) { done(); return; }
+		backLock = false;
+		try { so.lock('landscape').then(done, no); } catch (e) { no(e); }
+	}
+	// 기기 방향으로 봄(글자판이 올라와 낮아진 화면을 가로로 잘못 보지 않게). 방향을 모르는 브라우저만 화면 비율로
+	function isPortrait() {
+		if (so && so.type) return so.type.startsWith('portrait');
+		if (typeof window.orientation === 'number') return window.orientation % 180 === 0;
+		return window.innerHeight > window.innerWidth;
+	}
+	function judgeIn(ms) { clearTimeout(turnTimer); turnTimer = setTimeout(() => { turnTimer = 0; if (tried) { tried = false; backNo = true; } showTurn(); }, ms); }
+	function wantTurn() { return touchOnly && !turnSkip && document.body.classList.contains('playing') && isPortrait(); }
+	// 누르면 되돌릴 것이 남아 있는 동안은 덮개 글이 「화면을 누르면 가로로 돌아갑니다」(단추 숨김). 눌렀는데 안 되면 원래 글·단추로. 결과를 기다리는 동안(turnTimer)은 그대로
+	function backHint() { if (!turnTimer) document.body.classList.toggle('back', canBack() && !backNo && (document.fullscreenElement ? backLock : backFs)); }
+	function showTurn() {
+		backHint();
+		if (!wantTurn() || document.body.classList.contains('turn')) return;
+		document.body.classList.add('turn');
+		// 혼자 하기는 일시정지(경기 중일 때만 게임이 엶). 'turn' = 돌리기 안내 — 온라인 경기는 멈추지 않음(main.gd)
+		if (typeof window.nvOnFullscreenLost === 'function') { try { window.nvOnFullscreenLost('turn'); } catch (e) { console.warn(e); } }
+	}
+	function checkTurn() {
+		backHint();
+		if (wantTurn()) { if (!turnTimer && !document.body.classList.contains('turn')) judgeIn(TURN_WAIT); return; }
+		clearTimeout(turnTimer); turnTimer = 0;
+		document.body.classList.remove('turn');
+	}
+	// 약속을 기다리지 않음: 거절·기능 없음·끝나지 않음 어느 것이든 게임은 그대로 시작
+	function goLandscape(back) {
+		if (!touchOnly) return;
+		if (!canTurn || turnNo) { judgeIn(TURN_WAIT); return; }   // 고정할 수 없는 기기(아이폰·아이패드): 전체 화면을 저절로 켜지 않고 안내만
+		judgeIn(TURN_MOST);
+		if (document.fullscreenElement) { lockLandscape(); return; }
+		if (!back) autoFs = true;                  // 되돌리기는 풀리기 전 것(저절로·사람)을 그대로 따름
+		try {
+			const p = root.requestFullscreen();     // 켜지면 fullscreenchange → syncFullscreen이 가로로 고정
+			if (p && p.catch) p.catch(lockLandscape);
+		} catch (e) { lockLandscape(); }
+	}
+	if (touchOnly) {
+		if (so && so.addEventListener) so.addEventListener('change', checkTurn);
+		window.addEventListener('orientationchange', checkTurn);
+		window.addEventListener('resize', checkTurn);
+	}
+	document.getElementById('rotate-skip').addEventListener('click', () => { turnSkip = true; backFs = backLock = false; checkTurn(); focusGame(); });
+	// 사람이 끄지 않았는데 풀린 전체 화면(다른 앱에 다녀옴·글 입력 창)은 다음 누름에서 되돌림(backFs). 사람이 끈 것은 다시 켜지 않음.
+	// 다녀온 것 = 화면이 가려지기 직전·가려진 동안·돌아온 직후(AWAY_MS)에 풀림(브라우저마다 알림 순서가 달라 앞뒤를 모두 봄)
+	const AWAY_MS = 1000;
+	let backFs = false, asking = false, tried = false, backNo = false, offAt = -AWAY_MS, backAt = -AWAY_MS;
+	function canBack() { return canTurn && !turnNo && !turnSkip; }
+	function markAway() { if (canBack()) { backFs = true; tried = backNo = false; backHint(); } }
+	document.addEventListener('visibilitychange', () => {
+		if (!document.hidden) backAt = performance.now();
+		else if (performance.now() - offAt < AWAY_MS) markAway();
+	});
+	// 글 입력 창(prompt)은 안드로이드에서 전체 화면을 풀어 버림 → 바로, 안 되면 다음 누름에서 되돌림
+	window.nvPrompt = (label, text) => {
+		const on = canBack() && !!document.fullscreenElement;
+		if (on) { backFs = asking = true; tried = backNo = false; }
+		const v = window.prompt(label, text);
+		// 누름의 인정은 몇 초면 끝남(오래 친 글) → 그때는 거절될 요청을 하지 않고 다음 누름에 맡김
+		if (on) setTimeout(() => {
+			asking = false;
+			if (document.fullscreenElement) backFs = false;
+			else if (backFs && !(navigator.userActivation && !navigator.userActivation.isActive)) goLandscape(true);
+		}, 400);
+		return v;
+	};
+	// 게임 화면(캔버스)을 누르면 엔진이 touchstart를 막아 click이 오지 않음 → touchend(사용자 누름으로 인정됨, touchstart는 아님)도 들음.
+	// 캔버스 밖 단추는 touchend 뒤 click이 또 옴 → 한 누름에 한 번만(BACK_MS)
+	const BACK_MS = 800;
+	let triedAt = -BACK_MS;
+	function backOnTap(e) {
+		if (!(document.fullscreenElement ? backLock : backFs) || performance.now() - triedAt < BACK_MS) return;
+		if (e.target && (e.target.id === 'fullscreen' || e.target.id === 'rotate-skip')) return;   // 이 단추들은 자기 할 일만
+		triedAt = performance.now();
+		tried = true;                              // 결과를 볼 때(judgeIn)까지 가로가 안 되면 안 된 것(backNo)
+		goLandscape(true);
+	}
+	['touchend', 'click'].forEach((n) => document.addEventListener(n, backOnTap, { capture: true, passive: true }));
 	// 통신 판 방장 탭이 가려짐·돌아옴(조율 ⑤): 게임이 window.nvOnHidden을 등록해 두면 가려지기 직전·돌아온 직후 한 번씩 알림(참가자에게 「방장 화면 가려짐」)
 	document.addEventListener('visibilitychange', () => { if (typeof window.nvOnHidden === 'function') { try { window.nvOnHidden(document.hidden ? 1 : 0); } catch (e) { console.warn(e); } } });
 
@@ -287,6 +417,7 @@ const engine = new Engine(GODOT_CONFIG);
 		startButton.disabled = true;
 		document.getElementById('launch').remove();
 		document.body.classList.add('playing');
+		goLandscape();
 		setStatusMode('progress');
 		// 시작 안내(움직이는 표시)는 첫 화면이 그려질 때까지: start가 끝난 뒤 프레임 2장을 기다려 부드럽게 걷음(탭이 가려져 프레임이 안 오면 1.5초 뒤)
 		engine.start().then(() => {
