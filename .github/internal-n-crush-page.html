@@ -299,7 +299,9 @@
       // fetch them once the page itself has loaded.
       const eager = () => track.querySelectorAll('img').forEach(i => { i.loading = 'eager'; });
       if (document.readyState === 'complete') eager(); else window.addEventListener('load', eager);
-      setInterval(() => { if (!paused && !document.hidden) show(index + 1); }, 3000);
+      // Reduced motion: no transition, so no transitionend - stay put and let the dots change slides.
+      const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+      setInterval(() => { if (!paused && !document.hidden && !still.matches) show(index >= slides.length ? 0 : index + 1); }, 3000);
       show(0, false);
     })();
   </script>
