@@ -89,6 +89,9 @@ body {
 	text-align: center;
 	z-index: 1;
 }
+#status-notice .notice-text {font-size:17px;line-height:1.6;}
+#status-notice .notice-detail {margin-top:10px;font-size:12px;color:#c9b3b8;overflow-wrap:anywhere;}
+#status-notice button {margin:14px 0 2px;background:#6cdfc3;color:#10212c;border:0;border-radius:8px;padding:12px 30px;font:700 17px system-ui;cursor:pointer;}
 		
 #launch { position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#10232f;color:#eef8f9;font-family:system-ui;text-align:center;padding:24px;overflow-y:auto;touch-action:pan-y;box-sizing:border-box; }
 .launch-card {width:min(100%,680px);margin:auto;}
@@ -113,8 +116,9 @@ body {
 	text-shadow:-2px 0 #0b1218,2px 0 #0b1218,0 -2px #0b1218,0 2px #0b1218,-1.5px -1.5px #0b1218,1.5px 1.5px #0b1218,-1.5px 1.5px #0b1218,1.5px -1.5px #0b1218;}
 #boot .boot-track {position:absolute;left:-200px;top:120px;width:400px;height:4px;background:rgba(255,255,255,.16);}
 #boot .boot-fill {height:100%;width:0;background:#6cdfc3;}
-#portrait {display:none;position:fixed;inset:0;z-index:30;background:#112631;color:white;place-content:center;text-align:center;font:20px system-ui;padding:30px;}
-@media (orientation:portrait) and (pointer:coarse) {body.started #portrait{display:grid}}
+#portrait {position:fixed;inset:0;z-index:30;background:#112631;color:white;display:grid;place-content:center;justify-items:center;gap:22px;text-align:center;font:20px system-ui;padding:30px;}
+#portrait[hidden] {display:none;}
+#portrait button {min-height:48px;padding:0 24px;border:1px solid #78989c;border-radius:8px;background:none;color:#d9eeee;font:16px system-ui;cursor:pointer;}
 /* (12-07 사용자: 모바일에서 입력 칸을 누르면 키보드가 떠 창이 사라짐) 터치 기기의 글자 입력 창 - 화면 맨 위, 게임 메뉴와 같은 색(UiSkin) */
 #textentry {position:fixed;inset:0;z-index:40;background:rgba(6,12,18,.72);display:flex;align-items:flex-start;justify-content:center;padding:max(8px,env(safe-area-inset-top,0)) 12px 0;box-sizing:border-box;touch-action:manipulation;}
 #textentry .te-box {width:min(100%,560px);background:#18222c;border:1px solid #3a4856;padding:10px 14px 12px;box-sizing:border-box;font-family:IncBoot,system-ui,sans-serif;color:#eef3f6;}
@@ -125,25 +129,25 @@ body {
 #textentry .te-cancel {background:#2e3a46;color:#eef3f6;}
 #textentry .te-ok {background:#ffd23f;color:#141a20;}
 </style>
-		<link id="-gd-engine-icon" rel="icon" type="image/png" href="game-8257645503e2.icon.png" />
-<link rel="apple-touch-icon" href="game-8257645503e2.apple-touch-icon.png"/>
+		<link id="-gd-engine-icon" rel="icon" type="image/png" href="game-ce9b308627a0.icon.png" />
+<link rel="apple-touch-icon" href="game-ce9b308627a0.apple-touch-icon.png"/>
 
 	</head>
 	<body>
-<div id="portrait">화면을 가로로 돌려 주세요.<br><small>두 손 터치 조작에 맞춘 가로 화면 게임입니다.</small></div>
+<div id="portrait" role="status" hidden><div>휴대폰을 가로로 돌려 주세요</div><button type="button">세로로 계속하기</button></div>
 <div id="launch"><div class="launch-card"><h1>INTERNAL N CRUSH</h1><p>첫 실행에는 게임 파일을 내려받습니다.<br>모바일은 가로 화면 · PC는 키보드와 마우스로 플레이하세요.</p><button id="start" disabled>준비 중…</button><p id="start-note" aria-live="polite"></p><p id="start-error" role="status"></p><section class="lobby-guide" aria-label="함께 플레이하는 방법"><strong>별도 서버 프로그램 없이 함께 플레이</strong><p>게임 시작 → <b>온라인 로비</b>에서 공용 로비에 자동 연결됩니다.<br>한 사람이 방을 만들고, 다른 사람들은 같은 목록에서 참가하세요.<br>Windows 버전은 <b>인터넷 로비</b>를 이용하면 웹과 함께 플레이할 수 있습니다.</p><p>인터넷 연결이 필요합니다. 학교·DMZ·VPN에서도 같은 온라인 방 목록에서 참가할 수 있습니다. 망 설정에 따라 기기 간 직접 연결이 제한될 수 있습니다.</p></section></div></div>
 <div id="boot" hidden><div class="boot-box"><img class="boot-logo" src="boot_logo.png" alt=""><div class="boot-step"></div><div class="boot-track"><div class="boot-fill"></div></div></div></div>
 <button id="fullscreen" aria-label="전체 화면 전환">전체 화면</button>
 		<canvas id="canvas">
-			Your browser does not support the canvas tag.
+			이 브라우저에서는 게임을 실행할 수 없습니다. 최신 Chrome이나 Edge에서 열어 주세요.
 		</canvas>
 
 		<noscript>
-			Your browser does not support JavaScript.
+			게임을 실행하려면 브라우저 설정에서 JavaScript를 켜 주세요.
 		</noscript>
 
 		<div id="status">
-			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="game-8257645503e2.png" alt="">
+			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="game-ce9b308627a0.png" alt="">
 			<progress id="status-progress"></progress>
 			<div id="status-notice"></div>
 		</div>
@@ -501,7 +505,9 @@ gameCanvas.getContext=function(type,attributes){
   };
   // 게임이 경기 시작 로딩(가림막)에서 부른다. 앞 묶음이 끝난 뒤 이어서(순서대로), 돌려준 값은 이번에 새로 보낼 수
   // (목록을 아직 받는 중이면 -1: 게임이 나중에 다시 부른다. 미리 준비를 하지 않는 페이지·실패면 0)
+  // (12-22) 목록 받기가 멈추거나 끊겨 건너뛴 페이지는 경기 시작 로딩(맵을 부를 때)에서 한 번만 다시 받는다 - 예전에는 그 탭의 모든 경기가 직접 컴파일했다
   window.incShaderWant = (map, quality) => {
+    if (!book && !loading && again && map !== 'boot') { const url = again; again = ''; retried = true; progress.done = false; window.incShaderPrewarm(url); }
     if (!book || !gl) return loading ? -1 : 0;
     const list = window.incShaderWanted(map, quality);
     const left = list.filter(i => !sent[i]).length;
@@ -517,6 +523,30 @@ gameCanvas.getContext=function(type,attributes){
   let readyDone = null;
   window.incShaderPrewarmReady = new Promise(r => { readyDone = r; });
   const mode = (() => { try { return new URLSearchParams(location.search).get('prewarm') || ''; } catch (e) { return ''; } })();
+  // (12-22) 목록 받기에 시간 제한이 없어, 응답이 걸리면 엔진 시작이 끝없이 기다렸다: LIST_IDLE_MS 동안 한 조각도 안 오면 그만둔다(건너뜀 - 엔진이
+  // 직접 컴파일). 전체 시간이 아니라 멈춘 시간을 재므로 느린 망에서도 끝까지 받는다. incShaderPrewarmCancel: web_shell.html이 더 기다리지 않을 때.
+  const LIST_IDLE_MS = 15000;
+  let listAbort = null, again = '', retried = false; // again: 다시 받을 목록 주소(incShaderWant)
+  window.incShaderPrewarmCancel = () => { if (listAbort) listAbort.abort(new Error('셰이더 목록을 더 기다리지 않음')); };
+  async function fetchList(url) {
+    const abort = listAbort = new AbortController();
+    let timer = 0;
+    const alive = () => { clearTimeout(timer); timer = setTimeout(() => abort.abort(new Error('셰이더 목록 받기가 멈춤')), LIST_IDLE_MS); };
+    try {
+      alive();
+      const response = await fetch(url, { signal: abort.signal });
+      if (!response.ok) return null;
+      if (!response.body) return await response.json();
+      const reader = response.body.getReader(), decoder = new TextDecoder();
+      let text = '';
+      for (;;) {
+        alive();
+        const { done, value } = await reader.read();
+        if (done) return JSON.parse(text + decoder.decode());
+        text += decoder.decode(value, { stream: true });
+      }
+    } finally { clearTimeout(timer); listAbort = null; }
+  }
   window.incShaderPrewarmBusy = () => loading; // (엔진 시작이 기다릴지: 부르지 않은 페이지(기록용 사본)에서는 기다리지 않음)
   window.incShaderPrewarm = async url => {
     loading = true;
@@ -529,9 +559,8 @@ gameCanvas.getContext=function(type,attributes){
         preserveDrawingBuffer: true, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: false });
       parallel = ctx && ctx.getExtension('KHR_parallel_shader_compile');
       if (!parallel) return; // (without it the compiles would stop the page)
-      const response = await fetch(url);
-      if (!response.ok) return;
-      const data = await response.json();
+      const data = await fetchList(url).catch(error => { if (!retried) again = url; throw error; });
+      if (!data) return;
       if (data.v !== 1 && !(data.v === 2 && data.sets && data.sets.maps)) return;
       t0 = performance.now();
       context = gl = ctx; book = data; made = new Array(data.shaders.length); sent = new Array(data.programs.length).fill(false);
@@ -549,9 +578,9 @@ gameCanvas.getContext=function(type,attributes){
   };
 })();
 </script>
-<script src="game-8257645503e2.js"></script>
+<script src="game-ce9b308627a0.js"></script>
 		<script>
-const GODOT_CONFIG = {"args": [], "canvasResizePolicy": 2, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": true, "executable": "game-8257645503e2", "experimentalVK": false, "fileSizes": {"game-8257645503e2.pck": 91928804, "game-8257645503e2.wasm": 39514754, "game-8257645503e2.maps.pck": 90774372}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4};
+const GODOT_CONFIG = {"args": [], "canvasResizePolicy": 2, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": true, "executable": "game-ce9b308627a0", "experimentalVK": false, "fileSizes": {"game-ce9b308627a0.pck": 91942460, "game-ce9b308627a0.wasm": 39514754, "game-ce9b308627a0.maps.pck": 90782724}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4};
 const GODOT_THREADS_ENABLED = false;
 window.incShaderPrewarmUrl=GODOT_CONFIG.executable+'.shaders.json';
 if(/[?&]prewarm=early(&|$)/.test(location.search))window.incShaderPrewarm(window.incShaderPrewarmUrl);
@@ -561,39 +590,61 @@ if(/[?&]prewarm=early(&|$)/.test(location.search))window.incShaderPrewarm(window
   if (!GODOT_CONFIG.args.includes('--')) GODOT_CONFIG.args.push('--');
   GODOT_CONFIG.args.push('--no-update-check');
   const current = GODOT_CONFIG.executable;
-  let checking = false;
-  async function check(force = false) {
-    if (checking) return;
-    checking = true;
-    const abort = new AbortController();
-    const timeout = setTimeout(() => abort.abort(), 5000);
-    try {
-      const url = new URL('build.json', location.href);
-      url.searchParams.set('_check', Date.now());
-      const response = await fetch(url, { cache: 'no-store', signal: abort.signal });
-      if (!response.ok) return;
-      const build = await response.json();
-      if (!/^game-[a-zA-Z0-9_-]+$/.test(build.executable || '')) return;
-      if (build.executable === current && !force) return;
-      const key = 'inc-web-update:' + build.executable;
-      // A temporarily stale CDN page must not cause an endless reload loop.
+  // (12-22) 「게임 시작」을 누른 뒤에는 저절로 새로 고치지 않는다: 새 판이 게시되면 60초 안에 경기 중인 탭이 갈아 끼워져 튕겼다(웹 방장이면 방까지).
+  // 새 판은 첫 화면에서, 또는 incRefreshGame()으로만. 시작한 뒤에는 PLAYING_MS에 한 번 묻기만 해 window.incNewBuild(true/false)에 적고,
+  // 게임 메뉴의 배지가 이 값을 읽는다(실패하면 앞의 값 그대로).
+  const playing = () => document.body.classList.contains('started');
+  const PLAYING_MS = 300000;
+  window.incNewBuild = false;
+  let asking = null, asked = 0;
+  // 지금 게시된 판의 실행 파일 이름, 모르면(끊김·5초 초과·틀린 답) null. 이미 묻는 중이면 그 답을 함께 기다린다.
+  function newest() {
+    if (!asking) asking = (async () => {
+      const abort = new AbortController();
+      const timeout = setTimeout(() => abort.abort(), 5000);
+      asked = Date.now();
       try {
-        if (!force && Date.now() - Number(sessionStorage.getItem(key) || 0) < 120000) return;
-        sessionStorage.setItem(key, String(Date.now()));
-      } catch (_) { if (new URL(location.href).searchParams.get('build') === build.executable) return; }
-      const next = new URL(location.href);
-      next.searchParams.set('build', build.executable);
-      next.searchParams.set('_refresh', Date.now());
-      location.replace(next.href);
-      return await new Promise(() => {});
-    } catch (_) {
-      // Offline/failed checks leave the installed game playable.
-    } finally {
-      clearTimeout(timeout);
-      checking = false;
-    }
+        const url = new URL('build.json', location.href);
+        url.searchParams.set('_check', asked);
+        const response = await fetch(url, { cache: 'no-store', signal: abort.signal });
+        if (!response.ok) return null;
+        const name = (await response.json()).executable || '';
+        return /^game-[a-zA-Z0-9_-]+$/.test(name) ? name : null;
+      } catch (_) {
+        return null; // Offline/failed checks leave the installed game playable.
+      } finally {
+        clearTimeout(timeout);
+        asking = null;
+      }
+    })();
+    return asking;
   }
-  window.incRefreshGame = () => check(true);
+  // A temporarily stale CDN page must not cause an endless reload loop: the same build is opened by itself once in 120 s (the time is kept here).
+  const keyOf = build => 'inc-web-update:' + build;
+  function open(build) {
+    try { sessionStorage.setItem(keyOf(build), String(Date.now())); } catch (_) {}
+    const next = new URL(location.href);
+    next.searchParams.set('build', build);
+    next.searchParams.set('_refresh', Date.now());
+    location.replace(next.href);
+    return new Promise(() => {});
+  }
+  async function check() {
+    const build = await newest();
+    if (!build) return;
+    window.incNewBuild = build !== current;
+    if (build === current || playing()) return; // (시작한 뒤, 확인하는 사이에 시작을 누름)
+    try {
+      if (Date.now() - Number(sessionStorage.getItem(keyOf(build)) || 0) < 120000) return;
+    } catch (_) { if (new URL(location.href).searchParams.get('build') === build) return; }
+    return await open(build);
+  }
+  const tick = () => { if (!document.hidden && !(playing() && Date.now() - asked < PLAYING_MS)) check(); };
+  // 사용자가 누른 새로 고침: 판을 확인하지 못해도 그대로 다시 연다(단추를 눌렀는데 아무 일도 없지 않게)
+  window.incRefreshGame = async () => {
+    const build = await newest();
+    if (build) await open(build); else location.reload();
+  };
   window.incUpdateReady = (async () => {
     if ('serviceWorker' in navigator && window.isSecureContext) {
       try {
@@ -606,8 +657,8 @@ if(/[?&]prewarm=early(&|$)/.test(location.search))window.incShaderPrewarm(window
     }
     await check();
   })();
-  setInterval(() => { if (!document.hidden) check(); }, 60000);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+  setInterval(tick, 60000);
+  document.addEventListener('visibilitychange', tick);
 })();
 
 // Do not let modified gameplay clicks trigger browser menus, drag or navigation.
@@ -676,28 +727,32 @@ canvasElement.addEventListener('webglcontextlost',()=>{
 		statusMode = mode;
 	}
 
-	function setStatusNotice(text) {
-		while (statusNotice.lastChild) {
-			statusNotice.removeChild(statusNotice.lastChild);
-		}
-		const lines = text.split('\n');
-		lines.forEach((line) => {
-			statusNotice.appendChild(document.createTextNode(line));
-			statusNotice.appendChild(document.createElement('br'));
-		});
+	// (12-22) 다시 열기: 받은 wasm이 잘못된 파일이면(컴파일 실패) 브라우저에 저장해 둔 이 판의 파일을 먼저 지운다 - 안 그러면 같은 실패가 되풀이됨.
+	// 받기 실패(끊김 등)에는 지우지 않는다: 이미 받은 파일은 다시 받지 않게.
+	async function reopen(error) {
+		const W = window.WebAssembly || {};
+		if (window.caches && [W.CompileError, W.LinkError].some(kind => kind && error instanceof kind))
+			await Promise.race([caches.delete('inc-immutable-v1-' + GODOT_CONFIG.executable).catch(() => {}), new Promise(done => setTimeout(done, 3000))]);
+		location.reload();
 	}
 
-	function displayFailureNotice(err) {
+	// (12-22) 실패 안내: 원인과 다음 행동(한국어) + 「새로 고침」, 엔진이 낸 원문은 아래에 작게
+	function setStatusNotice(text, detail, reload) {
+		statusNotice.replaceChildren();
+		const add = (tag, name, value) => { const part = document.createElement(tag); part.className = name; part.textContent = value; statusNotice.appendChild(part); return part; };
+		add('div', 'notice-text', text).style.whiteSpace = 'pre-line';
+		if (reload) add('button', 'notice-reload', '새로 고침').onclick = () => reopen(reload);
+		if (detail) add('div', 'notice-detail', detail).style.whiteSpace = 'pre-line';
+	}
+
+	const FILES_FAILED = '게임 파일을 받지 못했습니다.\n인터넷 연결을 확인한 뒤 새로 고침하세요.';
+	const START_FAILED = '게임을 시작하지 못했습니다. 새로 고침하세요.\n계속 안 되면 다른 탭과 프로그램을 닫거나 최신 Chrome·Edge에서 열어 주세요.';
+	function displayFailureNotice(err, text = START_FAILED, reload = true) {
 		const launch=document.getElementById('launch');
 		if(launch)launch.remove();
 		console.error(err);
-		if (err instanceof Error) {
-			setStatusNotice(err.message);
-		} else if (typeof err === 'string') {
-			setStatusNotice(err);
-		} else {
-			setStatusNotice('An unknown error occurred.');
-		}
+		setStatusNotice(text, String((err && err.message) || err || ''), reload && (err || true));
+		document.getElementById('status-splash').style.display = 'none'; // (안내가 로고와 겹치지 않게)
 		setStatusMode('notice');
 		initializing = false;
 	}
@@ -734,8 +789,7 @@ canvasElement.addEventListener('webglcontextlost',()=>{
 			});
 		} else {
 			// Display the message as usual
-			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
-			displayFailureNotice(missingMsg + missing.join('\n'));
+			displayFailureNotice(missing.join('\n'), '이 브라우저에서는 게임을 실행할 수 없습니다.\n최신 Chrome이나 Edge에서 열고, 그래도 안 되면 브라우저 설정에서 그래픽 가속을 켜 주세요.', false);
 		}
 	} else {
 		setStatusMode('progress');
@@ -761,6 +815,26 @@ canvasElement.addEventListener('webglcontextlost',()=>{
 		// incBootProgress)」를 이어 보이고, 게임이 로딩 화면을 닫으면(-1) 사라진다. 화면 문구는 단계 이름과 진행률만.
 		const STALL_MS = 30000;
 		let filesDone = false, filesChanged = performance.now();
+		// (12-22) 받기 실패: 엔진 js(4.7.2)의 init은 wasm 받기·컴파일이 실패해도 끝나지 않는 약속을 돌려주고(그 뒤의 init도 같은 약속), 받는 도중 끊긴
+		// 파일도 끝나지 않는다 - 「게임 시작」을 눌러도 로딩에서 끝없이 기다렸다. 그래서 실패를 여기로 모으고(filesFailed), 다시 받기는 새로 고침으로만 한다.
+		const LOST_TICKS = 60; // (누른 뒤 1초마다 봐서 받기가 이만큼 멈춰 있으면 실패로 봄 - 가려진 탭은 세지 않음)
+		let mapsDone = true, failure = null, giveUp = null, received = 0, expected = 0;
+		const filesLost = new Promise((_, reject) => { giveUp = reject; });
+		filesLost.catch(() => {});
+		function filesFailed(error) {
+			if (failure || (filesDone && mapsDone)) return;
+			failure = error || new Error('받기 실패'); window.removeEventListener('unhandledrejection', onLost); giveUp(failure);
+			if (launched) return; // (누른 뒤: 시작 단추의 처리에서 안내)
+			console.error(failure);
+			startNote.textContent = '게임 파일을 받지 못했습니다. 인터넷 연결을 확인한 뒤 새로 고침하세요.';
+			startButton.textContent = '새로 고침'; startButton.disabled = false;
+		}
+		// 엔진이 처리하지 않은 받기 끊김(TypeError)·wasm 컴파일 실패·메모리 부족은 이 사건으로만 알 수 있다(받는 동안에만 들음)
+		function onLost(event) {
+			const why = event.reason, W = window.WebAssembly || {};
+			if ([TypeError, RangeError, W.CompileError, W.LinkError, W.RuntimeError].some(kind => kind && why instanceof kind)) filesFailed(why);
+		}
+		function filesArrived() { if (filesDone && mapsDone) window.removeEventListener('unhandledrejection', onLost); }
 		// 막대 구간(누를 때 정함): 받기가 끝나 있으면 엔진 시작 [0, .10]·게임 [.10, 1], 아니면 받기 [0, .30]·엔진 시작 [.30, .38]·게임 [.38, 1]
 		const BOOT = { files: 0, engine: .10 };
 		const bootEl = document.getElementById('boot');
@@ -786,6 +860,8 @@ canvasElement.addEventListener('webglcontextlost',()=>{
 			bootSet(BOOT.engine + (1 - BOOT.engine) * share, step);
 		};
 		function showProgress(current, total) {
+			received = current; expected = total;
+			if (failure) return;
 			if (current > 0 && total > 0) {
 				statusProgress.value = current;
 				statusProgress.max = total;
@@ -807,9 +883,11 @@ canvasElement.addEventListener('webglcontextlost',()=>{
 			if (!prefetched) {
 				engine.config.update({ 'onProgress': showProgress });
 				preloadMaps();
-				prefetched = Promise.all([engine.init(executable), engine.preloadFile(mainPack, mainPack)]);
-				prefetched.then(() => { filesDone = true; startPrewarm(); if (!boot.game) bootSet(BOOT.files); if (!launched && startNote) startNote.textContent = '받기 완료'; openStart(); },
-					() => { if (!launched && startNote) startNote.textContent = '게임 파일을 받지 못했습니다. 눌러서 다시 시도하세요.'; prefetched = null; openStart(); });
+				window.addEventListener('unhandledrejection', onLost);
+				// (Engine.load: init이 쓰는 바로 그 wasm 받기 - 실패를 알려면 따로 기다려야 한다)
+				prefetched = Promise.all([Engine.load(executable, (GODOT_CONFIG.fileSizes || {})[executable + '.wasm']), engine.init(executable), engine.preloadFile(mainPack, mainPack)]);
+				prefetched.then(() => { if (failure) return; filesDone = true; filesArrived(); startPrewarm(); if (!boot.game) bootSet(BOOT.files); if (!launched && startNote) startNote.textContent = '받기 완료'; openStart(); },
+					filesFailed);
 			}
 			return prefetched;
 		}
@@ -818,13 +896,12 @@ canvasElement.addEventListener('webglcontextlost',()=>{
 			if (!(GODOT_CONFIG.fileSizes || {})[mapsPack]) {
 				return;
 			}
-			const maps = engine.preloadFile(mapsPack, '/inc_maps.pck').catch(() => {
-				throw new Error('지도 파일을 내려받지 못했습니다.\n인터넷 연결을 확인한 뒤 페이지를 새로 고쳐 주세요.');
-			});
-			maps.catch(() => {});
+			mapsDone = false;
+			const maps = engine.preloadFile(mapsPack, '/inc_maps.pck');
+			maps.then(() => { mapsDone = true; filesArrived(); }, filesFailed);
 			const start = engine.start;
 			engine.start = function (...args) {
-				return maps.then(() => start.apply(this, args));
+				return maps.then(() => { if (failure) throw failure; return start.apply(this, args); });
 			};
 		}
 		// 엔진 시작 구간: 게임이 첫 진행을 알릴 때까지 BOOT.engine 바로 앞까지 시간에 따라 천천히(되돌아가지 않음)
@@ -836,6 +913,7 @@ canvasElement.addEventListener('webglcontextlost',()=>{
 		}
 		// (11-26 S10, 노트북 다시 방문: 엔진과 셰이더 미리 준비가 겹치면 둘 다 몇 배 느려졌다 - 클릭→메뉴 89초, 한 프레임 27초) 페이지를 열 때 시작한
 		// 셰이더 미리 준비(shader_prewarm.js)가 남았으면 끝난 뒤 엔진을 시작한다. 그동안 막대는 보낸 수/전체 수로 「화면 준비 중」.
+		const SHADER_IDLE_TICKS = 300, SHADER_BUILD_TICKS = 900; // (100 ms씩: 목록을 받는 동안 30초 / 컴파일하는 동안 90초 - 느린 노트북은 전체 컴파일에 45~77초가 걸렸고, 일찍 그만두면 엔진과 겹쳐 더 느려짐)
 		function shadersFirst() {
 			const ready = window.incShaderPrewarmReady;
 			if (!ready || !(window.incShaderPrewarmBusy && window.incShaderPrewarmBusy())) return Promise.resolve(); // (미리 준비를 부르지 않았거나 이미 끝남)
@@ -843,27 +921,39 @@ canvasElement.addEventListener('webglcontextlost',()=>{
 			return Promise.race([ready, new Promise(r => setTimeout(r, 0))]).then(() => {
 				if (finished) return;
 				const from = boot.share, to = from + (BOOT.engine - from) * .7;
-				const tick = setInterval(() => {
-					const parts = String(window.incShaderProgress ? window.incShaderProgress() : '').split(',');
-					const k = parts.length === 2 && +parts[1] > 0 ? Math.min(1, +parts[0] / +parts[1]) : 0;
-					bootSet(from + (to - from) * k, '화면 준비 중');
-				}, 100);
-				return ready.then(() => clearInterval(tick));
+				return new Promise(resolve => {
+					let last = '', idle = 0; // (12-22) 진행이 이만큼 멈춰 있으면 더 기다리지 않고 엔진을 시작
+					const tick = setInterval(() => {
+						const text = String(window.incShaderProgress ? window.incShaderProgress() : ''), parts = text.split(',');
+						const k = parts.length === 2 && +parts[1] > 0 ? Math.min(1, +parts[0] / +parts[1]) : 0;
+						bootSet(from + (to - from) * k, '화면 준비 중');
+						if (text !== last || document.hidden) { last = text; idle = 0; }
+						else if (++idle >= (text ? SHADER_BUILD_TICKS : SHADER_IDLE_TICKS)) { console.warn('SHADER_WAIT_GIVEN_UP ' + text); if (window.incShaderPrewarmCancel) window.incShaderPrewarmCancel(); end(); }
+					}, 100);
+					const end = () => { clearInterval(tick); resolve(); };
+					ready.then(end);
+				});
 			});
 		}
 		// (2.4.1) 누른 뒤 키보드 포커스를 캔버스로 - 단추가 사라지며 포커스가 페이지에 남아, 캔버스를 한 번 누르기 전까지 키가 게임에 가지 않았다
-		startButton.onclick=()=>{if(launched)return;launched=true;if(navigator.maxTouchPoints>0&&window.incEnterFullscreen)window.incEnterFullscreen();document.body.classList.add('started');document.getElementById('launch').remove();
+		startButton.onclick=()=>{if(failure){reopen(failure);return;}if(launched)return;launched=true;if(navigator.maxTouchPoints>0&&window.incEnterFullscreen)window.incEnterFullscreen();document.body.classList.add('started');document.getElementById('launch').remove();turnCheck();
 			if (!filesDone) { BOOT.files = .30; BOOT.engine = .38; }
 			// (셰이더 미리 준비가 남았으면 엔진 시작 구간 앞쪽을 그 단계에 씀 - shadersFirst)
 			if (window.incShaderProgress && (p => !(p.length === 2 && p[0] === p[1]))(String(window.incShaderProgress()).split(','))) BOOT.engine = Math.min(.5, BOOT.engine + .15);
 			bootFit();window.addEventListener('resize', bootFit);bootEl.hidden=false;boot.shown=true;bootDraw();canvasElement.focus();
-			prefetch().then(shadersFirst).then(() => { engineStarting(); return engine.start({
+			let seen = -1, still = 0; // (받기가 멈춤: 다 받은 뒤의 컴파일은 세지 않음)
+			const lost = setInterval(() => {
+				if (failure || (filesDone && mapsDone)) { clearInterval(lost); return; }
+				if (received !== seen || document.hidden || (expected > 0 && received >= expected)) { seen = received; still = 0; }
+				else if (++still >= LOST_TICKS) filesFailed(new Error('파일 받기가 멈춤'));
+			}, 1000);
+			Promise.race([filesLost, prefetch().then(shadersFirst).then(() => { if (failure) throw failure; engineStarting(); return engine.start({
 			'args': ['--main-pack', mainPack].concat(engine.config.args || []),
-		}); }).then(() => {
+		}); })]).then(() => {
 			setStatusMode('hidden');canvasElement.focus();
 			// 게임이 로딩 화면을 알리지 않는 판(옛 pck 등): 20초 안에 아무 알림이 없으면 닫음(막대가 화면을 계속 덮지 않게)
 			setTimeout(() => { if (!boot.game) bootClose(); }, 20000);
-		}, (error) => { boot.done = true; clearInterval(boot.crawl); bootEl.remove(); displayFailureNotice(error); });}; // (11-27: 실패하면 막대 타이머도 멈춤 - 예전에는 엔진 시작이 실패해도 100 ms 타이머가 끝없이 돌았다)
+		}, (error) => { boot.done = true; clearInterval(boot.crawl); bootEl.remove(); displayFailureNotice(error, failure ? FILES_FAILED : START_FAILED); });}; // (11-27: 실패하면 막대 타이머도 멈춤 - 예전에는 엔진 시작이 실패해도 100 ms 타이머가 끝없이 돌았다)
 		function openStart() { if (launched || !startButton.disabled) return; startButton.disabled = false; startButton.textContent = '게임 시작'; }
 		// 2.1.9: the button waits for the update check and service worker (up to 1.6 s on a first visit) - a click before did nothing
 		// (update_client.js가 이 함수 앞에서 incUpdateReady를 기다린다)
@@ -889,19 +979,72 @@ canvasElement.addEventListener('webglcontextlost',()=>{
 	};
 	// 1.4.5: the game calls this when play begins (after the start click, within
 	// the browser's user-activation window); the button below stays as before.
-	window.incEnterFullscreen=async()=>{try{if(!document.fullscreenElement){await document.documentElement.requestFullscreen();}if(navigator.maxTouchPoints>0&&screen.orientation?.lock)await screen.orientation.lock('landscape').catch(()=>{});}catch(error){console.warn('Fullscreen unavailable:',error.message);}};
+	// (12-22 사용자: 「게임 시작 하면 가로로 자동으로 돌아가게, 안될때만 돌리라고 문구」, 규칙은 docs\게임_공통_방식.md 8절) 전체 화면 → 가로 고정 순서(안드로이드는
+	// 전체 화면일 때만 돌아감). 안내(#portrait)는 그 결과를 본 뒤 TURN_WAIT_MS가 지나도 세로일 때만 띄우고, 가로가 되면 바로 없앤다. 게임은 기다리거나 멈추지 않는다.
+	const TURN_WAIT_MS=600,TURN_MOST_MS=3000; // (TURN_MOST_MS: 브라우저가 답하지 않아도 이만큼만 기다림)
+	const touchPage=matchMedia('(pointer:coarse)'),turnNote=document.getElementById('portrait');
+	let turning=0,turnTimer=0,turnKept=false,leftFull=false;
+	// 기기가 세로인가: 창 모양으로 보면 글자판이 올라와 낮아진 창을 가로로 잘못 본다 - 기기 방향을 모를 때만 창 모양으로
+	const upright=()=>{
+		if(screen.orientation?.type)return screen.orientation.type.startsWith('portrait');
+		return typeof window.orientation==='number'?window.orientation%180===0:matchMedia('(orientation:portrait)').matches;
+	};
+	const turnNeeded=()=>document.body.classList.contains('started')&&touchPage.matches&&!turnKept&&upright();
+	function turnCheck(){
+		if(!turnNeeded()){clearTimeout(turnTimer);turnTimer=0;turnNote.hidden=true;}
+		else if(!turning&&!turnTimer&&turnNote.hidden)turnTimer=setTimeout(()=>{turnTimer=0;if(!turning&&turnNeeded())turnNote.hidden=false;},TURN_WAIT_MS);
+	}
+	const answered=promise=>Promise.race([promise,new Promise(done=>setTimeout(done,TURN_MOST_MS))]);
+	// 가로 고정 기능은 있는데 거절하는 기기: 경기가 켠 전체 화면은 끄고 돌리라는 안내만, 이 페이지를 닫을 때까지 다시 시도하지 않는다(12-22 사용자).
+	// 화면이 가려져(다른 앱에 다녀옴) 거절된 것은 빼고. 사람이 「전체 화면」 단추로 켠 것은 끄지 않는다.
+	// ownExit: 스스로 껐음 - 다시 켜 달라고 할 때(fullscreenOn)까지 유지한다. 「켜짐」·「꺼짐」 알림은 순서와 때가 어긋나 올 수 있어(끈 뒤에 늦게 온
+	// 「켜짐」), 알림 하나로 지우면 이어 온 「꺼짐」을 사람이 끈 것으로 잘못 알아 안내 뒤로 게임 메뉴가 열렸다.
+	let turnRefused=false,ownExit=false;
+	const exitOwn=async()=>{if(document.fullscreenElement)try{await answered(document.exitFullscreen());}catch(ignored){}};
+	const refused=async(auto,was,denied,error)=>{
+		if(!auto||was||denied||!touchPage.matches||error?.name==='AbortError'||document.hidden||performance.now()-backAt<AWAY_MS)return;
+		turnRefused=ownExit=true;await exitOwn(); // (아직 켜지는 중이면 켜졌다는 알림에서 끔)
+	};
+	async function fullscreenOn(auto=false){
+		const was=!!document.fullscreenElement;let denied=false;ownExit=false;
+		turning++;
+		try{if(!document.fullscreenElement)await answered(document.documentElement.requestFullscreen());}catch(error){denied=true;console.warn('Fullscreen unavailable:',error.message);}
+		try{if(navigator.maxTouchPoints>0&&screen.orientation?.lock)await answered(screen.orientation.lock('landscape'));}catch(error){await refused(auto,was,denied,error);}
+		turning--;turnCheck();
+	}
+	screen.orientation?.addEventListener?.('change',turnCheck);window.addEventListener('orientationchange',turnCheck);window.addEventListener('resize',turnCheck);
+	turnNote.querySelector('button').onclick=()=>{turnKept=true;turnCheck();document.getElementById('canvas')?.focus();}; // (이 페이지를 닫을 때까지 다시 띄우지 않음)
+	// 휴대폰에서 사람이 전체 화면을 껐으면 게임이 다시 켜지 않는다(「전체 화면」 단추로만). 가로 고정 기능이 없는 기기(아이패드 등)에서는 전체 화면만 켜지지 않게 안내만.
+	window.incEnterFullscreen=async()=>{if(touchPage.matches&&(leftFull||turnRefused||!screen.orientation?.lock))turnCheck();else await fullscreenOn(true);};
+	// 다른 앱에 다녀오느라(페이지가 가려지기 전후 AWAY_MS 안에) 풀린 것은 사람이 끈 것이 아니다: 돌아와 처음 누를 때 다시 켜고 돌린다(누르기 안에서만 됨)
+	const AWAY_MS=1000;
+	let leftAt=-AWAY_MS,backAt=-AWAY_MS;
+	const turnAgain=()=>{turnAgainOff();if(!document.hidden)window.incEnterFullscreen();};
+	const turnAgainOff=()=>{for(const type of ['pointerup','touchend'])window.removeEventListener(type,turnAgain,true);};
+	const leftAway=()=>{leftFull=false;if(touchPage.matches)for(const type of ['pointerup','touchend'])window.addEventListener(type,turnAgain,true);};
+	const fullChanged=()=>{
+		if(document.fullscreenElement){leftFull=false;turnAgainOff();}
+		else if(document.hidden||performance.now()-backAt<AWAY_MS)leftAway();
+		else{leftFull=true;leftAt=performance.now();}
+	};
+	document.addEventListener('visibilitychange',()=>{
+		if(!document.hidden)backAt=performance.now();
+		else if(leftFull&&performance.now()-leftAt<AWAY_MS)leftAway();
+	});
 	// 2.2.6 (the user: Esc once = game menu, Esc held = leave full screen): while full screen, Esc is locked to the page
 	// (Keyboard Lock API) - a short press reaches the game, a held one leaves (the browser shows how). Without the API
 	// (Firefox, Safari, http) any Esc leaves at once and the game never hears it: incFullscreenLeft(false) lets the game
 	// open its menu and say why (game/scripts/escape_hold.gd).
 	const incKeyLock=()=>!!(window.isSecureContext&&navigator.keyboard&&navigator.keyboard.lock);
 	document.addEventListener('fullscreenchange',()=>{
+		if(ownExit){exitOwn();return;}
+		fullChanged();
 		if(document.fullscreenElement){if(incKeyLock())navigator.keyboard.lock(['Escape']).catch(error=>console.warn('Keyboard lock unavailable:',error.message));return;}
 		try{if(incKeyLock())navigator.keyboard.unlock();}catch(error){}
 		if(window.incFullscreenLeft)window.incFullscreenLeft(incKeyLock());
 	});
 	// (2.3.9) 단추를 누른 뒤 키보드 포커스가 단추에 남아, 캔버스를 한 번 누르기 전까지 Esc·키가 게임에 가지 않았다 - 포커스를 캔버스로 돌린다
-	document.getElementById('fullscreen').onclick=async(event)=>{event?.currentTarget?.blur();document.getElementById('canvas')?.focus();try{if(document.fullscreenElement){await document.exitFullscreen();}else{await document.documentElement.requestFullscreen();if(navigator.maxTouchPoints>0&&screen.orientation?.lock)await screen.orientation.lock('landscape').catch(()=>{});}}catch(error){console.warn('Fullscreen unavailable:',error.message);}};
+	document.getElementById('fullscreen').onclick=async(event)=>{event?.currentTarget?.blur();document.getElementById('canvas')?.focus();try{if(document.fullscreenElement){await document.exitFullscreen();}else await fullscreenOn();}catch(error){console.warn('Fullscreen unavailable:',error.message);}};
 }());
 		</script>
 	</body>
