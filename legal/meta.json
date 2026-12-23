@@ -18,8 +18,8 @@
     ]
   },
   "privacy": {
-    "version": "1.0",
-    "effective": "2026년 10월 9일",
+    "version": "1.1",
+    "effective": "2026년 12월 24일",
     "closing": "## 부칙\n이 방침은 {시행일}부터 시행함.",
     "sections": [
       "01-overview.md",
