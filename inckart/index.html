@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- CSP: 스크립트·자료는 같은 출처만, wasm 실행 허용. 온라인 대전을 넣을 때 connect-src에 로비 주소를 더한다 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self' https://inc-kart-lobby.internal-n-crush-directory.workers.dev wss://inc-kart-lobby.internal-n-crush-directory.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
 <title>INC Kart</title>
 <!-- INC 카트 웹판(바로하기) 틀. BlastLine game/web/shell.html과 같은 흐름:
@@ -89,7 +89,7 @@ body.playing #fullscreen{display:none}
 <p id="load-text" role="status" aria-live="polite">게임 파일을 받을 준비를 하는 중입니다(약 <span id="dl-size">수십</span> MB).</p>
 <p id="touch-note">가로로 돌려서 해 주세요.</p>
 <button id="start" disabled>게임 시작</button>
-<div class="keys"><b>조작</b> 방향키 달리기 · Shift 드리프트 · E 아이템 · F 순서 바꾸기 · Esc 게임 메뉴</div>
+<div class="keys"><b>조작</b> 방향키 달리기 · Shift 드리프트 · E·F 아이템 · Esc 게임 메뉴</div>
 </div></div>
 <button id="fullscreen" type="button" aria-label="전체 화면" aria-pressed="false">전체 화면</button>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -104,11 +104,11 @@ body.playing #fullscreen{display:none}
 </div>
 <script src="index.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":27488276,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":29324364,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 // 첫 묶음 밖의 파일(맵·곡·셰이더 목록). tools/build_web.py가 내보낸 뒤에 채운다. 이름에 내용의 지문이 들어 있어 한 번 받은 것은 다시 받지 않는다
-const KART_FILES = {"packs": {"canyon": {"url": "maps/canyon.1dc80ccc.pck", "size": 4438832}, "city": {"url": "maps/city.4a7b41ad.pck", "size": 4005384}, "factory": {"url": "maps/factory.89104cd6.pck", "size": 3952436}, "harbor": {"url": "maps/harbor.3a1aedec.pck", "size": 7226688}, "highland": {"url": "maps/highland.bc6488fb.pck", "size": 7499140}, "market": {"url": "maps/market.41a19436.pck", "size": 4610384}, "proving": {"url": "maps/proving.d28e7ef2.pck", "size": 3318692}, "ruins": {"url": "maps/ruins.2d447bba.pck", "size": 3390208}, "station": {"url": "maps/station.ce6c7347.pck", "size": 3769972}, "storm": {"url": "maps/storm.20fd9879.pck", "size": 4813616}}, "songs": {"music_final": "music/music_final.a88489b6.mp3", "music_final2": "music/music_final2.1e924b9a.mp3", "music_menu": "music/music_menu.1ed345df.mp3", "music_race1": "music/music_race1.e5364a08.mp3", "music_race2": "music/music_race2.70dacac2.mp3", "music_race3": "music/music_race3.c58f7838.mp3", "music_race4": "music/music_race4.eda686d8.mp3", "music_race5": "music/music_race5.7295ca6d.mp3", "music_race6": "music/music_race6.fbdc2a5a.mp3", "music_result": "music/music_result.f4c52f58.mp3"}, "shaders": "shaders.eae38c03.json", "first": 37602567};
+const KART_FILES = {"packs": {"canyon": {"url": "maps/canyon.62743eb2.pck", "size": 4912112}, "city": {"url": "maps/city.7fb7689c.pck", "size": 6911432}, "factory": {"url": "maps/factory.c7ae7597.pck", "size": 4810836}, "harbor": {"url": "maps/harbor.bf299ae3.pck", "size": 6915616}, "highland": {"url": "maps/highland.f81b0308.pck", "size": 7520164}, "market": {"url": "maps/market.9fa2b7fc.pck", "size": 4991248}, "proving": {"url": "maps/proving.ad1e39d6.pck", "size": 5630084}, "ruins": {"url": "maps/ruins.77ae7437.pck", "size": 4657632}, "station": {"url": "maps/station.373eebb6.pck", "size": 5443860}, "storm": {"url": "maps/storm.b2e9ad72.pck", "size": 6148880}}, "songs": {"music_final": "music/music_final.a88489b6.mp3", "music_final2": "music/music_final2.1e924b9a.mp3", "music_menu": "music/music_menu.1ed345df.mp3", "music_race1": "music/music_race1.e5364a08.mp3", "music_race2": "music/music_race2.70dacac2.mp3", "music_race3": "music/music_race3.c58f7838.mp3", "music_race4": "music/music_race4.eda686d8.mp3", "music_race5": "music/music_race5.7295ca6d.mp3", "music_race6": "music/music_race6.fbdc2a5a.mp3", "music_result": "music/music_result.f4c52f58.mp3"}, "shaders": "shaders.4d023b5f.json", "first": 39438655};
 
 (function () {
 	const statusOverlay = document.getElementById('status');
