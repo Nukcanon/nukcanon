@@ -56,7 +56,7 @@ OTHER DEALINGS IN THE SOFTWARE.
 For more information, please refer to <http://unlicense.org>
 
 ======================================================================
-ws 8.18.3 (WebSocket server, installer program) — MIT License
+ws 8.23.2 (WebSocket server, installer program) — MIT License
 https://github.com/websockets/ws
 ======================================================================
 Copyright (c) 2011 Einar Otto Stangvik <einaros@gmail.com>
@@ -126,6 +126,6 @@ https://creativecommons.org/licenses/by/4.0/
 
 ======================================================================
 소리 — Kenney(CC0 1.0)·Pixabay(Pixabay Content License)
-https://www.kenney.nl , https://pixabay.com/service/license-summary/ , https://commons.wikimedia.org
+https://www.kenney.nl , https://pixabay.com/service/license-summary/
 ======================================================================
 효과음과 음악의 파일별 출처는 SOUND_CREDITS.txt에 있습니다.
