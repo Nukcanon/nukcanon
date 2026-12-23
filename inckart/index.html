@@ -8,73 +8,79 @@
 <title>INC Kart</title>
 <!-- INC 카트 웹판(바로하기) 틀. BlastLine game/web/shell.html과 같은 흐름:
      - 열리면 바로 게임 파일(wasm + pck)을 받으며 로고 밑 막대에 진행을 보이고, 다 받으면 「게임 시작」이 켜진다. 누름 = 소리 허용.
-       터치 기기는 데이터 요금 때문에 「게임 파일 받기」를 눌러야 받는다. 로고 = project.godot boot_splash.
+       터치 기기는 데이터 요금 때문에 「게임 파일 받기」를 눌러야 받는다. 로고 = tools/logo_svg.py가 만든 도형.
+     - 로고·막대·글의 자리는 scripts/app/boot.gd와 같다(1280×720 틀, --u가 그 한 칸). 한쪽을 고치면 다른 쪽도.
+     - 막대 아래의 글은 data/load_words.json(tools/build_web.py가 KART_WORDS에 넣음).
      - 전체 화면 동안 navigator.keyboard.lock(['Escape'])로 Esc를 게임이 받는다. 잠글 수 없는 브라우저에서 풀리면
        window.kartOnFullscreenLost()로 게임에 알린다(잠시 멈춤).
      - 색은 scripts/ui/ui_theme.gd와 같은 값. -->
 <style>
-:root{--bg:#a9defc;--panel:#fffcf3;--line:#1a2a52;--ink:#1a2a52;--muted:#566b92;--accent:#ff5a1f;--accent-ink:#ffffff;--warn:#e0243f}
+:root{--bg:#a9defc;--panel:#fffcf3;--line:#1a2a52;--ink:#1a2a52;--muted:#566b92;--accent:#ff5a1f;--accent-ink:#ffffff;--warn:#e0243f;--u:min(100vw/1280,100vh/720)}
+@supports (height:100dvh){:root{--u:min(100vw/1280,100dvh/720)}}
+@media (max-aspect-ratio:1/1){:root{--u:min(100vw/770,100vh/1100)}}
 html,body,#canvas{margin:0;padding:0;border:0}
 html,body{overscroll-behavior:none}
 body{color:var(--ink);background:var(--bg);overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;font-family:system-ui,"Malgun Gothic",sans-serif}
 #canvas{display:block;touch-action:none}
 #canvas:focus{outline:none}
-#status,#status-splash,#status-progress{position:absolute;left:0;right:0}
-#status,#status-splash{top:0;bottom:0}
-#status{background-color:#a9defc;display:flex;flex-direction:column;justify-content:center;align-items:center;visibility:hidden}
-#status-splash{max-height:100%;max-width:100%;margin:auto}
-#status-splash.show-image--false{display:none}
-#status-splash.fullsize--true{height:100%;width:100%;object-fit:contain}
-#status-splash.use-filter--false{image-rendering:pixelated}
-#status-progress,#status-notice{display:none}
-#status-progress{bottom:12%;width:min(60%,420px);margin:0 auto;text-align:center;color:var(--muted);font-size:14px}
-/* 게이지(받는 화면·시작하는 화면 같은 모양): 어두운 홈 + 호박색 채움 */
-.gauge{height:14px;border:1px solid var(--line);border-radius:7px;background:var(--panel);overflow:hidden}
+#status{position:absolute;inset:0;background-color:#a9defc;display:flex;flex-direction:column;justify-content:center;align-items:center;visibility:hidden}
+#status-notice{display:none}
+/* 게이지: 게임 안 막대와 같은 기운 판(기울기 0.17) */
+.gauge{height:max(9px,calc(14*var(--u)));border:max(1.5px,calc(2*var(--u))) solid var(--line);margin:0 calc(-1*max(1.5px,2*var(--u)));background:var(--panel);overflow:hidden;transform:skewX(-9.65deg)}
 .gauge>i{display:block;height:100%;width:0;background:var(--accent);transition:width .15s linear}
 /* c161: 움직임은 transform·opacity만(브라우저가 주 스레드와 따로 그려서, engine.start 동안 주 스레드가 막혀도 멈추지 않음) */
 .gauge.busy>i{width:35%;transform:translateX(-100%);will-change:transform;animation:gauge-run 1.1s linear infinite}
 @keyframes gauge-run{from{transform:translateX(-100%)}to{transform:translateX(286%)}}
 @media (prefers-reduced-motion:reduce){.gauge.busy>i{animation:none;width:100%;opacity:.5;transform:none}}
-/* 시작하는 동안 돌아가며 보이는 한 줄(8개 × 2.4초, 같은 길이 반복 — 시작이 끝나면 덮개와 함께 사라짐) */
-#tips{position:relative;height:1.7em;margin:10px 0 0;color:var(--ink);font-size:15px}
-#tips>span{position:absolute;left:0;right:0;text-align:center;opacity:0;will-change:opacity;animation:tip-cycle 19.2s linear infinite;white-space:nowrap}
-#tips>span:nth-child(1){animation-delay:0s}
-#tips>span:nth-child(2){animation-delay:2.4s}
-#tips>span:nth-child(3){animation-delay:4.8s}
-#tips>span:nth-child(4){animation-delay:7.2s}
-#tips>span:nth-child(5){animation-delay:9.6s}
-#tips>span:nth-child(6){animation-delay:12s}
-#tips>span:nth-child(7){animation-delay:14.4s}
-#tips>span:nth-child(8){animation-delay:16.8s}
-@keyframes tip-cycle{0%{opacity:0}1.5%{opacity:1}11%{opacity:1}12.5%{opacity:0}100%{opacity:0}}
-@media (prefers-reduced-motion:reduce){#tips>span{animation:none}#tips>span:first-child{opacity:1}}
-#logo{display:block;width:100%;aspect-ratio:480/128;object-fit:cover;object-position:center 46%;image-rendering:pixelated;margin:0 0 6px}
-#load-text{min-height:1.7em;margin:8px 0 14px;color:var(--muted);font-size:14px}
-#load-text.err{color:var(--warn)}
+#logo{display:block;width:calc(720*var(--u));height:auto;margin:0 calc(-80*var(--u))}
+/* 막대 아래 한 줄: 지금 하는 일 + 받은 만큼 */
+#load-text{min-height:1.5em;margin:max(6px,calc(10*var(--u))) 0 0;color:var(--ink);font-size:max(16px,calc(24*var(--u)));line-height:1.5;font-weight:700;word-break:keep-all;text-wrap:balance}
+#load-text.plain{font-weight:400}
+#load-text.err{color:#b8142c;font-weight:700}
+#load-part{display:inline-block;margin-left:.5em;font-variant-numeric:tabular-nums}
+#load-part:empty{display:none}
+/* 엔진을 시작하는 동안은 주 스레드가 막혀 글을 바꾸지 못하므로 셋을 겹쳐 두고 브라우저가 돌려 보인다 */
+#load-word.turn{position:relative;display:block;height:1.5em}
+#load-word.turn>span{position:absolute;left:0;right:0;opacity:0;will-change:opacity;animation:word-turn 5.4s linear infinite}
+#load-word.turn>span:nth-child(2){animation-delay:1.8s}
+#load-word.turn>span:nth-child(3){animation-delay:3.6s}
+@keyframes word-turn{0%,33.2%{opacity:1}33.3%,100%{opacity:0}}
 #start:disabled{background:#b5cbe0;color:#566b92;cursor:default}
 #status-notice{background:var(--warn);border-radius:.5rem;border:1px solid #9b3943;color:#e0e0e0;line-height:1.5;margin:0 2rem;padding:1rem;text-align:center;z-index:1}
-#launch{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:var(--bg);text-align:center;padding:16px;overflow-y:auto;touch-action:pan-y;box-sizing:border-box}
-.launch-card{width:min(100%,560px);margin:auto}
-#launch h1{letter-spacing:.12em;font-size:clamp(24px,5vw,40px);margin:0 0 8px}
-#launch p{color:var(--muted);line-height:1.7;margin:10px 0}
-#start{width:100%;min-height:52px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:8px;font-size:20px;font-weight:800;cursor:pointer}
+#launch{position:fixed;inset:0;z-index:20;display:flex;background:var(--bg);text-align:center;overflow:hidden auto;touch-action:pan-y;transition:opacity .25s}
+/* 로고 위쪽 138, 막대 위쪽 372(boot.gd의 GAUGE) */
+.launch-card{width:calc(560*var(--u));margin:calc((100vh - 720*var(--u))/2 + 138*var(--u)) auto 0}
+@supports (height:100dvh){.launch-card{margin-top:calc((100dvh - 720*var(--u))/2 + 138*var(--u))}}
+#load-gauge{margin-top:calc(54*var(--u) - max(1.5px,2*var(--u)))}
+#start{margin-top:max(10px,calc(20*var(--u)))}
+/* 세로로 든 휴대폰: 화면 폭에 맞춰 크게, 가운데에 모아 */
+@media (max-aspect-ratio:1/1){.launch-card{margin:auto}}
+/* 좁은 화면: 글이 한 줄과 두 줄을 오가도 단추가 움직이지 않게 두 줄 자리를 잡아 둔다 */
+@media (max-width:700px){#load-text{min-height:3em}}
+/* 시작을 누른 뒤: 로고·막대·글은 그 자리에 두고 단추만 거둔다. 게임의 첫 화면이 같은 자리에 이어서 그린다 */
+#launch.go #start,#launch.go .keys,#launch.go #touch-note{visibility:hidden}
+#start{width:max(100%,min(280px,100vw - 32px));margin-left:min(0px,calc((560*var(--u) - min(280px,100vw - 32px))/2));min-height:52px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:8px;font-size:20px;font-weight:800;cursor:pointer}
 #start:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.keys{margin:16px 0 0;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:var(--panel);text-align:left;font-size:14px;line-height:1.8;color:var(--muted)}
+.keys{margin:14px 0 0;padding:9px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:14px;line-height:1.6;color:var(--muted);word-break:keep-all}
 .keys b{color:var(--ink)}
-#touch-note{display:none;color:#1a2a52}
+@media (max-height:480px),(max-width:700px){.keys{display:none}}
+#touch-note{display:none;margin:10px 0 0;color:var(--ink);font-size:15px}
 @media (pointer:coarse){#touch-note{display:block}.keys{display:none}}
 #fullscreen{position:fixed;top:max(6px,env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:5;min-height:32px;padding:4px 12px;border:1px solid #1a2a5255;border-radius:6px;background:#fffcf3d9;color:var(--ink);font-size:12px;cursor:pointer;opacity:.85;transition:opacity .4s}
 #fullscreen.idle{opacity:.18}
 #fullscreen:hover,#fullscreen:focus-visible{opacity:1}
-#toast{position:fixed;top:48px;left:50%;transform:translateX(-50%);z-index:6;padding:8px 14px;border-radius:6px;background:#fffcf3;color:var(--ink);font-size:14px;pointer-events:none;opacity:0;transition:opacity .3s}
+#toast{position:fixed;top:max(10px,env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:25;padding:8px 14px;border-radius:6px;background:#fffcf3;color:var(--ink);font-size:14px;pointer-events:none;opacity:0;transition:opacity .3s}
 #toast.on{opacity:1}
+/* 경기 중 위 가운데는 팀 점수·아이템 까닭·일시정지 단추 자리: 안내는 왼쪽 아래 빈 곳, 폰은 지도와 조향 막대 사이 */
+body.playing #toast{top:auto;bottom:18px;left:18px;transform:none;max-width:45vw}
+@media (pointer:coarse){body.playing #toast{top:57%;bottom:auto;left:max(8px,env(safe-area-inset-left,0px));font-size:12px;padding:6px 10px}}
 /* 터치 기기에서 세로로 들었을 때(게임을 시작한 뒤): 가로로 돌리라는 안내 */
 #rotate{display:none;position:fixed;inset:0;z-index:30;place-items:center;background:var(--bg);color:var(--ink);text-align:center;font-size:20px;line-height:1.6;padding:24px;box-sizing:border-box}
 @media (pointer:coarse) and (orientation:portrait){body.playing #rotate{display:grid}}
 /* 경기 중에는 설정의 「전체 화면」을 쓴다: 이 단추는 기록·지도와 겹친다 */
 body.playing #fullscreen{display:none}
-/* 휴대폰: 경기 중 전체 화면이 풀려 있으면 위 가운데에 작게 다시 켜는 단추 */
-@media (pointer:coarse){body.playing:not(.fs) #fullscreen{display:block;left:50%;right:auto;transform:translateX(-50%);opacity:.75}}
+/* 휴대폰: 경기 중 전체 화면이 풀려 있으면 일시정지 단추 오른쪽에 작게 다시 켜는 단추 */
+@media (pointer:coarse){body.playing:not(.fs) #fullscreen{display:block;left:calc(50% + 36px);right:auto;opacity:.75}}
 @media (orientation:landscape){#touch-note{display:none!important}}
 </style>
 <link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
@@ -83,13 +89,13 @@ body.playing #fullscreen{display:none}
 </head>
 <body>
 <div id="launch"><div class="launch-card">
-<h1 style="position:absolute;left:-9999px">INC 카트</h1>
-<img id="logo" src="index.png" alt="INC 카트">
+<!-- tools/logo_svg.py가 만든다 -->
+<svg id="logo" viewBox="-40 0 720 180" role="img" aria-label="INC 카트"><path opacity=".28" d="M316.2 38.6H612.8L588.8 179.8H292.2z"/><path opacity=".28" d="M39.4 11.8H328L304 152.9H15.4z"/><path fill="#ff5a1f" d="M316.2 26.9H612.8L588.8 168H292.2zM614.7 26.9h17.6v17.6h-17.6zM608.7 62.2h17.6v17.6h-17.6zM602.7 97.4h17.6v17.6h-17.6zM596.7 132.7h17.6v17.6h-17.6zM631.2 46.4h13.8v13.8h-13.8zM625.2 81.7h13.8v13.8h-13.8zM619.2 117h13.8v13.8h-13.8zM613.2 152.3h13.8v13.8h-13.8zM654.6 31.6h8.3v8.3h-8.3zM648.6 66.8h8.3v8.3h-8.3zM642.6 102.1h8.3v8.3h-8.3zM636.6 137.4h8.3v8.3h-8.3zM672 52h2.8v2.8h-2.8zM666 87.2h2.8v2.8h-2.8zM660 122.5h2.8v2.8h-2.8zM654 157.8h2.8v2.8h-2.8z"/><path fill="#1a2a52" d="M39.4 0H328L304 141.1H15.4z"/><path fill="#fff" d="M73.4 120.2 88.2 27.8H110.4L95.6 120.2ZM115.4 120.2 130.2 27.8H152.7L168.6 72L174.4 92.5H175Q175.3 85.2 175.7 76Q176.1 66.7 177.5 58.4L182.4 27.8H203.4L188.7 120.2H166.1L150.4 75.6L144.6 55.4H144Q143.5 63.1 143.1 72.1Q142.7 81.1 141.4 89.5L136.5 120.2ZM248.2 121.9Q239.4 121.9 232 118.9Q224.7 115.9 219.6 109.9Q214.6 103.9 212.6 95Q210.6 86.2 212.5 74.5Q214.3 63 219.3 54Q224.3 45 231.4 38.8Q238.5 32.6 247 29.4Q255.4 26.2 264.2 26.2Q273.3 26.2 279.8 29.8Q286.4 33.4 290.3 38.2L276.5 52.3Q273.6 49.1 270 47.1Q266.5 45.1 261.6 45.1Q255.6 45.1 250.1 48.5Q244.6 52 240.7 58.3Q236.7 64.7 235.3 73.8Q233.8 83 235.4 89.5Q237.1 96 241.4 99.4Q245.6 102.8 252.1 102.8Q257.7 102.8 262.5 100.3Q267.3 97.8 271 94.4L280.5 108.3Q273.6 115.1 265.4 118.5Q257.2 121.9 248.2 121.9ZM399.9 53H419.4Q417.2 67.1 413.3 79.6Q409.4 92.1 402.3 103.3Q395.2 114.4 383.5 124.2Q371.8 133.9 353.8 142.5L345.7 127.2Q360.2 120.4 369.7 112.9Q379.3 105.5 385.1 97Q390.9 88.5 394.2 78.3Q397.5 68.1 399.5 55.7ZM365.2 53H411.7L409.2 68.8H362.7ZM396.9 81.4 394.4 96.7 353.7 100.5 354.1 83.7ZM432.7 42.3H452.8L434.1 158.6H414.1ZM440.8 85.3H460.8L458.1 101.7H438.2ZM476 100.8H558.9L556.4 116.4H473.5ZM459.7 130.3H564.9L562.4 146.4H457.1ZM484.2 50.1H566.2L563.7 65.9H502L495.7 105H475.4ZM494.3 75.5H559.4L557 90.9H491.9Z"/></svg>
 <div class="gauge" id="load-gauge" role="progressbar" aria-label="게임 파일 받기" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
-<p id="load-text" role="status" aria-live="polite">게임 파일을 받을 준비를 하는 중입니다(약 <span id="dl-size">수십</span> MB).</p>
+<p id="load-text"><span id="load-word" role="status" aria-live="polite">게임 파일을 받을 준비를 하는 중(약 <span id="dl-size">수십</span> MB)</span><span id="load-part" aria-hidden="true"></span></p>
 <p id="touch-note">가로로 돌려서 해 주세요.</p>
 <button id="start" disabled>게임 시작</button>
-<div class="keys"><b>조작</b> 방향키 달리기 · Shift 드리프트 · E·F 아이템 · Esc 게임 메뉴</div>
+<div class="keys"><b>조작</b> 방향키 달리기 · Shift 드리프트 · E 아이템 · Esc 게임 메뉴</div>
 </div></div>
 <button id="fullscreen" type="button" aria-label="전체 화면" aria-pressed="false">전체 화면</button>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -97,31 +103,27 @@ body.playing #fullscreen{display:none}
 <canvas id="canvas">이 브라우저는 canvas를 지원하지 않습니다.</canvas>
 <noscript>이 게임은 JavaScript가 필요합니다.</noscript>
 <div id="status">
-<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="index.png" alt="">
-<div id="status-progress"><div class="gauge busy"><i></i></div>
-<p>게임을 시작하는 중입니다…</p></div>
 <div id="status-notice"></div>
 </div>
 <script src="index.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":29324364,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":29421296,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 // 첫 묶음 밖의 파일(맵·곡·셰이더 목록). tools/build_web.py가 내보낸 뒤에 채운다. 이름에 내용의 지문이 들어 있어 한 번 받은 것은 다시 받지 않는다
-const KART_FILES = {"packs": {"canyon": {"url": "maps/canyon.62743eb2.pck", "size": 4912112}, "city": {"url": "maps/city.7fb7689c.pck", "size": 6911432}, "factory": {"url": "maps/factory.c7ae7597.pck", "size": 4810836}, "harbor": {"url": "maps/harbor.bf299ae3.pck", "size": 6915616}, "highland": {"url": "maps/highland.f81b0308.pck", "size": 7520164}, "market": {"url": "maps/market.9fa2b7fc.pck", "size": 4991248}, "proving": {"url": "maps/proving.ad1e39d6.pck", "size": 5630084}, "ruins": {"url": "maps/ruins.77ae7437.pck", "size": 4657632}, "station": {"url": "maps/station.373eebb6.pck", "size": 5443860}, "storm": {"url": "maps/storm.b2e9ad72.pck", "size": 6148880}}, "songs": {"music_final": "music/music_final.a88489b6.mp3", "music_final2": "music/music_final2.1e924b9a.mp3", "music_menu": "music/music_menu.1ed345df.mp3", "music_race1": "music/music_race1.e5364a08.mp3", "music_race2": "music/music_race2.70dacac2.mp3", "music_race3": "music/music_race3.c58f7838.mp3", "music_race4": "music/music_race4.eda686d8.mp3", "music_race5": "music/music_race5.7295ca6d.mp3", "music_race6": "music/music_race6.fbdc2a5a.mp3", "music_result": "music/music_result.f4c52f58.mp3"}, "shaders": "shaders.4d023b5f.json", "first": 39438655};
+const KART_WORDS = {"get":["카트를 트럭에서 내리는 중","타이어를 굴려 오는 중","공구 상자를 나르는 중","경기장 문을 여는 중","대포에 화약을 채우는 중","관중석 의자를 닦는 중","우승컵을 꺼내 놓는 중"],"light":["차에 광을 내는 중","헤드라이트를 닦는 중","햇빛 각도를 맞추는 중"],"wake":["엔진을 깨우는 중","시동을 거는 중","엔진을 데우는 중"]};               // 막대 아래의 글(data/load_words.json): 단계 → 문구들
+const KART_FILES = {"packs": {"canyon": {"url": "maps/canyon.62743eb2.pck", "size": 4912112}, "city": {"url": "maps/city.7fb7689c.pck", "size": 6911432}, "factory": {"url": "maps/factory.54ddb6eb.pck", "size": 4984852}, "harbor": {"url": "maps/harbor.bf299ae3.pck", "size": 6915616}, "highland": {"url": "maps/highland.ff73b279.pck", "size": 7487396}, "market": {"url": "maps/market.9fa2b7fc.pck", "size": 4991248}, "proving": {"url": "maps/proving.a552cd75.pck", "size": 5637124}, "ruins": {"url": "maps/ruins.77ae7437.pck", "size": 4657632}, "station": {"url": "maps/station.c87f2b06.pck", "size": 5474004}, "storm": {"url": "maps/storm.b2e9ad72.pck", "size": 6148880}}, "songs": {"music_final": {"url": "music/music_final.00316d86.mp3", "from": 14.810658, "to": 114.121655}, "music_final2": {"url": "music/music_final2.158fb70e.mp3", "from": 20.173764, "to": 109.773764}, "music_free_final1": {"url": "music/music_free_final1.6ef2530b.mp3", "from": 4.0, "to": 91.771429}, "music_free_final2": {"url": "music/music_free_final2.27ee4cc5.mp3", "from": 4.0, "to": 94.000023}, "music_free_final3": {"url": "music/music_free_final3.d15d5b05.mp3", "from": 4.0, "to": 115.085714}, "music_free_final4": {"url": "music/music_free_final4.99112d08.mp3", "from": 4.0, "to": 84.516145}, "music_free_menu": {"url": "music/music_free_menu.e6db9630.mp3", "from": 4.0, "to": 120.363651}, "music_free_race1": {"url": "music/music_free_race1.c53473e2.mp3", "from": 4.0, "to": 100.0}, "music_free_race2": {"url": "music/music_free_race2.d6923bcf.mp3", "from": 4.0, "to": 103.310363}, "music_free_race3": {"url": "music/music_free_race3.d9a63b33.mp3", "from": 4.0, "to": 124.0}, "music_free_race4": {"url": "music/music_free_race4.4b0a6be5.mp3", "from": 4.0, "to": 93.142857}, "music_free_result": {"url": "music/music_free_result.f0833c5b.mp3", "from": 4.0, "to": 65.090907}, "music_menu": {"url": "music/music_menu.d7747d90.mp3", "from": 29.880249, "to": 141.880249}, "music_race1": {"url": "music/music_race1.f52e2601.mp3", "from": 13.145057, "to": 91.512063}, "music_race2": {"url": "music/music_race2.9fef0b49.mp3", "from": 11.560907, "to": 114.945918}, "music_race3": {"url": "music/music_race3.cab8558d.mp3", "from": 5.55, "to": 128.979002}, "music_race4": {"url": "music/music_race4.aae8a23e.mp3", "from": 28.311927, "to": 117.199932}, "music_race5": {"url": "music/music_race5.14fbb035.mp3", "from": 14.473923, "to": 68.405918}, "music_race6": {"url": "music/music_race6.2d967b77.mp3", "from": 24.803084, "to": 95.540068}, "music_result": {"url": "music/music_result.44ed8598.mp3", "from": 39.532222, "to": 100.62322}}, "shaders": "shaders.080a3e91.json", "first": 39535587};
 
 (function () {
 	const statusOverlay = document.getElementById('status');
-	const statusProgress = document.getElementById('status-progress');
 	const statusNotice = document.getElementById('status-notice');
 	let initializing = true;
 	let statusMode = '';
 
 	function setStatusMode(mode) {
 		if (statusMode === mode || !initializing) return;
-		if (mode === 'hidden') { statusOverlay.remove(); initializing = false; return; }
+		if (mode === 'hidden') { statusOverlay.remove(); document.getElementById('launch')?.remove(); initializing = false; return; }
 		statusOverlay.style.visibility = 'visible';
-		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
 		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
 		statusMode = mode;
 	}
@@ -214,6 +216,39 @@ const KART_FILES = {"packs": {"canyon": {"url": "maps/canyon.62743eb2.pck", "siz
 	window.kartIsFullscreen = () => !!document.fullscreenElement;
 	// 통신 판 방장 탭이 가려짐·돌아옴(조율 ⑤): 게임이 window.kartOnHidden을 등록해 두면 가려지기 직전·돌아온 직후 한 번씩 알림(참가자에게 「방장 화면 가려짐」)
 	document.addEventListener('visibilitychange', () => { if (typeof window.kartOnHidden === 'function') { try { window.kartOnHidden(document.hidden ? 1 : 0); } catch (e) { console.warn(e); } } });
+
+	// ---- 프레임에 실제로 든 시간(자동 그래픽, scripts/app/gfx_meter.gd): 화면에 나온 fps는 화면 Hz에 막혀 여유를 알 수 없다.
+	// 게임 한 프레임을 그린 그래픽 시간을 네 프레임에 한 번 묻고(EXT_disjoint_timer_query_webgl2), 계산 시간은 매번 잰다. 확장이 없으면 kartGpuMs는 null.
+	window.kartGpuMs = null; window.kartCpuMs = null;
+	{
+		const next = window.requestAnimationFrame.bind(window);
+		let gl = null, ext = null, asked = null, n = 0;
+		window.kartMeter = () => { gl = document.getElementById('canvas').getContext('webgl2'); ext = gl && gl.getExtension('EXT_disjoint_timer_query_webgl2'); };   // 엔진이 시작된 뒤
+		window.requestAnimationFrame = (draw) => next((t) => {
+			if (!gl) { draw(t); return; }
+			let q = null;
+			if (ext && !gl.isContextLost()) {
+				if (asked && gl.getQueryParameter(asked, gl.QUERY_RESULT_AVAILABLE)) {
+					const ms = gl.getQueryParameter(asked, gl.QUERY_RESULT) / 1e6;
+					if (!gl.getParameter(ext.GPU_DISJOINT_EXT) && ms > 0) window.kartGpuMs = ms;
+					gl.deleteQuery(asked); asked = null;
+				}
+				if (!asked && n++ % 4 === 0) { q = gl.createQuery(); gl.beginQuery(ext.TIME_ELAPSED_EXT, q); }
+			}
+			const from = performance.now();
+			try { draw(t); } finally {
+				window.kartCpuMs = performance.now() - from;
+				if (q) { gl.endQuery(ext.TIME_ELAPSED_EXT); asked = q; }
+			}
+		});
+	}
+	// 측정용(two_pc의 --view=whole): 캔버스 자체를 작게. 엔진이 화면 배율로 읽는 값을 줄인다
+	{
+		const own = Object.getOwnPropertyDescriptor(window, 'devicePixelRatio');
+		let k = 1;
+		if (own && own.get) Object.defineProperty(window, 'devicePixelRatio', { configurable: true, get: () => own.get.call(window) * k });
+		window.kartShrink = (v) => { k = v; window.dispatchEvent(new Event('resize')); };
+	}
 
 	// ---- 셰이더 줄이기: Direct3D 브라우저에서는 3D 재질 하나를 준비하는 데 0.1~0.3초(느린 기기는 1초)가 걸린다.
 	// 1) 엔진은 재질마다 「모든 빛이 켜진 기본 변형」 네 벌을 먼저 만드는데, 실제로 그릴 때는 늘 라이트맵을 끈 변형을 쓴다
@@ -318,50 +353,164 @@ const KART_FILES = {"packs": {"canyon": {"url": "maps/canyon.62743eb2.pck", "siz
 
 	// ---- 곡: 엔진에 넘기면 통째로 풀어 한 곡에 70 MB를 쓰고 1초쯤 멈추므로, 브라우저가 흘려 튼다.
 	// 재생기 둘을 번갈아 쓰며 겹쳐 넘어간다. 크기는 엔진과 같은 소리 장치의 gain으로 바꾼다(아이폰은 재생기의 volume을 무시한다).
-	const FADE = 0.8;
-	const SILENT = 'data:audio/wav;base64,UklGRmQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YUAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA';
-	const decks = [0, 1].map(() => { const a = new Audio(SILENT); a.loop = true; a.preload = 'auto'; a.playsInline = true; return { a, gain: null, off: 0, blessed: false }; });
-	let deck = 0, song = '', loud = 0;
+	// 되풀이: 곡 표의 to(끝)에서 from(시작)으로 이어진다. 브라우저의 loop는 이을 때 틈이 생기므로, 끝나기 LEAD초 전에 쉬는 재생기를
+	// from 앞쪽 같은 자리에서 소리 없이 돌린다. 파일은 to 뒤에 from부터의 소리가 1초 더 붙어 있어(build_web.py) 이때 두 재생기가 같은 소리를 낸다
+	// → 파형을 견줘 어긋난 만큼 늦추고(재생기가 알려 주는 시각은 mp3 한 토막, 26 ms까지 틀린다) 바꾼다
+	const FADE = 0.8, LEAD = 3, SWAP = 0.03, SLACK = 0.05;
+	const SILENT = 'data:audio/wav;base64,UklGRmQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YUAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA';
+	const decks = [0, 1].map(() => { const a = new Audio(SILENT); a.loop = true; a.preload = 'auto'; a.playsInline = true; return { a, gain: null, late: null, eye: null, off: 0, blessed: false, name: '' }; });
+	let deck = 0, song = '', live = '', asked = 0, loud = 0, lap = '';                   // live = 지금 나오는 곡(song은 틀라고 한 곡, 받는 동안 둘이 다르다). lap: '' = 보통, 'lead' = 다음 바퀴를 맞추는 중
+	const songUrl = {};                                                        // 받아 둔 곡: 이름 → 주소의 약속(통째로 한 번만 받아 두 재생기가 함께 쓴다)
+	let keep = [];
+	function fetchSong(name) {
+		if (songUrl[name] || !KART_FILES.songs[name]) return songUrl[name];
+		const it = KART_FILES.songs[name];
+		return songUrl[name] = fetch(it.url, { cache: 'force-cache' }).then((r) => { if (!r.ok) throw new Error('서버 응답 ' + r.status); return r.blob(); })
+			.then((b) => URL.createObjectURL(b))
+			.catch((e) => { console.warn('곡을 미리 받지 못해 바로 틉니다', name, e); delete songUrl[name]; return it.url; });
+	}
+	function dropSongs() {
+		Object.keys(songUrl).forEach((n) => {
+			if (n === song || n === live || keep.includes(n)) return;
+			const was = songUrl[n];
+			delete songUrl[n];
+			was.then((u) => setTimeout(() => { if (u.startsWith('blob:')) URL.revokeObjectURL(u); }, FADE * 1000 + 500));      // 사라지는 중인 곡이 다 끝난 뒤
+		});
+	}
+	window.kartSongs = (names) => {                                            // 지금 곡과 곧 이어질 곡(쉼표로 이음). 여기 없는 것은 놓는다
+		keep = names.split(',').filter(Boolean);
+		keep.forEach(fetchSong);
+		dropSongs();
+	};
 	function wire(d) {
 		const ctx = sounds[0];
 		if (d.gain || !ctx) return !!d.gain;
 		d.gain = ctx.createGain();
 		d.gain.gain.value = 0;
-		ctx.createMediaElementSource(d.a).connect(d.gain).connect(ctx.destination);
+		d.late = ctx.createDelay(0.1);
+		d.late.delayTime.value = SLACK;
+		d.eye = ctx.createAnalyser();
+		d.eye.fftSize = 8192;
+		ctx.createMediaElementSource(d.a).connect(d.late).connect(d.eye).connect(d.gain).connect(ctx.destination);
 		return true;
 	}
-	function ramp(d, to, time) {
+	function ramp(d, to, time, wait = 0) {
 		const g = d.gain.gain, now = sounds[0].currentTime;
 		g.cancelScheduledValues(now);
-		g.setValueAtTime(g.value, now);
-		g.linearRampToValueAtTime(to, now + time);
+		g.setValueAtTime(g.value, now + wait);
+		g.linearRampToValueAtTime(to, now + wait + time);
 	}
 	function roll(d) { const p = d.a.play(); if (p) p.catch(() => {}); }      // 아직 소리가 허락되지 않았으면 다음 누름에 다시 튼다
+	function hush(d) { ramp(d, 0, FADE); clearTimeout(d.off); d.off = setTimeout(() => d.a.pause(), FADE * 1000 + 60); }
+	function load(d, name, url, at) {
+		clearTimeout(d.off);
+		d.name = name;
+		d.blessed = true;
+		d.a.loop = false;
+		d.a.preservesPitch = false;
+		d.a.playbackRate = 1;
+		d.late.delayTime.setValueAtTime(SLACK, sounds[0].currentTime);
+		d.a.src = url;
+		if (at > 0) d.a.addEventListener('loadedmetadata', () => { d.a.currentTime = at; }, { once: true });
+		roll(d);
+	}
 	window.kartSong = (name, volume) => {                                      // name '' = 끔
-		const url = KART_FILES.songs[name];
-		if (name && !url) return;
-		if (name !== song) {
-			const old = decks[deck];
-			if (wire(old)) { ramp(old, 0, FADE); clearTimeout(old.off); old.off = setTimeout(() => old.a.pause(), FADE * 1000 + 60); }
-			song = name;
-			loud = volume;
-			if (!name) return;
-			deck = 1 - deck;
-			const d = decks[deck];
-			if (!wire(d)) return;
-			clearTimeout(d.off);
-			d.a.src = url;
-			ramp(d, 0, 0.01);
-			roll(d);
-			ramp(d, volume, FADE);
-		} else if (name && volume !== loud) {
-			loud = volume;
-			ramp(decks[deck], volume, 0.05);
+		if (name && !KART_FILES.songs[name]) return;
+		if (name === song) {
+			if (name && volume !== loud) { loud = volume; if (lap !== 'swap') ramp(decks[deck], volume, 0.05); }
+			return;
 		}
+		song = name;
+		loud = volume;
+		const turn = ++asked;                                                  // 받는 사이에 또 바뀌면 마지막에 시킨 것만 따른다
+		if (name && name === live) { if (lap !== 'swap') ramp(decks[deck], volume, 0.05); return; }      // 다른 곡을 받다가 돌아왔다: 나오던 곡을 그대로
+		if (!name) { if (wire(decks[deck])) { decks.forEach((d) => { if (d.gain) hush(d); }); } live = lap = ''; return; }
+		fetchSong(name).then((url) => {                                        // 받을 때까지는 앞의 곡이 이어진다
+			if (turn !== asked) return;
+			const old = decks[deck], d = decks[1 - deck];
+			if (!wire(old) || !wire(d)) { song = ''; return; }
+			live = name;
+			hush(old);
+			deck = 1 - deck;
+			lap = '';
+			ramp(d, 0, 0.01);
+			load(d, name, url, 0);
+			ramp(d, loud, FADE);
+			dropSongs();
+		});
 	};
+	// 두 재생기에서 방금 나온 같은 소리를 떠 둔다. 읽는 사이에 소리가 한 묶음(3 ms) 흘렀으면 다시 읽는다
+	function listen(now, next) {
+		const n = now.eye.fftSize, x = new Float32Array(n), y = new Float32Array(n), z = new Float32Array(n);
+		for (let i = 0; i < 8; i++) {
+			now.eye.getFloatTimeDomainData(x);
+			next.eye.getFloatTimeDomainData(y);
+			now.eye.getFloatTimeDomainData(z);
+			if (x[0] === z[0] && x[n - 1] === z[n - 1]) break;
+		}
+		for (let i = n - 1; i > 1; i--) { x[i] -= x[i - 2]; y[i] -= y[i - 2]; }      // 높은 소리로 견준다: 낮은 음은 한 떨림(몇 ms)씩 밀려도 닮아 헷갈린다
+		const most = Math.round(SLACK * 0.9 * sounds[0].sampleRate);
+		return { x, y, most, k: -most, best: 0, at: 0 };
+	}
+	// 그것을 견줘 다음 것이 앞선 시간(초)을 찾는다. 경기 중에 멈칫하지 않게 여덟 번에 나눠 하고, 다 하면 참
+	function compare(p) {
+		const { x, y, most } = p, from = most + 1, to = from + 1500, end = Math.min(p.k + Math.ceil(most / 4), most);
+		let xx = 1e-9, yy = 1e-9;
+		for (let i = from; i < to; i++) { xx += x[i] * x[i]; yy += y[i - p.k] * y[i - p.k]; }
+		for (; p.k <= end; p.k++) {                                            // x[i] = y[i - k]
+			const a = from - p.k, b = to - p.k;
+			let xy = 0;
+			for (let i = from, j = a; i < to; i++, j++) xy += x[i] * y[j];
+			const like = xy / Math.sqrt(xx * yy);
+			yy = Math.max(yy + y[a - 1] * y[a - 1] - y[b - 1] * y[b - 1], 1e-9);      // 한 칸 옮긴 창의 크기: 들어온 것을 더하고 나간 것을 뺀다
+			if (like > p.best) { p.best = like; p.at = p.k / sounds[0].sampleRate; }
+		}
+		return p.k > most;
+	}
+	let pair = null;
+	// 되풀이 이음: 0.05초마다 본다
+	function lapTick() {
+		const now = decks[deck], next = decks[1 - deck], it = KART_FILES.songs[now.name];      // 새 곡을 받는 동안은 앞 곡이 계속 되풀이된다
+		if (!song || !it || !now.gain || !next.gain || now.a.loop || !now.a.duration) return;
+		const back = it.to - it.from;
+		if (now.a.ended) { now.a.currentTime = now.a.duration - back; roll(now); lap = ''; return; }      // 맞출 틈이 없었을 때(느린 기기)
+		if (now.a.paused) return;
+		const left = it.to - now.a.currentTime;
+		if (lap === '' && left < LEAD && left > 0.6) {
+			lap = 'lead';
+			ramp(next, 0, 0.01);
+			load(next, now.name, now.a.src, now.a.currentTime - back + 0.05);
+		} else if (lap === 'lead') {
+			if (next.a.paused || next.a.readyState < 3 || next.a.seeking) { if (next.a.paused && next.a.readyState >= 2) roll(next); return; }
+			const gap = now.a.currentTime - back - next.a.currentTime;          // + = 다음 것이 늦음
+			if (left > 0.2) {
+				if (Math.abs(gap) > 0.3) next.a.currentTime = now.a.currentTime - back + 0.03;
+				else next.a.playbackRate = Math.abs(gap) < 0.002 ? 1 : 1 + Math.max(-0.12, Math.min(0.12, gap / 0.3));
+				return;
+			}
+			next.a.playbackRate = 1;
+			if (left > -0.3) { pair = null; return; }
+			if (left > -0.8) {
+				if (!pair) { pair = listen(now, next); return; }
+				if (!compare(pair)) { setTimeout(lapTick, 12); return; }          // 나머지는 곧 이어서
+				if (pair.best < 0.6) { pair = null; return; }                      // 조용한 때를 떴으면 다시
+			}
+			const early = pair && pair.best >= 0.6 ? pair.at : null;
+			const t = sounds[0].currentTime;
+			if (early !== null) next.late.delayTime.setValueAtTime(SLACK + early, t);
+			ramp(now, 0, SWAP, 0.04);
+			ramp(next, loud, SWAP, 0.04);
+			window.kartLap = { song: now.name, gap, early, like: pair && pair.best, at: t + 0.04, n: (window.kartLap ? window.kartLap.n : 0) + 1 };      // 시험·확인용
+			lap = 'swap';
+			now.off = setTimeout(() => { now.a.pause(); lap = ''; if (song) ramp(decks[deck], loud, 0.05); }, 200);
+			deck = 1 - deck;
+		}
+	}
+	setInterval(lapTick, 50);
 	document.addEventListener('visibilitychange', () => {                      // 가려진 동안은 게임이 멈추므로 소리도 멈춘다
-		if (document.hidden) { decks.forEach((d) => d.a.pause()); sounds.forEach((c) => { if (c.state === 'running') c.suspend().catch(() => {}); }); }
+		if (document.hidden) { lap = ''; decks.forEach((d, i) => { d.a.pause(); if (i !== deck && d.gain) ramp(d, 0, 0.01); }); sounds.forEach((c) => { if (c.state === 'running') c.suspend().catch(() => {}); }); }
 		else unlockSound();
+		if (!document.hidden && loadState === 'loading' && lastProgressAt > 0) lastProgressAt = Date.now();      // 가려진 동안 멈춘 받기를 끊김으로 보지 않게 다시 잰다
 	});
 
 	// ---- 맵 파일(둘째 묶음): 게임이 kartPack(맵)으로 시키고 kartPacks[맵]의 진행을 본다. 다 받으면 엔진의 파일 자리에 넣는다
@@ -411,70 +560,93 @@ const KART_FILES = {"packs": {"canyon": {"url": "maps/canyon.62743eb2.pck", "siz
 	const gauge = document.getElementById('load-gauge');
 	const gaugeFill = gauge.firstElementChild;
 	const loadText = document.getElementById('load-text');
+	const loadWord = document.getElementById('load-word');
+	const loadPart = document.getElementById('load-part');
+	// ---- 막대 아래의 글: 단계마다 문구를 섞어 두고 차례로. 한 글은 적어도 0.9초, 단계가 길면 1.8초마다 다음 글(load_words.gd와 같은 규칙) ----
+	const piles = {};
+	let stage = '', stageAt = -1e9;
+	function nextWord(name) {
+		if (!piles[name] || !piles[name].length) piles[name] = (KART_WORDS[name] || ['게임을 준비하는 중']).map((w) => [Math.random(), w]).sort((a, b) => a[0] - b[0]).map((w) => w[1]);
+		return piles[name].pop();
+	}
+	function talk(name, part) {
+		const now = performance.now(), kept = now - stageAt;
+		if (kept >= 1800 || (name !== stage && kept >= 900)) { stage = name; stageAt = now; loadWord.textContent = nextWord(name); }
+		loadPart.textContent = part < 0 ? '' : part + ' %';
+	}
+	function plain(text, err) {                  // 안내·오류·끝은 있는 그대로
+		stageAt = -1e9;
+		loadWord.textContent = text;
+		loadPart.textContent = '';
+		loadText.classList.toggle('plain', text.length > 12);
+		loadText.classList.toggle('err', !!err);
+	}
 	let loadState = 'idle';                  // idle → loading → ready | failed
-	let lastProgressAt = 0, lastCurrent = -1;
-	const STALL_MS = 25000;                  // 이만큼 진행이 없으면 끊긴 것으로 봄
+	let lastProgressAt = 0, lastCurrent = -1, got = 0;       // got = 받은 비율
+	let warming = false;                     // 셰이더도 미리 준비하는 중(막대의 끝 8 %)
+	const STALL_MS = 25000;                  // 이만큼 진행이 없으면 끊긴 것으로 봄(다 받은 뒤 엔진을 준비하는 동안은 네 배: 느린 휴대폰)
 	function showProgress(current, total) {
 		if (loadState !== 'loading') return;
 		if (current !== lastCurrent) { lastCurrent = current; lastProgressAt = Date.now(); }
-		if (current > 0 && total > 0) {
-			const pct = Math.min(100, Math.floor(current * 100 / total));
-			gauge.classList.remove('busy');
-			gaugeFill.style.width = pct + '%';
-			gauge.setAttribute('aria-valuenow', String(pct));
-			loadText.textContent = '게임 파일 받는 중 ' + pct + ' %';
-		} else {
-			gauge.classList.add('busy');           // 크기를 모르는 동안: 움직이는 띠
-			loadText.textContent = '게임 파일 받는 중…';
+		if (current > 0 && total > 0) got = Math.min(1, current / total);
+		showPart();
+	}
+	function showPart() {
+		if (loadState !== 'loading') return;
+		const part = Math.floor((warming ? got * 0.92 + ready.part * 0.08 : got) * 100);
+		gauge.classList.toggle('busy', got <= 0);   // 크기를 모르는 동안: 움직이는 띠
+		if (got > 0) {
+			gaugeFill.style.width = part + '%';
+			gauge.setAttribute('aria-valuenow', String(part));
 		}
+		talk(got >= 1 ? (warming && !ready.done ? 'light' : 'wake') : 'get', got > 0 ? part : -1);
 	}
 	// 받는 중 연결이 끊기면 엔진이 실패를 알리지 않고 멈춘 채로 남는 경우가 있다(스트림 안에서 난 오류) →
 	// 진행 멈춤 감시로 실패 안내를 띄움(엔진이 스스로 다시 받아 진행이 움직이면 실패로 보지 않음)
 	setInterval(() => {
-		if (loadState === 'loading' && lastProgressAt > 0 && Date.now() - lastProgressAt > STALL_MS) loadFailed(new Error('download stalled'));
+		if (loadState === 'loading' && lastProgressAt > 0 && Date.now() - lastProgressAt > (got >= 1 ? STALL_MS * 4 : STALL_MS)) loadFailed(new Error('download stalled'));
 	}, 2000);
 	function loadFailed(err) {
 		if (loadState !== 'loading') return;
 		console.error(err);
 		loadState = 'failed';
+		clearInterval(ticking);
 		gauge.classList.remove('busy');
-		loadText.classList.add('err');
-		loadText.textContent = '게임 파일을 받지 못했습니다. 인터넷 연결을 확인한 뒤 「다시 받기」를 눌러 주세요.';
+		plain('게임 파일을 받지 못했습니다. 인터넷 연결을 확인한 뒤 「다시 받기」를 눌러 주세요.', true);
 		startButton.textContent = '다시 받기';
 		startButton.disabled = false;
 		startButton.focus();
 	}
+	let ticking = 0;                         // 받는 양이 그대로여도 글은 이어서 바뀌게
 	function beginLoad() {
 		loadState = 'loading';
 		lastProgressAt = Date.now();
 		startButton.textContent = '게임 시작';
 		startButton.disabled = true;
-		gauge.classList.add('busy');
-		loadText.classList.remove('err');
-		loadText.textContent = '게임 파일 받는 중…';
+		loadText.classList.remove('plain', 'err');
 		engine.config.update({ onProgress: showProgress });
 		const exe = engine.config.executable;
 		const pack = engine.config.mainPack || (exe + '.pck');
 		engine.config.args = ['--main-pack', pack].concat(engine.config.args);
-		if (KART_FILES.shaders && !coarse) warmShaders();
-		const settled = () => new Promise((ok) => {       // 셰이더 준비가 조금 남았으면 막대를 움직이며 기다린다(길어도 6초)
+		if (KART_FILES.shaders && !coarse) { warming = true; warmShaders(); }
+		showPart();
+		ticking = setInterval(showPart, 100);
+		const settled = () => new Promise((ok) => {       // 셰이더 준비가 조금 남았으면 기다린다(길어도 6초)
 			const from = performance.now();
 			const look = () => {
 				if (ready.done || performance.now() - from > 6000) return ok();
-				gaugeFill.style.width = Math.floor(ready.part * 100) + '%';
-				loadText.textContent = '그래픽 준비 중 ' + Math.floor(ready.part * 100) + ' %';
 				setTimeout(look, 60);
 			};
 			look();
 		});
 		Promise.all([engine.init(exe), engine.preloadFile(pack, pack)]).then(() => { lastProgressAt = 0; return settled(); }).then(() => {
+			clearInterval(ticking);
 			loadState = 'ready';                 // (실패 안내 뒤에 엔진의 다시 받기가 성공한 경우도 여기로 — 준비 끝으로 되돌림)
 			startButton.textContent = '게임 시작';
-			loadText.classList.remove('err');
 			gauge.classList.remove('busy');
 			gaugeFill.style.width = '100%';
 			gauge.setAttribute('aria-valuenow', '100');
-			loadText.textContent = '준비 완료';
+			plain('출발 준비 완료');
 			startButton.disabled = false;
 			startButton.focus();
 		}, loadFailed);
@@ -484,32 +656,38 @@ const KART_FILES = {"packs": {"canyon": {"url": "maps/canyon.62743eb2.pck", "siz
 		if (loadState === 'failed') { window.location.reload(); return; }   // 엔진은 한 번 실패하면 다시 못 씀 → 새로 고침
 		if (loadState !== 'ready') return;
 		startButton.disabled = true;
-		document.getElementById('launch').remove();
+		const launch = document.getElementById('launch');
+		launch.classList.add('go');
+		loadText.classList.remove('plain');
+		loadWord.classList.add('turn');
+		loadWord.replaceChildren(...[0, 1, 2].map(() => { const w = document.createElement('span'); w.textContent = nextWord('wake'); return w; }));
+		gauge.classList.add('busy');
+		gaugeFill.style.width = '';
+		gauge.removeAttribute('aria-valuenow');
 		document.body.classList.add('playing');
 		// 휴대폰은 주소 표시줄이 화면을 가리므로 시작할 때 전체 화면으로(설정에서 끌 수 있다)
 		if (coarse && document.fullscreenEnabled && root.requestFullscreen) enterFullscreen();
-		setStatusMode('progress');
 		// 시작 안내(움직이는 표시)는 첫 화면이 그려질 때까지: start가 끝난 뒤 프레임 2장을 기다려 부드럽게 걷음(탭이 가려져 프레임이 안 오면 1.5초 뒤)
-		engine.start().then(() => {
+		// 누른 것이 먼저 화면에 보이게 잠깐 뒤에 시작한다(시작하면 느린 휴대폰은 몇 초 동안 아무것도 못 그린다). 아이폰은 짧은 setTimeout까지 누름으로 쳐 소리가 켜진다
+		setTimeout(() => engine.start().then(() => {
 			let gone = false;
 			const finish = () => {
 				if (gone) return;
 				gone = true;
-				statusOverlay.style.transition = 'opacity .25s';
-				statusOverlay.style.opacity = '0';
-				statusOverlay.style.pointerEvents = 'none';
+				launch.style.opacity = '0';
+				launch.style.pointerEvents = 'none';
 				setTimeout(() => setStatusMode('hidden'), 280);
 			};
 			setTimeout(finish, 1500);
 			requestAnimationFrame(() => requestAnimationFrame(finish));
 			focusGame();
-		}, displayFailureNotice);
+		}, displayFailureNotice), 50);
 	};
 	if (coarse) {
 		// 터치 기기(데이터 요금): 누르기 전에는 받지 않음
 		startButton.textContent = '게임 파일 받기';
 		startButton.disabled = false;
-		loadText.textContent = '「게임 파일 받기」를 누르면 게임 파일을 내려받습니다(약 ' + document.getElementById('dl-size').textContent + ' MB).';
+		plain('게임 파일 약 ' + document.getElementById('dl-size').textContent + ' MB를 내려받습니다.');
 	} else {
 		beginLoad();
 	}

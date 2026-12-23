@@ -12,11 +12,13 @@ Noto Sans KR - SIL Open Font License 1.1. 저작권 (c) 2014-2021 Adobe.
 Quaternius (quaternius.com) - CC0 1.0. 크게 고쳐 썼습니다.
 
 [소리와 음악]
-Pixabay Content License(pixabay.com/service/license-summary)와 Freesound CC0 1.0 자료를 자르고 이어 붙이고 크기를 맞춰 썼습니다.
-올린 사람: 54789481, alex_jauk, alexis_gaming_cam, audley_fergine, chisper, dammafra, dragon, Ears68, edr, freesound_community, freesoundfx, gr0za, gregorquendel, iepmusic, iqbalfirdaushasan, jonasblakewood, jonathanslattermusic, kimsa, lnplusmusic, loswin23, magiaz, mfcc, music, musinova, nveravetyanmusic, prmodrai, roman_sol, scottishperson, soumages, soundshelfstudio, spinopel, stevemotion, studiokolomna, tanweraman, thelittlecrow, transcendedlifting, u_xg7ssi08yr, u_z6v4xovwrs, universfield, vadim_makes_sound, van_wiese, viacheslavstarostin.
+Pixabay Content License(pixabay.com/service/license-summary)와 Freesound·OpenGameArt CC0 1.0 자료를 자르고 이어 붙이고 크기를 맞춰 썼습니다.
+Freesound(CC0)에 올린 사람: Ears68(213665), sandroschroeder(703669), qubodup(854382, Sadiquecat의 683298을 고친 것), Bubbablue45(707611).
+OpenGameArt(CC0) 음악: MintoDog - Racing Game Menu, Racing Game Result, Pure Raceway, Neon sign Circuit [Remake], Hot Roadway [Remake], Cool Highway [Remake].
+Pixabay에 올린 사람: 54789481, alex_jauk, alexis_gaming_cam, audley_fergine, chisper, dammafra, dragon, edr, freesound_community, freesoundfx, gr0za, gregorquendel, iepmusic, iqbalfirdaushasan, jonasblakewood, jonathanslattermusic, kimsa, lnplusmusic, loswin23, magiaz, mfcc, music, musinova, nveravetyanmusic, prmodrai, roman_sol, scottishperson, soumages, soundshelfstudio, spinopel, stevemotion, studiokolomna, tanweraman, thelittlecrow, transcendedlifting, u_xg7ssi08yr, u_z6v4xovwrs, universfield, vadim_makes_sound, van_wiese, viacheslavstarostin.
 감사합니다.
 
 [직접 만든 것]
 자동차, 운전자 얼굴·장비, 아이템, 맵과 배경, 메뉴 그림, 온라인 통신 코드는 이 게임을 위해 직접 만들었습니다.
 
-이 게임은 Pixabay, Freesound, Godot, Quaternius와 관련이 없으며 보증을 받은 것도 아닙니다.
+이 게임은 Pixabay, Freesound, OpenGameArt, Godot, Quaternius와 관련이 없으며 보증을 받은 것도 아닙니다.
