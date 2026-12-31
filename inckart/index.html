@@ -107,12 +107,12 @@ body.playing #fullscreen{display:none}
 </div>
 <script src="index.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":29276972,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":29402628,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 // 첫 묶음 밖의 파일(맵·곡·셰이더 목록). tools/build_web.py가 내보낸 뒤에 채운다. 이름에 내용의 지문이 들어 있어 한 번 받은 것은 다시 받지 않는다
 const KART_WORDS = {"get":["카트를 트럭에서 내리는 중","타이어를 굴려 오는 중","공구 상자를 나르는 중","경기장 문을 여는 중","대포에 화약을 채우는 중","관중석 의자를 닦는 중","우승컵을 꺼내 놓는 중"],"light":["차에 광을 내는 중","헤드라이트를 닦는 중","햇빛 각도를 맞추는 중"],"wake":["엔진을 깨우는 중","시동을 거는 중","엔진을 데우는 중"]};               // 막대 아래의 글(data/load_words.json): 단계 → 문구들
-const KART_FILES = {"packs": {"canyon": {"url": "maps/canyon.5903a2e6.pck", "size": 4616528}, "city": {"url": "maps/city.d69cc1db.pck", "size": 6190824}, "factory": {"url": "maps/factory.ebfab371.pck", "size": 4900020}, "harbor": {"url": "maps/harbor.96ff24c1.pck", "size": 6202336}, "highland": {"url": "maps/highland.fcfb08c3.pck", "size": 7074180}, "market": {"url": "maps/market.5fbc0552.pck", "size": 4954128}, "proving": {"url": "maps/proving.0feaf187.pck", "size": 5629892}, "ruins": {"url": "maps/ruins.8b42ebd2.pck", "size": 4744800}, "station": {"url": "maps/station.a6ea0a1c.pck", "size": 5682260}, "storm": {"url": "maps/storm.f9dea4bb.pck", "size": 6059824}}, "songs": {"music_final": {"url": "music/music_final.00316d86.mp3", "from": 14.810658, "to": 114.121655}, "music_final2": {"url": "music/music_final2.158fb70e.mp3", "from": 20.173764, "to": 109.773764}, "music_free_final1": {"url": "music/music_free_final1.6ef2530b.mp3", "from": 4.0, "to": 91.771429}, "music_free_final2": {"url": "music/music_free_final2.27ee4cc5.mp3", "from": 4.0, "to": 94.000023}, "music_free_final3": {"url": "music/music_free_final3.d15d5b05.mp3", "from": 4.0, "to": 115.085714}, "music_free_final4": {"url": "music/music_free_final4.99112d08.mp3", "from": 4.0, "to": 84.516145}, "music_free_menu": {"url": "music/music_free_menu.e6db9630.mp3", "from": 4.0, "to": 120.363651}, "music_free_race1": {"url": "music/music_free_race1.c53473e2.mp3", "from": 4.0, "to": 100.0}, "music_free_race2": {"url": "music/music_free_race2.d6923bcf.mp3", "from": 4.0, "to": 103.310363}, "music_free_race3": {"url": "music/music_free_race3.d9a63b33.mp3", "from": 4.0, "to": 124.0}, "music_free_race4": {"url": "music/music_free_race4.4b0a6be5.mp3", "from": 4.0, "to": 93.142857}, "music_free_result": {"url": "music/music_free_result.f0833c5b.mp3", "from": 4.0, "to": 65.090907}, "music_menu": {"url": "music/music_menu.d7747d90.mp3", "from": 29.880249, "to": 141.880249}, "music_race1": {"url": "music/music_race1.f52e2601.mp3", "from": 13.145057, "to": 91.512063}, "music_race2": {"url": "music/music_race2.9fef0b49.mp3", "from": 11.560907, "to": 114.945918}, "music_race3": {"url": "music/music_race3.cab8558d.mp3", "from": 5.55, "to": 128.979002}, "music_race4": {"url": "music/music_race4.aae8a23e.mp3", "from": 28.311927, "to": 117.199932}, "music_race5": {"url": "music/music_race5.14fbb035.mp3", "from": 14.473923, "to": 68.405918}, "music_race6": {"url": "music/music_race6.2d967b77.mp3", "from": 24.803084, "to": 95.540068}, "music_result": {"url": "music/music_result.44ed8598.mp3", "from": 39.532222, "to": 100.62322}}, "shaders": "shaders.b07abda1.json", "first": 39391263};
+const KART_FILES = {"packs": {"canyon": {"url": "maps/canyon.5903a2e6.pck", "size": 4616528}, "city": {"url": "maps/city.d69cc1db.pck", "size": 6190824}, "factory": {"url": "maps/factory.ebfab371.pck", "size": 4900020}, "harbor": {"url": "maps/harbor.96ff24c1.pck", "size": 6202336}, "highland": {"url": "maps/highland.fcfb08c3.pck", "size": 7074180}, "market": {"url": "maps/market.5fbc0552.pck", "size": 4954128}, "proving": {"url": "maps/proving.0feaf187.pck", "size": 5629892}, "ruins": {"url": "maps/ruins.8b42ebd2.pck", "size": 4744800}, "station": {"url": "maps/station.a6ea0a1c.pck", "size": 5682260}, "storm": {"url": "maps/storm.f9dea4bb.pck", "size": 6059824}}, "songs": {"music_final": {"url": "music/music_final.00316d86.mp3", "from": 14.810658, "to": 114.121655}, "music_final2": {"url": "music/music_final2.158fb70e.mp3", "from": 20.173764, "to": 109.773764}, "music_free_final1": {"url": "music/music_free_final1.6ef2530b.mp3", "from": 4.0, "to": 91.771429}, "music_free_final2": {"url": "music/music_free_final2.27ee4cc5.mp3", "from": 4.0, "to": 94.000023}, "music_free_final3": {"url": "music/music_free_final3.d15d5b05.mp3", "from": 4.0, "to": 115.085714}, "music_free_final4": {"url": "music/music_free_final4.99112d08.mp3", "from": 4.0, "to": 84.516145}, "music_free_menu": {"url": "music/music_free_menu.e6db9630.mp3", "from": 4.0, "to": 120.363651}, "music_free_race1": {"url": "music/music_free_race1.c53473e2.mp3", "from": 4.0, "to": 100.0}, "music_free_race2": {"url": "music/music_free_race2.d6923bcf.mp3", "from": 4.0, "to": 103.310363}, "music_free_race3": {"url": "music/music_free_race3.d9a63b33.mp3", "from": 4.0, "to": 124.0}, "music_free_race4": {"url": "music/music_free_race4.4b0a6be5.mp3", "from": 4.0, "to": 93.142857}, "music_free_result": {"url": "music/music_free_result.f0833c5b.mp3", "from": 4.0, "to": 65.090907}, "music_menu": {"url": "music/music_menu.d7747d90.mp3", "from": 29.880249, "to": 141.880249}, "music_race1": {"url": "music/music_race1.f52e2601.mp3", "from": 13.145057, "to": 91.512063}, "music_race2": {"url": "music/music_race2.9fef0b49.mp3", "from": 11.560907, "to": 114.945918}, "music_race3": {"url": "music/music_race3.cab8558d.mp3", "from": 5.55, "to": 128.979002}, "music_race4": {"url": "music/music_race4.aae8a23e.mp3", "from": 28.311927, "to": 117.199932}, "music_race5": {"url": "music/music_race5.14fbb035.mp3", "from": 14.473923, "to": 68.405918}, "music_race6": {"url": "music/music_race6.2d967b77.mp3", "from": 24.803084, "to": 95.540068}, "music_result": {"url": "music/music_result.44ed8598.mp3", "from": 39.532222, "to": 100.62322}}, "shaders": "shaders.6b9d9664.json", "first": 39516919};
 
 (function () {
 	const statusOverlay = document.getElementById('status');
@@ -172,6 +172,16 @@ const KART_FILES = {"packs": {"canyon": {"url": "maps/canyon.5903a2e6.pck", "siz
 	const canLock = !!(kb && kb.lock && window.isSecureContext);
 	let locked = false, wasOn = false, byButton = false, announced = false;
 	if (!document.fullscreenEnabled || typeof root.requestFullscreen !== 'function') fsBtn.remove();
+	// 키가 게임이 아닌 곳(전체 화면 단추·빈 바탕)에 가 있으면 게임으로 되돌리고, 방금 누른 키도 넘겨준다. 글자 넣는 칸은 그대로 둔다
+	window.addEventListener('keydown', (e) => {
+		const c = document.getElementById('canvas'), a = document.activeElement;
+		if (!e.isTrusted || !c || a === c || !window.kartMeterOn || (a && (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.isContentEditable))) return;
+		if (a && a.tagName === 'BUTTON' && (e.code === 'Tab' || e.code === 'Enter')) return;      // 단추를 키보드로 쓰는 중
+		c.focus();
+		if (document.activeElement !== c) return;
+		e.preventDefault(); e.stopImmediatePropagation();
+		c.dispatchEvent(new KeyboardEvent('keydown', { key: e.key, code: e.code, location: e.location, repeat: e.repeat, ctrlKey: e.ctrlKey, shiftKey: e.shiftKey, altKey: e.altKey, metaKey: e.metaKey, bubbles: true, cancelable: true }));
+	}, true);
 	function focusGame() { const c = document.getElementById('canvas'); if (c) c.focus(); }
 	function enterFullscreen() {
 		return root.requestFullscreen().catch(() => notify('전체 화면을 켤 수 없습니다. 브라우저 설정을 확인하세요.'));
@@ -223,8 +233,26 @@ const KART_FILES = {"packs": {"canyon": {"url": "maps/canyon.5903a2e6.pck", "siz
 	{
 		const next = window.requestAnimationFrame.bind(window);
 		let gl = null, ext = null, asked = null, n = 0;
-		window.kartMeter = () => { gl = document.getElementById('canvas').getContext('webgl2'); ext = gl && gl.getExtension('EXT_disjoint_timer_query_webgl2'); };   // 엔진이 시작된 뒤
-		window.requestAnimationFrame = (draw) => next((t) => {
+		window.kartMeter = () => { window.kartMeterOn = true; gl = document.getElementById('canvas').getContext('webgl2'); ext = gl && gl.getExtension('EXT_disjoint_timer_query_webgl2'); };   // 엔진이 시작된 뒤
+		// 방에 있는 동안(kartKeepRunning) 탭이 가려지면 브라우저가 프레임을 멈춰 통신도 끊긴다(방장이면 모두가 끊긴다).
+		// 그동안은 일꾼(Worker)의 시계로 초당 20번 이어서 돌린다. 가려지지 않았을 때는 평소대로 브라우저 프레임만 쓴다.
+		const waiting = new Set(); let clock = null;               // 아직 불리지 않은 프레임 요청(여럿일 수 있다)
+		const beat = () => {
+			if (!document.hidden || !window.kartKeepRunning) { if (clock) { clock.terminate(); clock = null; } return; }
+			const list = [...waiting]; waiting.clear();
+			for (const step of list) step(performance.now());
+		};
+		const watchHidden = () => {
+			if (clock || !document.hidden || !window.kartKeepRunning) return;
+			try {
+				const url = URL.createObjectURL(new Blob(['setInterval(() => postMessage(0), 50);'], { type: 'text/javascript' }));
+				clock = new Worker(url); URL.revokeObjectURL(url);
+				clock.onmessage = beat;
+			} catch (e) { console.warn(e); }
+		};
+		document.addEventListener('visibilitychange', watchHidden);
+		const once = (step) => { waiting.add(step); return next((t) => { if (waiting.delete(step)) step(t); }); };      // 일꾼 시계가 먼저 불렀으면 다시 부르지 않는다
+		window.requestAnimationFrame = (draw) => once((t) => {
 			if (!gl) { draw(t); return; }
 			let q = null;
 			if (ext && !gl.isContextLost()) {
